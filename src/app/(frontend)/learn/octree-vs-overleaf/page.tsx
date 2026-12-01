@@ -4,7 +4,7 @@ import React from 'react'
 
 import { buttonVariants } from '@/components/ui/button'
 import { LearnSchema } from '@/components/Learn/schema'
-import { SITE_LINKS } from '@/data/octree-facts'
+import { EDITOR_ACCESS_NOTE, SITE_LINKS } from '@/data/octree-facts'
 import { generateBreadcrumbSchema, getLearnBreadcrumbs } from '@/utilities/generateBreadcrumbs'
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 
@@ -34,7 +34,7 @@ const rows: { topic: string; octree: string; overleaf: string }[] = [
   },
   {
     topic: 'AI on the free plan',
-    octree: '5 AI edits per day.',
+    octree: '5 AI edits per day on the free tier; new accounts may need a paid plan during onboarding.',
     overleaf: '5 AI uses per day across its AI tools; no AI Assistant chat.',
   },
   {
@@ -53,14 +53,14 @@ const rows: { topic: string; octree: string; overleaf: string }[] = [
   {
     topic: 'History and integrations',
     octree:
-      'Import a .tex file or a ZIP (an Overleaf export works as-is); PDF and ZIP download on Pro. Compile REST API and MCP server for AI agents.',
+      'Import a .tex file or a ZIP (an Overleaf export works as-is). Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off export unlock ($4.99 US list price; regional rates may apply). Compile REST API and MCP server for AI agents.',
     overleaf:
       'Free: last 24 hours of history. Paid: full history, Git, GitHub, Dropbox, Zotero and Mendeley sync.',
   },
   {
     topic: 'Pricing',
     octree:
-      'Free; Pro $9.99/month, $79/year or $29 per 4-month semester. Lower regional prices in many countries.',
+      'Free tier, subject to onboarding access. Pro $9.99/month, $79/year or a recurring $29 every 4 months for the semester subscription, until cancelled. Lower regional prices in many countries.',
     overleaf:
       'Free; Student, Standard and Pro plans billed monthly or annually, priced in your local currency on overleaf.com/plans. Institutional licences (Overleaf Commons).',
   },
@@ -96,7 +96,7 @@ const faq: FaqItem[] = [
   {
     question: 'Can I move a project from Overleaf to Octree?',
     answer:
-      'Yes. In Overleaf choose Menu, Download, Source to get a ZIP, then upload the ZIP when you create a project in Octree. It works as-is, up to 50 MB. To move back, download the project ZIP from Octree (a Pro feature, or a one-off $4.99 export) and upload it to Overleaf.',
+      'Yes. In Overleaf choose Menu, Download, Source to get a ZIP, then upload the ZIP when you create a project in Octree. It works as-is, up to 50 MB. To move back, download the project ZIP from Octree and upload it to Overleaf. Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off export unlock ($4.99 US list price; regional rates may apply). The free export does not bypass onboarding access requirements.',
   },
   {
     question: 'Can I collaborate in real time in Octree?',
@@ -106,7 +106,7 @@ const faq: FaqItem[] = [
   {
     question: 'Which one is cheaper?',
     answer:
-      'Both have a free plan. Octree Pro is $9.99 a month, $79 a year or $29 for a 4-month semester, with lower prices in many countries. Overleaf prices depend on the plan and your currency; compare the current figures on overleaf.com/plans.',
+      `Both have a free tier. ${EDITOR_ACCESS_NOTE} Octree Pro is $9.99 a month, $79 a year or a recurring $29 every 4 months for the semester subscription (cancel anytime), with lower prices in many countries. Overleaf prices depend on the plan and your currency; compare the current figures on overleaf.com/plans.`,
   },
 ]
 
@@ -122,7 +122,7 @@ export default async function LearnPage() {
         title={page.title}
         description={page.description}
         datePublished={LAST_UPDATED}
-        dateModified={LAST_UPDATED}
+        dateModified="2026-12-01"
         faq={faq}
       />
       <div className="container">
@@ -140,7 +140,8 @@ export default async function LearnPage() {
             Choose Octree if you write LaTeX mostly on your own and want an AI assistant that makes
             the edits for you, at $9.99 a month for Pro. Choose Overleaf if you co-author in real
             time, need track changes, Git or Zotero sync, or rely on journal templates and a
-            university licence. Both run in the browser on TeX Live and have a free plan.
+            university licence. Both run in the browser on TeX Live and have a free tier, but new
+            Octree accounts may need a paid plan during onboarding before entering the editor.
           </p>
 
           <h2>Side-by-side comparison</h2>
@@ -205,8 +206,8 @@ export default async function LearnPage() {
               compilable document from a prompt and attached files.
             </li>
             <li>
-              <strong>Price.</strong> Pro is $9.99 a month, $79 a year or $29 for a semester, and
-              cheaper still in many countries.
+              <strong>Price.</strong> Pro is $9.99 a month, $79 a year or a recurring $29 every
+              4 months for the semester subscription (cancel anytime), and cheaper still in many countries.
             </li>
             <li>
               <strong>AI agents.</strong> A compile API and an MCP server let Claude Code, Cursor and
@@ -219,8 +220,10 @@ export default async function LearnPage() {
           <p>
             Both editors work on plain LaTeX files. To try Octree on an
             existing Overleaf project, choose Menu, Download, Source in Overleaf and upload the ZIP
-            when you create a project in Octree. Downloading the ZIP back out of Octree needs Pro or a
-            one-off $4.99 export. To check a single snippet first, paste it into the
+            when you create a project in Octree. Eligible accounts can claim a free first PDF/ZIP
+            export, which keeps that project unlocked. Other projects need Pro or a one-off
+            export unlock ($4.99 US list price; regional rates may apply). The export allowance
+            does not bypass onboarding access requirements. To check a single snippet first, paste it into the
             free <a href={`${SITE_LINKS.tools}/tools/latex-preview`}>LaTeX preview</a>.
           </p>
 
@@ -262,8 +265,8 @@ export default async function LearnPage() {
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
             <h2 className="text-lg font-semibold mb-2">Try Octree with an Overleaf project</h2>
             <p className="text-muted-foreground mb-4">
-              Create a free account, upload your Overleaf ZIP and ask the assistant for one change.
-              The free plan includes 5 AI edits a day.
+              Create an account and check the onboarding plans; new accounts may need a paid plan
+              before entering the editor. Once inside, upload your Overleaf ZIP and ask for one change.
             </p>
             <Link
               href={SITE_LINKS.signUp}
@@ -271,7 +274,7 @@ export default async function LearnPage() {
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

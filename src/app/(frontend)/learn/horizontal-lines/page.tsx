@@ -8,7 +8,6 @@ import {
   generateBreadcrumbSchema,
   getLearnBreadcrumbs,
 } from '@/utilities/generateBreadcrumbs'
-import { RelatedPosts } from '@/components/Learn/related-posts'
 import { LearnSchema } from '@/components/Learn/schema'
 
 export const dynamic = 'force-static'
@@ -21,46 +20,31 @@ const page = {
   slug: 'horizontal-lines',
   title: 'Horizontal Line in LaTeX: \\hrule, \\rule, \\hrulefill and \\noindent',
   seoTitle: 'Horizontal Line in LaTeX: \\hrule, \\rule, \\hrulefill',
-  description: 'Draw a horizontal line in LaTeX with \\noindent\\rule{\\linewidth}{0.4pt}, \\hrule or \\hrulefill, a line inside text, and \\hline or \\midrule in tables.',
+  description: 'Draw a LaTeX horizontal line with rule, hrule or hrulefill. Fix list widths, table rules and dividers stranded at page breaks.',
   keywords: 'horizontal line latex, latex horizontal line, horizontal line in latex, horizontal line in text latex, latex horizontal line in text, latex line in text, latex noindent rule, latex rule linewidth, latex horizontal rule, latex hrule, latex rule, latex hrulefill, latex line across page, latex draw line, latex dashed line, latex colored line, latex hline, booktabs toprule midrule bottomrule, latex signature line, latex headrulewidth, misplaced noalign, latex vertical line',
 }
 
 /** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-10'
+const LAST_UPDATED = '2026-12-01'
 
 const faq: FaqItem[] = [
   {
-    question: 'How do you draw a horizontal line in LaTeX?',
-    answer:
-      'Put \\noindent\\rule{\\linewidth}{0.4pt} on its own line between two paragraphs. It draws a 0.4pt line across the full text width and needs no package. \\hrule does the same in one word, and \\hrulefill fills only the rest of the current line.',
+    "question": "How do I draw a full-width horizontal line in LaTeX?",
+    "answer": "Use \\par\\noindent\\rule{\\linewidth}{0.4pt}\\par. It needs no package, respects the current line width, and ends the paragraph so following text cannot overflow beside the rule."
   },
   {
-    question: 'How do I put a horizontal line in text, in the middle of a sentence?',
-    answer:
-      'Use \\rule{3cm}{0.4pt} for a line of fixed length or \\hrulefill for a line that stretches to the end of the line, as in Name: \\hrulefill. Both stay inside the paragraph. Do not use \\hrule there: it ends the paragraph and puts the line on a line of its own.',
+    "question": "Why does my horizontal line overflow a list or panel?",
+    "answer": "Use \\linewidth, not the outer \\textwidth, and remove paragraph indentation with \\noindent. A list inside a minipage narrows the available line width again."
   },
   {
-    question: 'Why do I need \\noindent before \\rule?',
-    answer:
-      'A new paragraph starts with an indent, usually 15pt. \\rule{\\linewidth}{0.4pt} is already as wide as the line, so the indent pushes it past the right margin and LaTeX reports an Overfull \\hbox. \\noindent removes the indent so the line starts at the left margin.',
+    "question": "How do I keep a divider with the next paragraph?",
+    "answer": "Reserve space with \\Needspace from needspace before the divider, then use \\nopagebreak after its paragraph. Test near a page boundary; an unbreakable minipage needs a different layout."
   },
   {
-    question: 'What is the difference between \\hrule, \\rule and \\hrulefill?',
-    answer:
-      '\\hrule is a TeX primitive that only works between paragraphs and always spans the full width unless you give it a width. \\rule{width}{thickness} is a box that behaves like a word, so it can be centred, colored or placed inline. \\hrulefill is stretchable space drawn as a line that fills whatever room is left on the current line.',
-  },
-  {
-    question: 'How do I make a thicker horizontal line in LaTeX?',
-    answer:
-      'Change the second argument of \\rule: \\noindent\\rule{\\linewidth}{1pt} draws a 1pt line. With \\hrule write \\hrule height 1pt. In tables, \\setlength{\\arrayrulewidth}{1pt} thickens every \\hline, and booktabs takes a thickness in brackets, as in \\midrule[1pt].',
-  },
-  {
-    question: 'How do I add a horizontal line in a LaTeX table?',
-    answer:
-      'Write \\hline at the start of a row for a line across the whole table and \\cline{2-3} for a line under columns 2 to 3. For publication tables load booktabs and use \\toprule, \\midrule and \\bottomrule, which add padding around the line. A rule placed in the middle of a row causes the Misplaced \\noalign error.',
-  },
+    "question": "Can I use hline outside a table?",
+    "answer": "No. Use \\rule or \\hrule for text dividers. Use \\hline at a row boundary in tabular, or booktabs rules for a table with deliberate spacing."
+  }
 ]
-
 export default async function LaTeXHorizontalLinesPage() {
   return (
     <div className="pt-24 pb-24">
@@ -72,6 +56,7 @@ export default async function LaTeXHorizontalLinesPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
+        datePublished="2026-10-17"
         dateModified={LAST_UPDATED}
         faq={faq}
       />
@@ -87,6 +72,7 @@ export default async function LaTeXHorizontalLinesPage() {
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>Horizontal Line in LaTeX: \hrule, \rule, \hrulefill and \noindent</h1>
+          <p className="text-sm text-muted-foreground">Updated December 1, 2026</p>
 
           <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40 break-words">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
@@ -354,30 +340,6 @@ Three weeks later, the letter arrived.`}</code></pre>
 Total: {\\color{red}\\hrulefill}        % \\hrulefill takes the color too`}</code></pre>
 
           {/* ── Dashed ── */}
-          <h2>Dashed and Dotted Lines</h2>
-          <p>
-            Plain LaTeX has <code>\dotfill</code> and nothing else. For a real dashed rule use
-            the <code>dashrule</code> package, whose <code>\hdashrule</code> has the same
-            arguments as <code>\rule</code> plus a dash pattern of alternating on/off lengths:
-          </p>
-          <pre><code>{`\\usepackage{dashrule}
-
-\\noindent\\hdashrule{\\linewidth}{0.4pt}{1pt}       % 1pt dash, 1pt gap
-\\noindent\\hdashrule{\\linewidth}{0.4pt}{3mm 1mm}   % 3mm dash, 1mm gap
-\\hdashrule[0.5ex]{4cm}{1pt}{2pt}                 % raised, short`}</code></pre>
-          <p>
-            With TikZ you get full control over the dash pattern, line caps and color:
-          </p>
-          <pre><code>{`\\usepackage{tikz}
-
-\\noindent\\begin{tikzpicture}
-  \\draw[dashed] (0,0) -- (\\linewidth,0);
-\\end{tikzpicture}
-
-\\noindent\\tikz\\draw[dotted, thick, gray] (0,0) -- (\\linewidth,0);
-\\noindent\\tikz\\draw[dash pattern=on 6pt off 2pt, line width=0.8pt] (0,0) -- (\\linewidth,0);`}</code></pre>
-
-          {/* ── Tables ── */}
           <h2>Horizontal Lines in Tables: \hline and \midrule</h2>
           <p>
             Inside <code>tabular</code>, horizontal lines are not drawn with <code>\rule</code>{' '}
@@ -453,30 +415,6 @@ Total: {\\color{red}\\hrulefill}        % \\hrulefill takes the color too`}</cod
   \\hrule height\\headrulewidth width\\headwidth \\vskip-\\headrulewidth}}`}</code></pre>
 
           {/* ── Section titles ── */}
-          <h2>Lines Under Section Titles</h2>
-          <p>
-            The <code>titlesec</code> package formats headings, and its <code>\titlerule</code>{' '}
-            draws a rule the full width of the heading. Give it as the optional &ldquo;after
-            code&rdquo; argument of <code>\titleformat</code>:
-          </p>
-          <pre><code>{`\\usepackage{titlesec}
-
-\\titleformat{\\section}
-  {\\normalfont\\Large\\bfseries}   % format of the whole title
-  {\\thesection}                  % label
-  {1em}                          % space between label and title
-  {}                             % code before the title
-  [\\titlerule]                   % code after: a rule under the title
-
-% thicker rule, or a dotted one
-\\titleformat{\\section}{\\Large\\bfseries}{\\thesection}{1em}{}[{\\titlerule[1pt]}]
-\\titleformat{\\section}{\\Large\\bfseries}{\\thesection}{1em}{}[{\\titlerule*[0.5pc]{.}}]`}</code></pre>
-          <p>
-            Without titlesec, the quick way is <code>{`\\section{Title}\\vspace{-1ex}\\noindent\\rule{\\linewidth}{0.4pt}`}</code>{' '}
-            wrapped in a helper command, but it does not survive page breaks as gracefully.
-          </p>
-
-          {/* ── Signature ── */}
           <h2>Signature and Form Lines</h2>
           <p>
             A signature line is a rule of fixed width with a label underneath. Leave room above
@@ -498,25 +436,37 @@ Signature
 Name: \\makebox[6cm]{\\hrulefill}`}</code></pre>
 
           {/* ── Vertical ── */}
-          <h2>Aside: Vertical Rules</h2>
+          <h2>Keep a divider with the text it introduces</h2>
           <p>
-            The vertical counterparts behave the same way. <code>\vrule</code> is the primitive
-            for horizontal mode (it stretches to the height of the enclosing line or box), and{' '}
-            <code>\rule</code> with a small width and a large height gives a vertical bar of fixed
-            size. In tables, a <code>|</code> in the column specification draws a vertical rule
-            between columns:
+            A rule is not a heading: LaTeX does not automatically keep it beside the next
+            paragraph. At a page boundary, a divider can remain at the bottom while its
+            explanation moves to the next page. Reserve space before the divider with{' '}
+            <code>\Needspace</code>, then prohibit the immediate break after it. This is
+            preferable to adding a manual page break, which becomes wrong as earlier text changes.
           </p>
-          <pre><code>{`left \\vrule\\ right                 % bar as tall as the line
-left \\rule{0.4pt}{1cm} right       % 1cm bar standing on the baseline
-left \\rule[-0.4cm]{0.4pt}{1cm} right  % lowered so it straddles the baseline
-
-\\begin{tabular}{|l|c|}             % vertical rules between columns
-  \\hline
-  a & b \\\\
-  \\hline
-\\end{tabular}`}</code></pre>
-
-          {/* ── Errors ── */}
+          <pre><code>{`\\documentclass{article}
+\\usepackage{needspace}
+\\begin{document}
+Text before the next topic.\\par
+\\Needspace{4\\baselineskip}
+\\noindent\\rule{\\linewidth}{0.4pt}\\par
+\\nopagebreak
+\\noindent The next topic begins here and stays with its divider.
+The reserved space allows room for several lines of explanation.
+\\end{document}`}</code></pre>
+          <p>
+            The reservation is a minimum, not a fixed-height box. Increase it if the following
+            heading or opening paragraph needs more room. Keep this pattern in normal document
+            flow: a minipage cannot split across pages, so a page-space check inside one does
+            not solve an oversized panel. For repeated section dividers, configure the heading
+            style instead of inserting unrelated rules throughout the document.
+          </p>
+          <p>
+            Test both a short page and a nearly full page. If the line belongs to the text above,
+            rather than the text below, the break constraint belongs before the rule instead.
+            Placement is a semantic choice: a signature rule, a section separator and a table
+            rule may look similar but should not share one layout recipe.
+          </p>
           <h2>Common Errors</h2>
           <div className="overflow-x-auto">
           <table>
@@ -630,54 +580,13 @@ A colored dashed rule:
 
           {/* ── FAQ ── */}
           <h2>Frequently Asked Questions</h2>
-          <h3>How do you draw a horizontal line in LaTeX?</h3>
-          <p>
-            Put <code>{`\\noindent\\rule{\\linewidth}{0.4pt}`}</code> on its own line between
-            two paragraphs. It draws a 0.4pt line across the full text width and needs no
-            package. <code>\hrule</code> does the same in one word, and <code>\hrulefill</code>{' '}
-            fills only the rest of the current line.
-          </p>
-          <h3>How do I put a horizontal line in text, in the middle of a sentence?</h3>
-          <p>
-            Use <code>{`\\rule{3cm}{0.4pt}`}</code> for a line of fixed length or{' '}
-            <code>\hrulefill</code> for a line that stretches to the end of the line, as in{' '}
-            <code>Name: \hrulefill</code>. Both stay inside the paragraph. Do not use{' '}
-            <code>\hrule</code> there: it ends the paragraph and puts the line on a line of its
-            own.
-          </p>
-          <h3>Why do I need \noindent before \rule?</h3>
-          <p>
-            A new paragraph starts with an indent, usually 15pt.{' '}
-            <code>{`\\rule{\\linewidth}{0.4pt}`}</code> is already as wide as the line, so the
-            indent pushes it past the right margin and LaTeX reports an Overfull \hbox.{' '}
-            <code>\noindent</code> removes the indent so the line starts at the left margin.
-          </p>
-          <h3>What is the difference between \hrule, \rule and \hrulefill?</h3>
-          <p>
-            <code>\hrule</code> is a TeX primitive that only works between paragraphs and always
-            spans the full width unless you give it a width. <code>{`\\rule{width}{thickness}`}</code>{' '}
-            is a box that behaves like a word, so it can be centred, colored or placed inline.{' '}
-            <code>\hrulefill</code> is stretchable space drawn as a line that fills whatever room
-            is left on the current line.
-          </p>
-          <h3>How do I make a thicker horizontal line in LaTeX?</h3>
-          <p>
-            Change the second argument of <code>\rule</code>:{' '}
-            <code>{`\\noindent\\rule{\\linewidth}{1pt}`}</code> draws a 1pt line. With{' '}
-            <code>\hrule</code> write <code>\hrule height 1pt</code>. In tables,{' '}
-            <code>{`\\setlength{\\arrayrulewidth}{1pt}`}</code> thickens every <code>\hline</code>,
-            and booktabs takes a thickness in brackets, as in <code>\midrule[1pt]</code>.
-          </p>
-          <h3>How do I add a horizontal line in a LaTeX table?</h3>
-          <p>
-            Write <code>\hline</code> at the start of a row for a line across the whole table and{' '}
-            <code>{`\\cline{2-3}`}</code> for a line under columns 2 to 3. For publication tables
-            load booktabs and use <code>\toprule</code>, <code>\midrule</code> and{' '}
-            <code>\bottomrule</code>, which add padding around the line. A rule placed in the
-            middle of a row causes the Misplaced \noalign error.
-          </p>
+          {faq.map(({ question, answer }) => (
+            <section key={question}>
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </section>
+          ))}
 
-          {/* ── Next Steps ── */}
           <h2>Next Steps</h2>
           <p>Lines in place? These guides pick up where this one stops:</p>
           <ul>
@@ -688,14 +597,13 @@ A colored dashed rule:
           </ul>
 
           {/* ── Free LaTeX Tools ── */}
-          <h2>Free LaTeX Tools</h2>
-          <ul>
-            <li><Link href="https://tools.useoctree.com/tools/latex-preview" target="_blank" rel="noopener noreferrer">LaTeX Preview</Link> &ndash; Test rules and spacing with a live PDF preview</li>
-            <li><Link href="https://tools.useoctree.com/tools/table-to-latex" target="_blank" rel="noopener noreferrer">Excel to LaTeX</Link> &ndash; Convert spreadsheets to booktabs tables</li>
-            <li><Link href="https://tools.useoctree.com/symbols" target="_blank" rel="noopener noreferrer">LaTeX Symbols Reference</Link> &ndash; Browse math operators and special characters</li>
-          </ul>
-
-          <RelatedPosts searchTerm="LaTeX formatting" title="Related Articles" />
+          <h2>Documentation and a place to test</h2>
+          <p>
+            Consult the <a href="https://ctan.org/pkg/needspace">needspace documentation</a> and{' '}
+            <a href="https://ctan.org/pkg/booktabs">booktabs documentation</a> for supported options.
+            Test a complete example in <a href="https://tools.useoctree.com/tools/latex-preview">LaTeX Preview</a>,
+            then check the PDF with your final document class.
+          </p>
 
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
             <h3 className="text-lg font-semibold mb-2">Fix layout problems faster with AI</h3>
@@ -710,7 +618,7 @@ A colored dashed rule:
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Open Octree →
             </Link>
           </div>
         </article>

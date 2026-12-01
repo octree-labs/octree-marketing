@@ -61,12 +61,15 @@ export const AGENT_CONNECT_LINES: string[] = [
 ]
 
 /** Pricing as shown on www.useoctree.com and in the app (USD list prices). */
+export const EDITOR_ACCESS_NOTE =
+  'New accounts may need a paid plan during onboarding before entering the editor. The app defaults to this requirement for accounts created from November 25, 2026, but it depends on the deployed configuration; older accounts and users who already completed onboarding are unaffected.'
+
 export const PRICING = {
-  free: 'Free: $0. 5 AI edits per day, unlimited projects and files, PDF compile and preview.',
+  free: `Free tier: $0. 5 AI edits per day, unlimited projects and files, PDF compile and preview. ${EDITOR_ACCESS_NOTE}`,
   proMonthly:
     'Pro: $9.99 per month. 500 AI edits per month, AI document generation, PDF and ZIP export, priority support.',
   proAnnual: 'Pro annual: $79 per year (about $6.58 a month, roughly 34% less than monthly).',
-  semester: 'Semester pass: $29 for 4 months of Pro, billed once per term.',
+  semester: 'Semester pass: a recurring Pro subscription at $29 every 4 months until cancelled, not a one-time purchase. Cancel anytime.',
   credits: 'Extra AI edits: a one-off pack of 100 edits for $5.',
   regional:
     'Regional prices: visitors in many lower- and middle-income countries are charged less, about 40% or 60% off the list price (for example $5.99 or $3.99 a month for Pro monthly), chosen automatically from the country.',
@@ -89,7 +92,7 @@ export const KEY_FEATURES: string[] = [
 export const KNOWN_LIMITS: string[] = [
   'No real-time multi-user collaboration yet (listed as coming soon).',
   'No offline mode: Octree needs an internet connection.',
-  'Downloading the PDF or the project ZIP needs Pro or a one-off $4.99 export for that document; the free plan compiles and previews.',
+  'Eligible accounts can claim a free first PDF/ZIP export, which permanently unlocks exports for that project. Other projects need Pro or a one-off export unlock ($4.99 US list price; regional rates may apply) per project. This export allowance does not bypass onboarding access requirements.',
   'Smaller template gallery than Overleaf; templates live on tools.useoctree.com.',
 ]
 

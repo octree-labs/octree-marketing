@@ -8,7 +8,6 @@ import {
   generateBreadcrumbSchema,
   getLearnBreadcrumbs,
 } from '@/utilities/generateBreadcrumbs'
-import { RelatedPosts } from '@/components/Learn/related-posts'
 import { LearnSchema } from '@/components/Learn/schema'
 
 export const dynamic = 'force-static'
@@ -21,46 +20,31 @@ const page = {
   slug: 'page-numbering',
   title: 'Page Numbering in LaTeX: \\pagenumbering, fancyhdr and Starting Pages',
   seoTitle: 'Page Numbering in LaTeX: \\pagenumbering, fancyhdr',
-  description: 'Page numbering in LaTeX: \\pagenumbering{roman} and {arabic}, start at any page with \\setcounter, hide the page number, move it with fancyhdr, Page X of Y.',
+  description: 'Set LaTeX page numbers, roman front matter and fancyhdr footers. Fix hidden numbers and duplicate hyperref page destinations.',
   keywords: 'page numbering latex, page number latex, latex page numbering, latex page number, page numbers in latex, latex page number position, latex page number bottom right, latex roman numerals page numbers, latex start page number, latex remove page number, latex no page number first page, latex page number position, fancyhdr page number, latex page x of y, latex pagenumbering, latex setcounter page, latex frontmatter mainmatter, beamer frame number, latex thispagestyle empty',
 }
 
 /** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-10'
+const LAST_UPDATED = '2026-12-01'
 
 const faq: FaqItem[] = [
   {
-    question: 'How do I add page numbers in LaTeX?',
-    answer:
-      'Page numbers are on by default: the article, report and book classes print \\thepage in the footer or header of every page. If they are missing, a \\pagestyle{empty} or \\thispagestyle{empty} has switched them off; put \\pagestyle{plain} after \\begin{document} for a centred number in the footer, or use fancyhdr with \\fancyfoot[C]{\\thepage}.',
+    "question": "How do I start page numbering at a specific number?",
+    "answer": "Finish the previous page with \\clearpage, select the numbering style with \\pagenumbering{arabic}, then use \\setcounter{page}{37}. Changing the style resets the counter, so set the number afterward."
   },
   {
-    question: 'How do I start page numbering from a specific page in LaTeX?',
-    answer:
-      'Write \\setcounter{page}{n} at the point where the numbering should change; that page is then numbered n. If you also switch the style, put \\clearpage, then \\pagenumbering{arabic}, then \\setcounter{page}{n}, because \\pagenumbering resets the counter to 1.',
+    "question": "How do I hide a page number without restarting it?",
+    "answer": "Use \\thispagestyle{empty} for one page or \\pagestyle{empty} for following pages. These hide the header and footer but do not stop the page counter or remove hyperref page anchors."
   },
   {
-    question: 'How do I remove the page number from the first page?',
-    answer:
-      'Put \\thispagestyle{empty} on that page. In an article with \\maketitle it must come after \\maketitle, which sets the plain style on the title page itself. To remove page numbers from every page, use \\pagestyle{empty} instead.',
+    "question": "Why does hyperref warn about a duplicate page.1 destination?",
+    "answer": "Restarted numbering can reuse a PDF destination even if the earlier number was hidden. Give front matter roman numbering or disable page anchors only for an unnumbered cover, then restore them before linked content."
   },
   {
-    question: 'How do I use roman numerals for the front matter and arabic numbers after?',
-    answer:
-      'Write \\pagenumbering{roman} at the start of the document and \\clearpage followed by \\pagenumbering{arabic} where the main text begins; the arabic numbering restarts at 1. In the book class, \\frontmatter and \\mainmatter do both switches for you.',
-  },
-  {
-    question: 'How do I put the page number in the bottom right or top right corner?',
-    answer:
-      'Load fancyhdr, then write \\pagestyle{fancy}, \\fancyhf{} to clear the defaults, and \\fancyfoot[R]{\\thepage} for the bottom right or \\fancyhead[R]{\\thepage} for the top right. L and C give the left and centre positions. Redefine the plain style with \\fancypagestyle{plain} if title and chapter pages should match.',
-  },
-  {
-    question: 'How do I show "Page X of Y" in LaTeX?',
-    answer:
-      'Load the lastpage package and write the total as \\pageref{LastPage}, for example \\fancyfoot[C]{Page \\thepage\\ of \\pageref{LastPage}} with fancyhdr. Compile twice so the label is known; with hyperref use \\pageref*{LastPage} to avoid a link.',
-  },
+    "question": "Does Page X of Y count every physical PDF page?",
+    "answer": "Not necessarily. \\pageref{LastPage} reports the label of the last page, which may differ from the physical total when numbering restarts. Compile twice and decide whether you need a logical final label or a physical page count."
+  }
 ]
-
 export default async function LaTeXPageNumberingPage() {
   return (
     <div className="pt-24 pb-24">
@@ -72,6 +56,7 @@ export default async function LaTeXPageNumberingPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
+        datePublished="2026-10-17"
         dateModified={LAST_UPDATED}
         faq={faq}
       />
@@ -87,6 +72,7 @@ export default async function LaTeXPageNumberingPage() {
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>Page Numbering in LaTeX: \pagenumbering, fancyhdr and Starting Pages</h1>
+          <p className="text-sm text-muted-foreground">Updated December 1, 2026</p>
 
           <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40 break-words">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
@@ -426,57 +412,49 @@ The number sits in the bottom right corner of every page.
           </p>
 
           {/* ── per chapter ── */}
-          <h2>Restarting Page Numbers in Every Chapter</h2>
+          <h2>Fix duplicate page destinations with hyperref</h2>
           <p>
-            Manuals and standards sometimes number pages 1-1, 1-2, 2-1, 2-2. The tempting one-liner{' '}
-            <code>{`\\counterwithin{page}{chapter}`}</code> does <strong>not</strong> work: it
-            resets <code>page</code> to 0 at the moment <code>\chapter</code> steps the chapter
-            counter, which is after the page break, so every chapter opener prints 0. Use the{' '}
-            <code>chappg</code> package, which defines a <code>bychapter</code> numbering style and
-            handles front matter, appendices and the separator correctly:
+            A printed page number and a PDF destination are different things. Restarting Arabic
+            numbering can create two destinations named <code>page.1</code>, even when the first
+            number is hidden with an empty page style. A warning about an identifier already
+            being used means a link may land on the earlier page. Hiding the footer does not
+            remove its anchor.
           </p>
-          <pre><code>{`\\documentclass{report}
-\\usepackage{chappg}        % pages are numbered 1-1, 1-2, 2-1, ...
-\\renewcommand{\\chappgsep}{--}   % optional: en dash instead of hyphen
+          <pre><code>{`\\documentclass{article}
+\\usepackage[hidelinks]{hyperref}
 \\begin{document}
-\\pagenumbering{bychapter}  % issued automatically unless you load [noauto]
-\\chapter{First}
-\\chapter{Second}
+\\hypersetup{pageanchor=false}
+\\begin{titlepage}
+\\centering
+A report without a numbered cover
+\\end{titlepage}
+\\clearpage
+\\hypersetup{pageanchor=true}
+\\pagenumbering{roman}
+\\tableofcontents
+\\clearpage
+\\pagenumbering{arabic}
+\\section{Results}
+See page~\\pageref{sec:data}.
+\\clearpage
+\\section{Data}\\label{sec:data}
+The second body page.
 \\end{document}`}</code></pre>
           <p>
-            If you prefer not to add a package, hook the reset onto <code>\chapter</code> with{' '}
-            <code>etoolbox</code>. The reset happens before the chapter&apos;s own page break, so
-            the opener is page 1:
+            Here only the cover has page anchors disabled. Roman front matter and Arabic body
+            pages have distinct names under hyperref&apos;s default settings. Re-enable anchors
+            before content that needs page links, and finish the cover before changing the
+            setting. Do not disable anchors for the whole document just to suppress a warning:
+            that sacrifices useful page destinations.
           </p>
-          <pre><code>{`\\usepackage{etoolbox}
-\\pretocmd{\\chapter}{\\cleardoublepage\\setcounter{page}{1}}{}{}
-\\renewcommand{\\thepage}{\\thechapter-\\arabic{page}}`}</code></pre>
-
-          {/* ── beamer ── */}
-          <h2>Frame Numbers in Beamer</h2>
           <p>
-            Beamer slides have a frame counter rather than a page counter. Most themes hide it;
-            the quickest way to show &ldquo;3 / 20&rdquo; is the built-in footline template:
+            Compile twice and inspect both the log and the linked page reference. If a template
+            intentionally repeats printed numbers, consult its hyperref configuration;{' '}
+            <code>hypertexnames=false</code> uses artificial destination names but changes how
+            page anchors are named and can affect index links. Do not apply it blindly to a
+            document with an index. Also distinguish the PDF viewer&apos;s physical page count
+            from the logical page label: the third PDF page can correctly be printed as page 1.
           </p>
-          <pre><code>{`\\documentclass{beamer}
-\\setbeamertemplate{navigation symbols}{}      % remove the navigation bar
-\\setbeamertemplate{footline}[frame number]    % "3 / 20" bottom right
-
-% or build your own footline
-\\setbeamertemplate{footline}{%
-  \\hfill\\insertframenumber\\,/\\,\\inserttotalframenumber
-  \\hspace{2em}\\vspace{1em}%
-}`}</code></pre>
-          <p>
-            <code>\insertframenumber</code> and <code>\inserttotalframenumber</code> are the two
-            macros to know; the total is read from the <code>.aux</code> file, so it needs a second
-            compile. Backup slides should not count: give them the{' '}
-            <code>[noframenumbering]</code> frame option, or load{' '}
-            <code>appendixnumberbeamer</code> and put <code>\appendix</code> before them, which
-            also restarts the frame count for the appendix.
-          </p>
-
-          {/* ── Errors ── */}
           <h2>Common Errors</h2>
           <div className="overflow-x-auto">
           <table>
@@ -566,57 +544,13 @@ Appendix pages continue the arabic sequence.
 
           {/* ── FAQ ── */}
           <h2>Frequently Asked Questions</h2>
-          <h3>How do I add page numbers in LaTeX?</h3>
-          <p>
-            Page numbers are on by default: the <code>article</code>, <code>report</code> and{' '}
-            <code>book</code> classes print <code>\thepage</code> in the footer or header of every
-            page. If they are missing, a <code>{`\\pagestyle{empty}`}</code> or{' '}
-            <code>{`\\thispagestyle{empty}`}</code> has switched them off; put{' '}
-            <code>{`\\pagestyle{plain}`}</code> after <code>{`\\begin{document}`}</code> for a
-            centred number in the footer, or use fancyhdr with{' '}
-            <code>{`\\fancyfoot[C]{\\thepage}`}</code>.
-          </p>
-          <h3>How do I start page numbering from a specific page in LaTeX?</h3>
-          <p>
-            Write <code>{`\\setcounter{page}{n}`}</code> at the point where the numbering should
-            change; that page is then numbered <em>n</em>. If you also switch the style, put{' '}
-            <code>\clearpage</code>, then <code>{`\\pagenumbering{arabic}`}</code>, then{' '}
-            <code>{`\\setcounter{page}{n}`}</code>, because <code>\pagenumbering</code> resets the
-            counter to 1.
-          </p>
-          <h3>How do I remove the page number from the first page?</h3>
-          <p>
-            Put <code>{`\\thispagestyle{empty}`}</code> on that page. In an article with{' '}
-            <code>\maketitle</code> it must come after <code>\maketitle</code>, which sets the{' '}
-            <code>plain</code> style on the title page itself. To remove page numbers from every
-            page, use <code>{`\\pagestyle{empty}`}</code> instead.
-          </p>
-          <h3>How do I use roman numerals for the front matter and arabic numbers after?</h3>
-          <p>
-            Write <code>{`\\pagenumbering{roman}`}</code> at the start of the document and{' '}
-            <code>\clearpage</code> followed by <code>{`\\pagenumbering{arabic}`}</code> where the
-            main text begins; the arabic numbering restarts at 1. In the <code>book</code> class,{' '}
-            <code>\frontmatter</code> and <code>\mainmatter</code> do both switches for you.
-          </p>
-          <h3>How do I put the page number in the bottom right or top right corner?</h3>
-          <p>
-            Load fancyhdr, then write <code>{`\\pagestyle{fancy}`}</code>,{' '}
-            <code>{`\\fancyhf{}`}</code> to clear the defaults, and{' '}
-            <code>{`\\fancyfoot[R]{\\thepage}`}</code> for the bottom right or{' '}
-            <code>{`\\fancyhead[R]{\\thepage}`}</code> for the top right. <code>L</code> and{' '}
-            <code>C</code> give the left and centre positions. Redefine the <code>plain</code> style
-            with <code>{`\\fancypagestyle{plain}`}</code> if title and chapter pages should match.
-          </p>
-          <h3>How do I show &quot;Page X of Y&quot; in LaTeX?</h3>
-          <p>
-            Load the <code>lastpage</code> package and write the total as{' '}
-            <code>{`\\pageref{LastPage}`}</code>, for example{' '}
-            <code>{`\\fancyfoot[C]{Page \\thepage\\ of \\pageref{LastPage}}`}</code> with
-            fancyhdr. Compile twice so the label is known; with hyperref use{' '}
-            <code>{`\\pageref*{LastPage}`}</code> to avoid a link.
-          </p>
+          {faq.map(({ question, answer }) => (
+            <section key={question}>
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </section>
+          ))}
 
-          {/* ── Next Steps ── */}
           <h2>Next Steps</h2>
           <p>Page numbers sorted? Keep working on the layout:</p>
           <ul>
@@ -627,14 +561,13 @@ Appendix pages continue the arabic sequence.
           </ul>
 
           {/* ── Free LaTeX Tools ── */}
-          <h2>Free LaTeX Tools</h2>
-          <ul>
-            <li><Link href="https://tools.useoctree.com/tools/latex-preview" target="_blank" rel="noopener noreferrer">LaTeX Preview</Link> &ndash; Test page styles and fancyhdr settings with a live PDF preview</li>
-            <li><Link href="https://tools.useoctree.com/tools/ai-latex-generator" target="_blank" rel="noopener noreferrer">AI LaTeX Generator</Link> &ndash; Generate LaTeX from text descriptions</li>
-            <li><Link href="https://tools.useoctree.com/symbols" target="_blank" rel="noopener noreferrer">LaTeX Symbols Reference</Link> &ndash; Browse math operators and special characters</li>
-          </ul>
-
-          <RelatedPosts searchTerm="LaTeX page layout" title="Related Articles" />
+          <h2>Documentation and a place to test</h2>
+          <p>
+            Consult the <a href="https://ctan.org/pkg/hyperref">hyperref documentation</a> and{' '}
+            <a href="https://ctan.org/pkg/fancyhdr">fancyhdr documentation</a> for supported options.
+            Test a complete example in <a href="https://tools.useoctree.com/tools/latex-preview">LaTeX Preview</a>,
+            then check the PDF with your final document class.
+          </p>
 
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
             <h3 className="text-lg font-semibold mb-2">Fix page numbering faster with AI</h3>
@@ -649,7 +582,7 @@ Appendix pages continue the arabic sequence.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Open Octree →
             </Link>
           </div>
         </article>
