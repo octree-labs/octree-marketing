@@ -8,7 +8,6 @@ import {
   generateBreadcrumbSchema,
   getLearnBreadcrumbs,
 } from '@/utilities/generateBreadcrumbs'
-import { RelatedPosts } from '@/components/Learn/related-posts'
 import { LearnSchema } from '@/components/Learn/schema'
 
 export const dynamic = 'force-static'
@@ -21,12 +20,12 @@ const page = {
   slug: 'font-size',
   title: 'Font Size in LaTeX: \\tiny to \\Huge, Document Size and Custom Sizes',
   seoTitle: 'Font Size in LaTeX: \\tiny to \\Huge and \\fontsize',
-  description: 'Change font size in LaTeX: \\documentclass[12pt], ten commands from \\tiny to \\Huge with point sizes, \\fontsize{}{}\\selectfont, and 14pt+ with extarticle.',
+  description: 'Change LaTeX font size with class options, tiny to Huge and fontsize. Test paragraph grouping, baseline spacing and scalable fonts.',
   keywords: 'latex font size, font size latex, text size latex, latex text size, size latex font, latex font size commands, latex change font size, latex tiny, latex huge, latex large, latex small, latex normalsize, latex fontsize selectfont, fontsize latex, latex 12pt, latex 14pt, extsizes, extarticle, scrartcl fontsize, latex caption font size, latex footnote size, latex section font size, latex math font size, beamer font size, relsize, latex font shape not available',
 }
 
 /** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-13'
+const LAST_UPDATED = '2026-12-01'
 
 /** The ten size commands: point size and baseline skip at 10pt, 11pt and 12pt. */
 const sizes: { cmd: string; pt10: string; pt11: string; pt12: string; render: number }[] = [
@@ -44,37 +43,22 @@ const sizes: { cmd: string; pt10: string; pt11: string; pt12: string; render: nu
 
 const faq: FaqItem[] = [
   {
-    question: 'How do you change the font size in LaTeX?',
-    answer:
-      'For the whole document, set the class option: \\documentclass[12pt]{article} (the standard classes accept 10pt, 11pt and 12pt). For a passage, use one of the ten size commands inside braces, such as {\\large text} or {\\small text}. For an exact size, write {\\fontsize{14}{17}\\selectfont text}.',
+    "question": "How do I change the font size in LaTeX?",
+    "answer": "Use a class option such as \\documentclass[12pt]{article} for the document, {\\large text} for a passage, or \\fontsize{14}{19}\\selectfont for a custom size with a scalable font."
   },
   {
-    question: 'What are the font sizes in LaTeX?',
-    answer:
-      'From smallest to largest: \\tiny, \\scriptsize, \\footnotesize, \\small, \\normalsize, \\large, \\Large, \\LARGE, \\huge and \\Huge. In a 10pt document they are 5, 7, 8, 9, 10, 12, 14.4, 17.28, 20.74 and 24.88pt. Their values depend on the class and base size, but not every command increases: \\Huge is 24.88pt in all three standard base sizes.',
+    "question": "Why does large text affect the following paragraph?",
+    "answer": "Size commands are declarations. Write {\\large text}, not \\large{text}, so the declaration is inside the group. End a resized paragraph with \\par before closing that group."
   },
   {
-    question: 'How do I get 14pt or larger text in LaTeX?',
-    answer:
-      'The standard classes ignore 14pt. Use \\documentclass[14pt]{extarticle} from the extsizes bundle (8pt to 20pt), or a KOMA-Script class with any size: \\documentclass[fontsize=14pt]{scrartcl}. For a single passage, {\\fontsize{14}{17}\\selectfont text} works in any class.',
+    "question": "Why does a custom size have the wrong line spacing?",
+    "answer": "The paragraph may end after its size group closes, or an existing line-spread multiplier may change the effective baseline. Test a wrapping paragraph, not just a single word, in the final template."
   },
   {
-    question: 'What does \\fontsize{}{}\\selectfont do?',
-    answer:
-      '\\fontsize{size}{baselineskip} sets the font size and the distance between lines, and \\selectfont applies it. Without \\selectfont nothing changes. A baseline skip about 1.2 times the size matches LaTeX defaults, e.g. \\fontsize{14}{17}. Load lmodern so every size is available.',
-  },
-  {
-    question: 'Why does \\large{text} make the rest of my paragraph large?',
-    answer:
-      'The size commands are declarations and take no argument. In \\large{text} the command sits outside the braces, so it stays active until the end of the enclosing group. Put it inside: {\\large text}. End a resized paragraph with \\par inside the braces so the line spacing matches.',
-  },
-  {
-    question: 'How do I change font size in math mode?',
-    answer:
-      'Text size commands are not allowed inside math and give "Command \\small invalid in math mode". Put the command outside: {\\small $x^2$}. To change the style of the math itself, use \\displaystyle, \\textstyle, \\scriptstyle or \\scriptscriptstyle.',
-  },
+    "question": "Can the standard article class use 14pt as its base size?",
+    "answer": "Its standard base options are 10pt, 11pt and 12pt. Use extarticle for its supported larger sizes or a class such as scrartcl with a fontsize option; follow publisher restrictions before switching classes."
+  }
 ]
-
 export default async function LaTeXFontSizePage() {
   return (
     <div className="pt-24 pb-24">
@@ -101,6 +85,7 @@ export default async function LaTeXFontSizePage() {
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>Font Size in LaTeX: \tiny to \Huge, Document Size and Custom Sizes</h1>
+          <p className="text-sm text-muted-foreground">Updated December 1, 2026</p>
 
           <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40 break-words">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
@@ -305,19 +290,38 @@ baseline, and it wraps correctly across lines.\\par}
             is the same design in a scalable format.
           </p>
 
-          <h3>How \linespread fits in</h3>
+          <h3>Verify the baseline, not just the letter height</h3>
           <p>
-            <code>\fontsize</code> sets the baseline skip directly, while{' '}
-            <code>{`\\linespread{factor}`}</code> multiplies whatever baseline skip the current size
-            defines. <code>{`\\linespread{1.25}`}</code> in the preamble gives roughly one-and-a-half
-            spacing throughout (<code>{`\\linespread{1.6}`}</code> is about double), without
-            touching the font size. Like <code>\fontsize</code>, it
-            only takes effect at the next <code>\selectfont</code> or size command, which is why
-            in the body you write <code>{`\\linespread{1.25}\\selectfont`}</code>. For the usual
-            double-spacing requirement, the <code>setspace</code> package is more precise:{' '}
-            <code>\onehalfspacing</code>, <code>\doublespacing</code> and the{' '}
-            <code>spacing</code> environment handle footnotes and floats correctly, which a bare{' '}
-            <code>\linespread</code> does not.
+            A size change has two independent results: glyph size and baseline spacing.
+            A short sample on one line cannot show whether the second is correct. Test a
+            wrapping paragraph inside a narrow box, ending it before the size group closes.
+            The following example deliberately produces several lines without manual line breaks.
+          </p>
+          <pre><code>{`\\documentclass{article}
+\\usepackage{lmodern}
+\\begin{document}
+\\noindent\\begin{minipage}{0.55\\linewidth}
+{\\fontsize{14}{19}\\selectfont
+This paragraph is deliberately long enough to wrap. Its baseline spacing
+is selected while the paragraph ends, so the lines retain the intended
+nineteen-point baseline distance inside this narrow panel.\\par}
+Normal text resumes at the class size after the group.
+\\end{minipage}
+\\end{document}`}</code></pre>
+          <p>
+            Move the closing brace after <code>\par</code>, not before it. A declaration
+            outside the group can leak into later text; a paragraph ended outside the group
+            can instead use the restored spacing. These are different bugs with different
+            fixes. Tall inline material can still increase individual line distances, so
+            baseline spacing is not a promise that every possible formula fits unchanged.
+          </p>
+          <p>
+            Existing line-spread settings also matter: <code>\linespread</code> supplies a
+            multiplier applied when a font is selected. Test custom sizes in the final
+            template rather than assuming the second <code>\fontsize</code> argument is the
+            final measured separation under every spacing package. For a required double-spaced
+            manuscript, use the template&apos;s spacing controls instead of shrinking the font
+            to force a page limit.
           </p>
 
           <h2>Font Size for Specific Elements</h2>
@@ -539,84 +543,14 @@ $\\displaystyle \\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$ with display-size limits.
 
 \\end{document}`}</code></pre>
 
-          <h2>Quick Reference</h2>
-          <div className="overflow-x-auto">
-          <table>
-            <thead>
-              <tr>
-                <th>Task</th>
-                <th>Command</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Body size for the whole document</td><td><code>{`\\documentclass[12pt]{article}`}</code></td></tr>
-              <tr><td>Body size 8&ndash;20pt</td><td><code>{`\\documentclass[14pt]{extarticle}`}</code></td></tr>
-              <tr><td>Smaller text</td><td><code>{`{\\small ...}`}</code>, <code>{`{\\footnotesize ...}`}</code>, <code>{`{\\scriptsize ...}`}</code>, <code>{`{\\tiny ...}`}</code></td></tr>
-              <tr><td>Larger text</td><td><code>{`{\\large ...}`}</code>, <code>{`{\\Large ...}`}</code>, <code>{`{\\LARGE ...}`}</code>, <code>{`{\\huge ...}`}</code>, <code>{`{\\Huge ...}`}</code></td></tr>
-              <tr><td>Back to the body size</td><td><code>\normalsize</code></td></tr>
-              <tr><td>Multi-paragraph block</td><td><code>{`\\begin{small} ... \\end{small}`}</code></td></tr>
-              <tr><td>Exact size</td><td><code>{`\\fontsize{14}{17}\\selectfont`}</code> (with <code>lmodern</code>)</td></tr>
-              <tr><td>Line spacing</td><td><code>{`\\linespread{1.5}`}</code> or <code>setspace</code></td></tr>
-              <tr><td>Caption size</td><td><code>{`\\usepackage[font=small]{caption}`}</code></td></tr>
-              <tr><td>Footnote size</td><td><code>{`\\renewcommand{\\footnotesize}{\\small}`}</code></td></tr>
-              <tr><td>Section title size</td><td><code>{`\\titleformat*{\\section}{\\large\\bfseries}`}</code> (titlesec)</td></tr>
-              <tr><td>Header size</td><td><code>{`\\fancyhead[L]{\\small ...}`}</code> (fancyhdr)</td></tr>
-              <tr><td>Math style</td><td><code>\displaystyle</code>, <code>\textstyle</code>, <code>\scriptstyle</code>, <code>\scriptscriptstyle</code></td></tr>
-              <tr><td>Script sizes in math</td><td><code>{`\\DeclareMathSizes{10}{10}{7}{5}`}</code></td></tr>
-              <tr><td>One step smaller/larger than current</td><td><code>\smaller</code>, <code>\larger</code>, <code>{`\\relsize{n}`}</code> (relsize)</td></tr>
-              <tr><td>Beamer base size</td><td><code>{`\\documentclass[14pt]{beamer}`}</code></td></tr>
-            </tbody>
-          </table>
-          </div>
 
           <h2>Frequently Asked Questions</h2>
-          <h3>How do you change the font size in LaTeX?</h3>
-          <p>
-            For the whole document, set the class option:{' '}
-            <code>{`\\documentclass[12pt]{article}`}</code> (the standard classes accept 10pt, 11pt
-            and 12pt). For a passage, use one of the ten size commands inside braces, such as{' '}
-            <code>{`{\\large text}`}</code> or <code>{`{\\small text}`}</code>. For an exact size,
-            write <code>{`{\\fontsize{14}{17}\\selectfont text}`}</code>.
-          </p>
-          <h3>What are the font sizes in LaTeX?</h3>
-          <p>
-            From smallest to largest: <code>\tiny</code>, <code>\scriptsize</code>,{' '}
-            <code>\footnotesize</code>, <code>\small</code>, <code>\normalsize</code>,{' '}
-            <code>\large</code>, <code>\Large</code>, <code>\LARGE</code>, <code>\huge</code> and{' '}
-            <code>\Huge</code>. In a 10pt document they are 5, 7, 8, 9, 10, 12, 14.4, 17.28, 20.74
-            and 24.88pt. Their values depend on the class and base size, but not every command
-            increases: <code>\Huge</code> stays at 24.88pt in all three standard base sizes.
-          </p>
-          <h3>How do I get 14pt or larger text in LaTeX?</h3>
-          <p>
-            The standard classes ignore 14pt. Use <code>{`\\documentclass[14pt]{extarticle}`}</code>{' '}
-            from the extsizes bundle (8pt to 20pt), or a KOMA-Script class with any size:{' '}
-            <code>{`\\documentclass[fontsize=14pt]{scrartcl}`}</code>. For a single passage,{' '}
-            <code>{`{\\fontsize{14}{17}\\selectfont text}`}</code> works in any class.
-          </p>
-          <h3>What does \fontsize&#123;&#125;&#123;&#125;\selectfont do?</h3>
-          <p>
-            <code>{`\\fontsize{size}{baselineskip}`}</code> sets the font size and the distance
-            between lines, and <code>\selectfont</code> applies it. Without{' '}
-            <code>\selectfont</code> nothing changes. A baseline skip about 1.2 times the size
-            matches LaTeX defaults, e.g. <code>{`\\fontsize{14}{17}`}</code>. Load{' '}
-            <code>lmodern</code> so every size is available.
-          </p>
-          <h3>Why does \large&#123;text&#125; make the rest of my paragraph large?</h3>
-          <p>
-            The size commands are declarations and take no argument. In{' '}
-            <code>{`\\large{text}`}</code> the command sits outside the braces, so it stays active
-            until the end of the enclosing group. Put it inside: <code>{`{\\large text}`}</code>. End
-            a resized paragraph with <code>\par</code> inside the braces so the line spacing
-            matches.
-          </p>
-          <h3>How do I change font size in math mode?</h3>
-          <p>
-            Text size commands are not allowed inside math and give &quot;Command \small invalid
-            in math mode&quot;. Put the command outside: <code>{`{\\small $x^2$}`}</code>. To change
-            the style of the math itself, use <code>\displaystyle</code>, <code>\textstyle</code>,{' '}
-            <code>\scriptstyle</code> or <code>\scriptscriptstyle</code>.
-          </p>
+          {faq.map(({ question, answer }) => (
+            <section key={question}>
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </section>
+          ))}
 
           <h2>Next Steps</h2>
           <p>For baseline spacing, see <Link href="/learn/spacing">spacing in LaTeX</Link>.
@@ -627,12 +561,13 @@ $\\displaystyle \\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$ with display-size limits.
             <li><Link href="/learn/footnotes">LaTeX Footnotes</Link> &ndash; Footnote numbering, placement and spacing</li>
           </ul>
 
-          <h2>Free LaTeX Tools</h2>
-          <ul>
-            <li><Link href="https://tools.useoctree.com/tools/latex-preview" target="_blank" rel="noopener noreferrer">LaTeX Preview</Link> &ndash; Compare font sizes with a live PDF preview</li>
-          </ul>
-
-          <RelatedPosts searchTerm="LaTeX" title="Related Articles" />
+          <h2>Documentation and a place to test</h2>
+          <p>
+            Consult the <a href="https://www.latex-project.org/help/documentation/fntguide.pdf">LaTeX font selection guide documentation</a> and{' '}
+            <a href="https://ctan.org/pkg/extsizes">extsizes documentation</a> for supported options.
+            Test a complete example in <a href="https://tools.useoctree.com/tools/latex-preview">LaTeX Preview</a>,
+            then check the PDF with your final document class.
+          </p>
 
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
             <h3 className="text-lg font-semibold mb-2">Try your font size settings in Octree</h3>
@@ -646,7 +581,7 @@ $\\displaystyle \\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$ with display-size limits.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Open Octree →
             </Link>
           </div>
         </article>

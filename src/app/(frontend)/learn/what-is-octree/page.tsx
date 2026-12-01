@@ -4,7 +4,7 @@ import React from 'react'
 
 import { buttonVariants } from '@/components/ui/button'
 import { LearnSchema } from '@/components/Learn/schema'
-import { KEY_FEATURES, KNOWN_LIMITS, OCTREE_SUMMARY, PRICING_LINES, SITE_LINKS } from '@/data/octree-facts'
+import { EDITOR_ACCESS_NOTE, KEY_FEATURES, KNOWN_LIMITS, OCTREE_SUMMARY, PRICING_LINES, SITE_LINKS } from '@/data/octree-facts'
 import { generateBreadcrumbSchema, getLearnBreadcrumbs } from '@/utilities/generateBreadcrumbs'
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 
@@ -16,7 +16,7 @@ const page = {
   title: 'What is Octree? The AI LaTeX Editor, Explained',
   seoTitle: 'What is Octree? AI LaTeX Editor Explained',
   description:
-    'Octree is a browser-based AI LaTeX editor: the AI proposes edits you accept or reject, and documents compile to PDF with TeX Live. Free plan; Pro $9.99/month.',
+    'Octree is a browser-based AI LaTeX editor with PDF compiling. Pro is $9.99/month; new accounts may need a paid plan during onboarding despite the free tier.',
   keywords:
     'what is octree, octree latex, octree ai latex editor, ai latex editor, octree pricing, octree review',
 }
@@ -27,7 +27,7 @@ const faq: FaqItem[] = [
   {
     question: 'Is Octree free?',
     answer:
-      'Yes. The free plan includes 5 AI edits per day, unlimited projects and files, and PDF compiling and preview. Pro costs $9.99 a month (or $79 a year, or $29 for a 4-month semester pass) and adds 500 AI edits a month, AI document generation and PDF/ZIP export. Lower regional prices apply automatically in many countries.',
+      `The free tier includes 5 AI edits per day, unlimited projects and files, and PDF compiling and preview. ${EDITOR_ACCESS_NOTE} Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off $4.99 export unlock. Pro costs $9.99 a month, $79 a year or $29 every 4 months on the recurring semester subscription (cancel anytime), and adds 500 AI edits a month, AI document generation and PDF/ZIP export. Lower regional prices apply automatically in many countries.`,
   },
   {
     question: 'Do I need to install LaTeX to use Octree?',
@@ -68,7 +68,7 @@ export default async function LearnPage() {
         title={page.title}
         description={page.description}
         datePublished={LAST_UPDATED}
-        dateModified={LAST_UPDATED}
+        dateModified="2026-12-01"
         faq={faq}
       />
       <div className="container">
@@ -83,7 +83,8 @@ export default async function LearnPage() {
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>{page.title}</h1>
           <p className="lead">
-            {OCTREE_SUMMARY} It has a free plan with 5 AI edits a day; Pro costs $9.99 a month.
+            {OCTREE_SUMMARY} The free tier includes 5 AI edits a day; Pro costs $9.99 a month.
+            New accounts may need a paid plan during onboarding before entering the editor.
           </p>
 
           <h2>Who Octree is for</h2>
@@ -186,8 +187,8 @@ export default async function LearnPage() {
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
             <h2 className="text-lg font-semibold mb-2">Try Octree on your own document</h2>
             <p className="text-muted-foreground mb-4">
-              Create a free account, upload a .tex file or an Overleaf ZIP, and ask the assistant for
-              the change you would otherwise look up.
+              Create an account and check the onboarding plans; a paid plan may be required for
+              editor access. Once inside, upload a .tex file or an Overleaf ZIP and ask for a change.
             </p>
             <Link
               href={SITE_LINKS.signUp}
@@ -195,7 +196,7 @@ export default async function LearnPage() {
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

@@ -8,7 +8,6 @@ import {
   generateBreadcrumbSchema,
   getLearnBreadcrumbs,
 } from '@/utilities/generateBreadcrumbs'
-import { RelatedPosts } from '@/components/Learn/related-posts'
 import { LearnSchema } from '@/components/Learn/schema'
 
 export const dynamic = 'force-static'
@@ -19,13 +18,13 @@ const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs)
 
 const page = {
   slug: 'footnotes',
-  title: 'LaTeX Footnotes – Complete Guide 2026',
-  description: 'How to add footnotes in LaTeX with \\footnote, put footnotes in tables, headings and captions, use symbols or no number, and change footnote size and spacing with footmisc.',
+  title: 'LaTeX Footnotes',
+  description: 'Add LaTeX footnotes and table notes. Keep mark/text pairs together, understand minipage counters, and check PDF link destinations.',
   keywords: 'latex footnote, footnote in latex, latex footnote table, footnote in table latex, latex footnote symbol, latex footnote without number, footnote size latex, latex footnotemark, latex footnotetext, threeparttable, footmisc, latex thanks footnote',
 }
 
 /** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-10'
+const LAST_UPDATED = '2026-12-01'
 
 const faq: FaqItem[] = [
   {
@@ -76,6 +75,7 @@ export default async function LaTeXFootnotesPage() {
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>LaTeX Footnotes</h1>
+          <p className="text-sm text-muted-foreground">Updated December 1, 2026</p>
           <p className="lead">
             A footnote in LaTeX takes one command: <code>{`\\footnote{text}`}</code>. LaTeX
             numbers it, places the mark in the text, and typesets the note at the bottom of the
@@ -94,9 +94,8 @@ export default async function LaTeXFootnotesPage() {
           <pre><code>{`\\documentclass{article}
 \\begin{document}
 
-LaTeX was first released in 1984.\\footnote{Leslie Lamport wrote the
-original version on top of Donald Knuth's \\TeX.} It is still the standard
-for mathematical typesetting.
+The measurement uses a calibrated sensor.\\footnote{Calibration was
+performed before the first trial.} The next sentence continues normally.
 
 \\end{document}`}</code></pre>
           <p>
@@ -352,24 +351,48 @@ for mathematical typesetting.
           </p>
 
           {/* ── hyperref ── */}
-          <h2>Footnotes and hyperref</h2>
+          <h2>Keep separate footnote counters separate</h2>
           <p>
-            With <code>hyperref</code>, ordinary footnote marks normally link to their text.
-            Manually numbered marks, repeated marks, and separated mark/text pairs need testing:
-            the printed counter and the internal hyperlink destination are not the same thing.
-            Matching numbers alone do not prove the link is correct. Compile twice and click
-            the marks in the PDF, especially after rearranging notes.
+            A minipage owns its footnotes: they appear at the bottom of the box and use the{' '}
+            <code>mpfootnote</code> counter. Ordinary text uses <code>footnote</code>. Changing
+            the printed symbol does not move a note from one area to the other. This distinction
+            matters when a boxed example is inserted between two ordinary page notes.
           </p>
-          <p>
-            A short section title keeps marks out of the table of contents, but PDF bookmarks
-            are a separate concern. Use <code>\texorpdfstring</code> to provide plain bookmark
-            text if necessary. Follow your installed <code>footmisc</code> and document class
-            documentation for compatibility. If footnote links remain unreliable, disable
-            only those links, leaving ordinary references and URLs clickable:
-          </p>
-          <pre><code>{`\\usepackage[hyperfootnotes=false]{hyperref}`}</code></pre>
+          <pre><code>{`\\documentclass{article}
+\\usepackage[hidelinks]{hyperref}
+\\begin{document}
+Before the panel.\\footnote{First page note.}
 
-          {/* ── Troubleshooting ── */}
+\\noindent\\begin{minipage}{0.7\\linewidth}
+A boxed explanation.\\footnote{This note belongs to the panel.}
+Another detail.\\footnote{A second panel note.}
+\\end{minipage}
+
+After the panel.\\footnote{Second page note.}
+\\end{document}`}</code></pre>
+          <p>
+            Expect page notes 1 and 2 and panel notes a and b with the standard article defaults.
+            Test the actual PDF after adding your class and packages; an enclosing environment
+            may introduce another box or change the notation. Do not reset the global counter
+            to make a panel look independent: it already has a separate counter, and a global
+            reset can duplicate later marks and hyperlink destinations.
+          </p>
+          <h3>Pair marks before adding another note</h3>
+          <p>
+            For split notes, an automatic <code>\footnotemark</code> increments the counter,
+            while <code>\footnotetext</code> uses its current value. Two marks followed by two
+            unnumbered text commands therefore do not create two reliable pairs. Keep each
+            mark/text pair adjacent when possible; if several table notes must travel together,
+            prefer <code>threeparttable</code> rather than manually coordinating page notes.
+          </p>
+          <p>
+            With hyperref, the printed number and the internal link target are separate.
+            Hard-coding the same optional number on two commands is not proof that clicking the
+            mark reaches the right note. Compile twice and click every separated or repeated
+            mark. If your template cannot support those links reliably, the{' '}
+            <code>hyperfootnotes=false</code> package option disables footnote links while
+            retaining ordinary references and URLs. It does not repair missing or misplaced text.
+          </p>
           <h2>Common Problems and Fixes</h2>
           <table>
             <thead>
@@ -499,15 +522,13 @@ interrupting the argument.
           </ul>
 
           {/* ── Free LaTeX Tools ── */}
-          <h2>Free LaTeX Tools</h2>
-          <ul>
-            <li><Link href="https://tools.useoctree.com/tools/latex-preview" target="_blank" rel="noopener noreferrer">LaTeX Preview</Link> &ndash; Test footnote code with live PDF preview</li>
-            <li><Link href="https://tools.useoctree.com/tools/table-to-latex" target="_blank" rel="noopener noreferrer">Excel to LaTeX</Link> &ndash; Convert spreadsheets to LaTeX tables</li>
-            <li><Link href="https://tools.useoctree.com/tools/citation-generator" target="_blank" rel="noopener noreferrer">Citation Generator</Link> &ndash; Generate BibTeX entries for your sources</li>
-            <li><Link href="https://tools.useoctree.com/symbols" target="_blank" rel="noopener noreferrer">LaTeX Symbols Reference</Link> &ndash; Browse math operators and special characters</li>
-          </ul>
-
-          <RelatedPosts searchTerm="LaTeX" title="Related Articles" />
+          <h2>Documentation and a place to test</h2>
+          <p>
+            Consult the <a href="https://ctan.org/pkg/footmisc">footmisc documentation</a> and{' '}
+            <a href="https://ctan.org/pkg/threeparttable">threeparttable documentation</a> for supported options.
+            Test a complete example in <a href="https://tools.useoctree.com/tools/latex-preview">LaTeX Preview</a>,
+            then check the PDF with your final document class.
+          </p>
 
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
             <h3 className="text-lg font-semibold mb-2">Fix footnote problems faster with AI</h3>
@@ -521,7 +542,7 @@ interrupting the argument.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Open Octree →
             </Link>
           </div>
         </article>

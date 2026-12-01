@@ -4,7 +4,7 @@ import React from 'react'
 
 import { buttonVariants } from '@/components/ui/button'
 import { LearnSchema } from '@/components/Learn/schema'
-import { SITE_LINKS } from '@/data/octree-facts'
+import { EDITOR_ACCESS_NOTE, SITE_LINKS } from '@/data/octree-facts'
 import { generateBreadcrumbSchema, getLearnBreadcrumbs } from '@/utilities/generateBreadcrumbs'
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 
@@ -40,8 +40,8 @@ const editors: Editor[] = [
     url: SITE_LINKS.www,
     bestFor: 'Writing alone with an AI that edits the LaTeX source for you.',
     ai: 'An assistant (Anthropic Claude models) that proposes line-level edits you accept or reject, generates complete documents from a prompt, and fixes failed compiles in one click. Compile API and MCP server for AI agents.',
-    price: 'Free (5 AI edits/day). Pro $9.99/month, $79/year or $29 per 4-month semester; lower regional prices in many countries.',
-    watchOut: 'No real-time collaboration yet; PDF/ZIP download needs Pro or a one-off export.',
+    price: 'Free tier (5 AI edits/day), subject to onboarding access. Pro $9.99/month, $79/year or a recurring $29 every 4 months for the semester subscription, until cancelled; lower regional prices in many countries.',
+    watchOut: `No real-time collaboration yet. ${EDITOR_ACCESS_NOTE} Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off $4.99 export unlock. The free export does not bypass onboarding access requirements.`,
   },
   {
     name: 'Overleaf (Overleaf AI)',
@@ -86,7 +86,7 @@ const faq: FaqItem[] = [
   {
     question: 'Is there a free AI LaTeX editor?',
     answer:
-      'Yes. Octree gives 5 AI edits a day on its free plan and Overleaf gives 5 AI uses a day. OpenAI Prism is free with a ChatGPT account but shuts down on January 1, 2027.',
+      `Octree has a free tier with 5 AI edits a day. ${EDITOR_ACCESS_NOTE} Overleaf gives 5 AI uses a day on its free plan. OpenAI Prism is free with a ChatGPT account but shuts down on January 1, 2027.`,
   },
   {
     question: 'Is OpenAI Prism shutting down?',
@@ -117,7 +117,7 @@ export default async function LearnPage() {
         title={page.title}
         description={page.description}
         datePublished={LAST_UPDATED}
-        dateModified={LAST_UPDATED}
+        dateModified="2026-12-01"
         faq={faq}
       />
       <div className="container">
@@ -251,8 +251,8 @@ export default async function LearnPage() {
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
             <h2 className="text-lg font-semibold mb-2">Try an AI LaTeX editor on your document</h2>
             <p className="text-muted-foreground mb-4">
-              Create a free Octree account, upload a .tex file or a ZIP from Overleaf or Prism, and
-              ask for the change you need. The free plan includes 5 AI edits a day.
+              Create an Octree account and check the onboarding plans; new accounts may need a paid
+              plan before entering the editor. Once inside, upload a .tex file or ZIP and ask for a change.
             </p>
             <Link
               href={SITE_LINKS.signUp}
@@ -260,7 +260,7 @@ export default async function LearnPage() {
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

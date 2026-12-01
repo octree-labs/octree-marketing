@@ -121,7 +121,7 @@ const toolLinks = [
 
 const productLinks = [
   link('Octree editor', SITE_LINKS.app, 'Sign in to write, edit with AI and compile LaTeX to PDF.'),
-  link('Sign up free', SITE_LINKS.signUp, 'Create a free account (5 AI edits a day).'),
+  link('Sign up', SITE_LINKS.signUp, 'Create an account and check the onboarding plans; new accounts may need a paid plan before entering the editor.'),
   link('Website and pricing', WWW, 'Product overview and current plans.'),
   link('About', `${WWW}/about`, 'Why Octree exists.'),
   link('Developer documentation', `${WWW}/developers`, 'LaTeX compile REST API and MCP server for AI agents.'),
@@ -135,7 +135,7 @@ export async function buildLlmsTxt(): Promise<string> {
   return [
     '# Octree',
     '',
-    `> ${OCTREE_SHORT_SUMMARY} Free plan available; Pro is $9.99/month.`,
+    `> ${OCTREE_SHORT_SUMMARY} The free tier includes 5 AI edits/day, but new accounts may need a paid plan during onboarding. Pro is $9.99/month.`,
     '',
     'www.useoctree.com hosts the product site, LaTeX guides and blog. The editor is at app.useoctree.com and free LaTeX tools and templates are at tools.useoctree.com (available in 16 languages; this file lists the English pages).',
     '',

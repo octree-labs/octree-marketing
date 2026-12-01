@@ -203,7 +203,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'footnotes',
     title: 'LaTeX Footnotes',
-    description: 'Add footnotes in LaTeX with \\footnote, put footnotes in tables and captions, use symbols instead of numbers, and style them with footmisc.',
+    description: 'Add LaTeX footnotes and table notes. Keep mark/text pairs together, understand minipage counters, and check PDF link destinations.',
     color: 'from-lime-500/10 to-lime-600/5',
   },
   {
@@ -221,7 +221,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'hyperlinks',
     title: 'LaTeX Hyperlinks',
-    description: 'Clickable links in LaTeX with hyperref: \\url, \\href, email links, internal references, link colors, removing link boxes, and PDF metadata.',
+    description: 'Create LaTeX hyperlinks with hyperref, href and url. Handle URL characters, PDF bookmarks, moving arguments and clickable references.',
     color: 'from-yellow-500/10 to-yellow-600/5',
   },
   {
@@ -233,13 +233,13 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'page-numbering',
     title: 'LaTeX Page Numbering',
-    description: 'Roman and arabic page numbers, starting at a given page, removing the number on the title page, fancyhdr footers, "Page X of Y" and Beamer frame numbers.',
+    description: 'Set LaTeX page numbers, roman front matter and fancyhdr footers. Fix hidden numbers and duplicate hyperref page destinations.',
     color: 'from-stone-500/10 to-stone-600/5',
   },
   {
     slug: 'horizontal-lines',
     title: 'Horizontal Line in LaTeX',
-    description: '\\hrule, \\rule and \\hrulefill, partial and centred lines, colored and dashed rules, table rules with booktabs, header rules and signature lines.',
+    description: 'Draw a LaTeX horizontal line with rule, hrule or hrulefill. Fix list widths, table rules and dividers stranded at page breaks.',
     color: 'from-zinc-500/10 to-zinc-600/5',
   },
   {
@@ -257,7 +257,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'font-size',
     title: 'Font Size in LaTeX',
-    description: 'Change font size in LaTeX: the ten size commands from \\tiny to \\Huge with exact point sizes, class options, extsizes, \\fontsize, and sizes for captions, footnotes and headings.',
+    description: 'Change LaTeX font size with class options, tiny to Huge and fontsize. Test paragraph grouping, baseline spacing and scalable fonts.',
     color: 'from-orange-500/10 to-amber-600/5',
   },
   {

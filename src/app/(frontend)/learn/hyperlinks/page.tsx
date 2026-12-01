@@ -8,7 +8,6 @@ import {
   generateBreadcrumbSchema,
   getLearnBreadcrumbs,
 } from '@/utilities/generateBreadcrumbs'
-import { RelatedPosts } from '@/components/Learn/related-posts'
 import { LearnSchema } from '@/components/Learn/schema'
 
 export const dynamic = 'force-static'
@@ -21,46 +20,31 @@ const page = {
   slug: 'hyperlinks',
   title: 'Links in LaTeX: hyperref, \\href, \\url and Clickable References',
   seoTitle: 'Links in LaTeX: hyperref, \\href and \\url',
-  description: 'Links in LaTeX with hyperref: \\href{url}{text}, \\url, \\hyperref and \\autoref for internal links, link colours, \\urlstyle{same}, % and # in URLs, xurl.',
+  description: 'Create LaTeX hyperlinks with hyperref, href and url. Handle URL characters, PDF bookmarks, moving arguments and clickable references.',
   keywords: 'links latex, latex links, link latex, latex link, how to add link in latex, latex hyperlink, hyperref latex, latex url, latex link, latex href, latex clickable link, latex hyperlink color, latex remove link box, latex link to section, latex email link, hidelinks, colorlinks, hypersetup, latex autoref, latex nameref, latex break long url',
 }
 
 /** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-10'
+const LAST_UPDATED = '2026-12-01'
 
 const faq: FaqItem[] = [
   {
-    question: 'How do you add a link in LaTeX?',
-    answer:
-      'Load \\usepackage{hyperref} near the end of the preamble, before packages such as cleveref and bookmark that extend it. Then \\href{https://example.org}{link text} links any text to an address, and \\url{https://example.org} prints the address itself as a clickable link. With hyperref loaded, \\ref, \\cite and the table of contents become clickable too.',
+    "question": "How do I create a clickable link in LaTeX?",
+    "answer": "Load hyperref, then use \\href{https://example.org}{descriptive text} for a named link or \\url{https://example.org} for a printed address. Check the PDF annotation as well as the visible text."
   },
   {
-    question: 'What is the difference between \\url and \\href in LaTeX?',
-    answer:
-      '\\url{address} prints the address in a typewriter font and links it. \\href{address}{text} prints only the text you give and links that text to the address. Use \\url when readers of a printed copy need to see the address, and \\href when the link text should read as part of the sentence.',
+    "question": "How do I remove colored boxes without disabling links?",
+    "answer": "Load hyperref with hidelinks or set \\hypersetup{hidelinks}. This hides the visible link decoration while retaining clickable PDF links."
   },
   {
-    question: 'How do I link to a section or figure in LaTeX?',
-    answer:
-      'Put \\label{sec:intro} after the \\section command (or after \\caption in a figure), load hyperref, and refer to it with \\ref{sec:intro}, \\autoref{sec:intro} for "section 1" with the word included in the link, or \\hyperref[sec:intro]{any text} to choose the link text yourself. Compile twice so the references resolve.',
+    "question": "How do I use a URL containing percent signs in a footnote?",
+    "answer": "Define it outside the footnote with \\urldef{\\dataseturl}\\url{...}, then use \\dataseturl inside the note. The address is read safely before the surrounding argument can interpret percent as a comment."
   },
   {
-    question: 'How do I remove the red boxes around links in LaTeX?',
-    answer:
-      'Load hyperref with \\usepackage[hidelinks]{hyperref} for clickable links with no boxes and no colour, or set \\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue} to colour the link text instead of drawing boxes. The boxes never appear in print either way; they only show in PDF viewers.',
-  },
-  {
-    question: 'Why does a URL with % or # break inside a footnote?',
-    answer:
-      'Inside the argument of another command, such as \\footnote, TeX reads % as the start of a comment and # as a macro parameter before \\url sees them, giving errors like "Illegal parameter number in definition of \\Hy@tempa" or "File ended while scanning use of \\@footnotetext". Escape the characters in \\href (\\%, \\#), or define the address in advance with \\urldef{\\mylink}\\url{...} and use \\mylink in the footnote.',
-  },
-  {
-    question: 'How do I break a long URL across lines in LaTeX?',
-    answer:
-      'Load the xurl package after hyperref, \\usepackage{xurl}, and URLs can break after any character. For a lighter touch, \\usepackage[hyphens]{url} before hyperref allows breaks at hyphens as well as at slashes and dots.',
-  },
+    "question": "Why is math missing from a PDF bookmark?",
+    "answer": "Bookmarks use PDF strings rather than typeset mathematics. Use \\texorpdfstring{typeset version}{plain-text version} in the heading and inspect the bookmark panel after compiling twice."
+  }
 ]
-
 export default async function LaTeXHyperlinksPage() {
   return (
     <div className="pt-24 pb-24">
@@ -87,6 +71,7 @@ export default async function LaTeXHyperlinksPage() {
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>Links in LaTeX: hyperref, \href, \url and Clickable References</h1>
+          <p className="text-sm text-muted-foreground">Updated December 1, 2026</p>
 
           <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40 break-words">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
@@ -356,25 +341,44 @@ As noted \\hyperlink{data-note}{earlier}, the data are recent.`}</code></pre>
 \\href{mailto:ada@example.edu?subject=Question%20about%20the%20paper}{Email the author}`}</code></pre>
 
           {/* ── Fragile contexts ── */}
-          <h2>Links in Section Titles, Captions and Footnotes</h2>
+          <h2>Separate printed headings, contents entries and bookmarks</h2>
           <p>
-            Section titles and captions are written to the table of contents and to PDF bookmarks.
-            Bookmarks are plain strings: no math, no formatting, no links. hyperref warns{' '}
-            <em>&ldquo;Token not allowed in a PDF string&rdquo;</em> and drops the offending
-            tokens. <code>\texorpdfstring</code> gives two versions, one for TeX and one for the
-            bookmark:
+            A heading can have three outputs: typeset text, a table-of-contents entry and a PDF
+            bookmark. A short optional title controls the contents and running headings;{' '}
+            <code>\texorpdfstring</code> supplies a plain-text alternative for a PDF string.
+            Neither is a general escape mechanism for arbitrary URLs. Keep a destination with
+            percent signs outside moving arguments by defining it first.
           </p>
-          <pre><code>{`\\section{Results for \\texorpdfstring{$\\alpha > 1$}{alpha > 1}}
-\\section{The \\texorpdfstring{\\href{https://ctan.org}{CTAN}}{CTAN} archive}
-
-% In a caption, URLs with special characters can break: use a short caption
-\\caption[Data source]{Data from \\protect\\url{https://example.org/data}}
-
-% Inside a footnote \\url and \\href work when the address has no special
-% characters (for % # ~ & _ see the next section)
-Details are online.\\footnote{\\url{https://example.org/details}}`}</code></pre>
-
-          {/* ── Special chars ── */}
+          <pre><code>{`\\documentclass{article}
+\\usepackage[hidelinks]{hyperref}
+\\urldef{\\dataseturl}\\url{https://example.org/data_v2.csv?name=a%20b#results}
+\\begin{document}
+\\tableofcontents
+\\section{Results for \\texorpdfstring{$\\alpha>1$}{alpha greater than 1}}
+\\label{sec:results}
+Download the data.\\footnote{Source: \\dataseturl.}
+\\begin{figure}[htbp]
+\\centering
+\\rule{3cm}{1cm}
+\\caption[Dataset overview]{Dataset overview; source: \\dataseturl.}
+\\label{fig:data}
+\\end{figure}
+See \\autoref{fig:data} in \\autoref{sec:results}.
+\\end{document}`}</code></pre>
+          <p>
+            The percent sign in this pre-defined address is part of the URL, not a source
+            comment swallowed while reading a footnote argument. The short caption keeps the
+            address out of the list of figures. Ordinary figure captions do not automatically
+            become PDF bookmarks; section headings normally do. Avoid assuming the contents,
+            list of figures and bookmark tree are interchangeable.
+          </p>
+          <p>
+            Compile twice, open the bookmark panel, and click the figure reference and the
+            footnote URL. A clean compile proves the syntax, not that the remote resource
+            exists. Check that the link annotation preserves the query and fragment as well
+            as the visible label. If the viewer refuses an external link, try its permission
+            settings or another viewer before rewriting working LaTeX.
+          </p>
           <h2 id="special-characters">Special Characters in URLs: % and #</h2>
           <p>
             Typed directly in the body of the document, <code>\url</code> and the first argument
@@ -401,22 +405,6 @@ Data at 100\\% quality.\\footnote{\\href{https://example.org/?x=1\\&y=2}{source}
 \\footnote{See \\datalink.}`}</code></pre>
 
           {/* ── beamer ── */}
-          <h2>hyperref with Beamer</h2>
-          <p>
-            Beamer loads hyperref itself. Loading it again with options causes an{' '}
-            <em>option clash</em>; instead, pass options through the class or with{' '}
-            <code>\hypersetup</code>:
-          </p>
-          <pre><code>{`\\documentclass[hyperref={colorlinks=true, urlcolor=blue}]{beamer}
-% or, in the preamble:
-\\hypersetup{colorlinks=true, urlcolor=blue}`}</code></pre>
-          <p>
-            The same applies to other classes and packages that load hyperref for you. A general
-            escape hatch is <code>{`\\PassOptionsToPackage{hidelinks}{hyperref}`}</code> placed
-            before <code>\documentclass</code>.
-          </p>
-
-          {/* ── Errors ── */}
           <h2>Common Errors</h2>
           <div className="overflow-x-auto">
           <table>
@@ -539,92 +527,14 @@ See \\hyperref[sec:ack]{the acknowledgements}.
           </p>
 
           {/* ── Quick reference ── */}
-          <h2>Quick Reference</h2>
-          <div className="overflow-x-auto">
-          <table>
-            <thead>
-              <tr>
-                <th>Task</th>
-                <th>Command</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Clickable URL</td><td><code>{`\\url{https://...}`}</code></td></tr>
-              <tr><td>Link with custom text</td><td><code>{`\\href{https://...}{text}`}</code></td></tr>
-              <tr><td>URL without a link</td><td><code>{`\\nolinkurl{https://...}`}</code></td></tr>
-              <tr><td>Email link</td><td><code>{`\\href{mailto:a@b.org}{a@b.org}`}</code></td></tr>
-              <tr><td>Link to a label with own text</td><td><code>{`\\hyperref[label]{text}`}</code></td></tr>
-              <tr><td>&ldquo;Section 2&rdquo; with link</td><td><code>{`\\autoref{label}`}</code> or <code>{`\\Cref{label}`}</code> (cleveref)</td></tr>
-              <tr><td>Section title as link</td><td><code>{`\\nameref{label}`}</code></td></tr>
-              <tr><td>Named anchor</td><td><code>{`\\hypertarget{name}{text}`}</code> / <code>{`\\hyperlink{name}{text}`}</code></td></tr>
-              <tr><td>Anchor for <code>\section*</code></td><td><code>\phantomsection</code> before <code>\addcontentsline</code></td></tr>
-              <tr><td>Remove the colored boxes</td><td><code>{`\\usepackage[hidelinks]{hyperref}`}</code></td></tr>
-              <tr><td>Colored link text</td><td><code>{`\\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}`}</code></td></tr>
-              <tr><td>Clickable page numbers in ToC</td><td><code>{`\\hypersetup{linktoc=all}`}</code></td></tr>
-              <tr><td>PDF title and author</td><td><code>{`\\hypersetup{pdftitle={...}, pdfauthor={...}}`}</code></td></tr>
-              <tr><td>Break long URLs anywhere</td><td><code>{`\\usepackage{xurl}`}</code> after hyperref</td></tr>
-              <tr><td>URL in the text font</td><td><code>{`\\urlstyle{same}`}</code></td></tr>
-              <tr><td>Math in a bookmarked title</td><td><code>{`\\texorpdfstring{$x$}{x}`}</code></td></tr>
-            </tbody>
-          </table>
-          </div>
-
-          {/* ── FAQ ── */}
           <h2>Frequently Asked Questions</h2>
-          <h3>How do you add a link in LaTeX?</h3>
-          <p>
-            Load <code>{`\\usepackage{hyperref}`}</code> near the end of the preamble, before
-            packages such as <code>cleveref</code> and <code>bookmark</code> that extend it. Then{' '}
-            <code>{`\\href{https://example.org}{link text}`}</code> links any text to an address,
-            and <code>{`\\url{https://example.org}`}</code> prints the address itself as a
-            clickable link. With hyperref loaded, <code>\ref</code>, <code>\cite</code> and the
-            table of contents become clickable too.
-          </p>
-          <h3>What is the difference between \url and \href in LaTeX?</h3>
-          <p>
-            <code>{`\\url{address}`}</code> prints the address in a typewriter font and links it.{' '}
-            <code>{`\\href{address}{text}`}</code> prints only the text you give and links that
-            text to the address. Use <code>\url</code> when readers of a printed copy need to see
-            the address, and <code>\href</code> when the link text should read as part of the
-            sentence.
-          </p>
-          <h3>How do I link to a section or figure in LaTeX?</h3>
-          <p>
-            Put <code>{`\\label{sec:intro}`}</code> after the <code>\section</code> command (or
-            after <code>\caption</code> in a figure), load hyperref, and refer to it with{' '}
-            <code>{`\\ref{sec:intro}`}</code>, <code>{`\\autoref{sec:intro}`}</code> for
-            &quot;section 1&quot; with the word included in the link, or{' '}
-            <code>{`\\hyperref[sec:intro]{any text}`}</code> to choose the link text yourself.
-            Compile twice so the references resolve.
-          </p>
-          <h3>How do I remove the red boxes around links in LaTeX?</h3>
-          <p>
-            Load hyperref with <code>{`\\usepackage[hidelinks]{hyperref}`}</code> for clickable
-            links with no boxes and no colour, or set{' '}
-            <code>{`\\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}`}</code> to colour
-            the link text instead of drawing boxes. The boxes never appear in print either way;
-            they only show in PDF viewers.
-          </p>
-          <h3>Why does a URL with % or # break inside a footnote?</h3>
-          <p>
-            Inside the argument of another command, such as <code>\footnote</code>, TeX reads{' '}
-            <code>%</code> as the start of a comment and <code>#</code> as a macro parameter before{' '}
-            <code>\url</code> sees them, giving errors like &quot;Illegal parameter number in
-            definition of \Hy@tempa&quot; or &quot;File ended while scanning use of
-            \@footnotetext&quot;. Escape the characters in <code>\href</code> (<code>\%</code>,{' '}
-            <code>\#</code>), or define the address in advance with{' '}
-            <code>{`\\urldef{\\mylink}\\url{...}`}</code> and use <code>\mylink</code> in the
-            footnote.
-          </p>
-          <h3>How do I break a long URL across lines in LaTeX?</h3>
-          <p>
-            Load the <code>xurl</code> package after hyperref, <code>{`\\usepackage{xurl}`}</code>,
-            and URLs can break after any character. For a lighter touch,{' '}
-            <code>{`\\usepackage[hyphens]{url}`}</code> before hyperref allows breaks at hyphens as
-            well as at slashes and dots.
-          </p>
+          {faq.map(({ question, answer }) => (
+            <section key={question}>
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </section>
+          ))}
 
-          {/* ── Next Steps ── */}
           <h2>Next Steps</h2>
           <ul>
             <li><Link href="/learn/table-of-contents">Table of Contents in LaTeX</Link> &ndash; A clickable contents with <code>linktoc</code>, <code>\phantomsection</code> and <code>\texorpdfstring</code></li>
@@ -634,14 +544,13 @@ See \\hyperref[sec:ack]{the acknowledgements}.
           </ul>
 
           {/* ── Free LaTeX Tools ── */}
-          <h2>Free LaTeX Tools</h2>
-          <ul>
-            <li><Link href="https://tools.useoctree.com/tools/latex-preview" target="_blank" rel="noopener noreferrer">LaTeX Preview</Link> &ndash; Test hyperref settings with a live PDF preview</li>
-            <li><Link href="https://tools.useoctree.com/tools/citation-generator" target="_blank" rel="noopener noreferrer">Citation Generator</Link> &ndash; Generate BibTeX entries with URLs and DOIs</li>
-            <li><Link href="https://tools.useoctree.com/symbols" target="_blank" rel="noopener noreferrer">LaTeX Symbols Reference</Link> &ndash; Browse math operators and special characters</li>
-          </ul>
-
-          <RelatedPosts searchTerm="LaTeX" title="Related Articles" />
+          <h2>Documentation and a place to test</h2>
+          <p>
+            Consult the <a href="https://ctan.org/pkg/hyperref">hyperref documentation</a> and{' '}
+            <a href="https://ctan.org/pkg/url">url documentation</a> for supported options.
+            Test a complete example in <a href="https://tools.useoctree.com/tools/latex-preview">LaTeX Preview</a>,
+            then check the PDF with your final document class.
+          </p>
 
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
             <h3 className="text-lg font-semibold mb-2">Fix hyperref problems faster with AI</h3>
@@ -655,7 +564,7 @@ See \\hyperref[sec:ack]{the acknowledgements}.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Open Octree →
             </Link>
           </div>
         </article>
