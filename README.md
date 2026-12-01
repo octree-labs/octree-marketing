@@ -8,7 +8,8 @@ blog and code-based [LaTeX guides](https://www.useoctree.com/learn).
 - [Compiler API and MCP documentation](https://www.useoctree.com/developers)
 - `/llms.txt` and `/llms-full.txt` are generated at build time (`src/app/llms*.txt/route.ts`)
   from the learn hub registry, the error registry, `src/data/octree-facts.ts` and the blog.
-- `/api/cron/indexnow` (daily Vercel cron) submits sitemap URLs changed in the last 3 days to IndexNow.
+- `/api/cron/indexnow` (daily Vercel cron) submits sitemap URLs changed in the last
+  3 days to IndexNow.
 
 ## Upstream template setup reference
 
