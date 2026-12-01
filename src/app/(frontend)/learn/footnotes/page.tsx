@@ -60,6 +60,7 @@ export default async function LaTeXFootnotesPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
+        datePublished="2026-10-17"
         dateModified={LAST_UPDATED}
         faq={faq}
       />
@@ -375,7 +376,8 @@ After the panel.\\footnote{Second page note.}
             Test the actual PDF after adding your class and packages; an enclosing environment
             may introduce another box or change the notation. Do not reset the global counter
             to make a panel look independent: it already has a separate counter, and a global
-            reset can duplicate later marks and hyperlink destinations.
+            reset can duplicate later printed marks. Hyperref tracks its link destinations
+            separately, so resetting the printed counter alone does not duplicate those anchors.
           </p>
           <h3>Pair marks before adding another note</h3>
           <p>

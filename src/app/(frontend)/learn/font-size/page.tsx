@@ -70,6 +70,7 @@ export default async function LaTeXFontSizePage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
+        datePublished="2026-10-17"
         dateModified={LAST_UPDATED}
         faq={faq}
       />

@@ -92,7 +92,7 @@ export const KEY_FEATURES: string[] = [
 export const KNOWN_LIMITS: string[] = [
   'No real-time multi-user collaboration yet (listed as coming soon).',
   'No offline mode: Octree needs an internet connection.',
-  'Eligible accounts can claim a free first PDF/ZIP export, which permanently unlocks exports for that project. Other projects need Pro or a one-off $4.99 export unlock per project. This export allowance does not bypass onboarding access requirements.',
+  'Eligible accounts can claim a free first PDF/ZIP export, which permanently unlocks exports for that project. Other projects need Pro or a one-off export unlock ($4.99 US list price; regional rates may apply) per project. This export allowance does not bypass onboarding access requirements.',
   'Smaller template gallery than Overleaf; templates live on tools.useoctree.com.',
 ]
 

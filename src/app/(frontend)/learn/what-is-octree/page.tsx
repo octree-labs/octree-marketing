@@ -27,7 +27,7 @@ const faq: FaqItem[] = [
   {
     question: 'Is Octree free?',
     answer:
-      `The free tier includes 5 AI edits per day, unlimited projects and files, and PDF compiling and preview. ${EDITOR_ACCESS_NOTE} Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off $4.99 export unlock. Pro costs $9.99 a month, $79 a year or $29 every 4 months on the recurring semester subscription (cancel anytime), and adds 500 AI edits a month, AI document generation and PDF/ZIP export. Lower regional prices apply automatically in many countries.`,
+      `The free tier includes 5 AI edits per day, unlimited projects and files, and PDF compiling and preview. ${EDITOR_ACCESS_NOTE} Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off export unlock ($4.99 US list price; regional rates may apply). Pro costs $9.99 a month, $79 a year or $29 every 4 months on the recurring semester subscription (cancel anytime), and adds 500 AI edits a month, AI document generation and PDF/ZIP export. Lower regional prices apply automatically in many countries.`,
   },
   {
     question: 'Do I need to install LaTeX to use Octree?',

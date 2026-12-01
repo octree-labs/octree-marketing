@@ -53,7 +53,7 @@ const rows: { topic: string; octree: string; overleaf: string }[] = [
   {
     topic: 'History and integrations',
     octree:
-      'Import a .tex file or a ZIP (an Overleaf export works as-is). Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off $4.99 export unlock. Compile REST API and MCP server for AI agents.',
+      'Import a .tex file or a ZIP (an Overleaf export works as-is). Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off export unlock ($4.99 US list price; regional rates may apply). Compile REST API and MCP server for AI agents.',
     overleaf:
       'Free: last 24 hours of history. Paid: full history, Git, GitHub, Dropbox, Zotero and Mendeley sync.',
   },
@@ -96,7 +96,7 @@ const faq: FaqItem[] = [
   {
     question: 'Can I move a project from Overleaf to Octree?',
     answer:
-      'Yes. In Overleaf choose Menu, Download, Source to get a ZIP, then upload the ZIP when you create a project in Octree. It works as-is, up to 50 MB. To move back, download the project ZIP from Octree and upload it to Overleaf. Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off $4.99 export unlock. The free export does not bypass onboarding access requirements.',
+      'Yes. In Overleaf choose Menu, Download, Source to get a ZIP, then upload the ZIP when you create a project in Octree. It works as-is, up to 50 MB. To move back, download the project ZIP from Octree and upload it to Overleaf. Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off export unlock ($4.99 US list price; regional rates may apply). The free export does not bypass onboarding access requirements.',
   },
   {
     question: 'Can I collaborate in real time in Octree?',
@@ -221,8 +221,9 @@ export default async function LearnPage() {
             Both editors work on plain LaTeX files. To try Octree on an
             existing Overleaf project, choose Menu, Download, Source in Overleaf and upload the ZIP
             when you create a project in Octree. Eligible accounts can claim a free first PDF/ZIP
-            export, which keeps that project unlocked. Other projects need Pro or a one-off $4.99
-            export unlock; this does not bypass onboarding access requirements. To check a single snippet first, paste it into the
+            export, which keeps that project unlocked. Other projects need Pro or a one-off
+            export unlock ($4.99 US list price; regional rates may apply). The export allowance
+            does not bypass onboarding access requirements. To check a single snippet first, paste it into the
             free <a href={`${SITE_LINKS.tools}/tools/latex-preview`}>LaTeX preview</a>.
           </p>
 
