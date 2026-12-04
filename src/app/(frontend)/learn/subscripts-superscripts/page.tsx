@@ -20,7 +20,7 @@ const page = {
   description:
     'Write LaTeX superscripts and subscripts with correct grouping, text labels, operator limits, units and chemistry. Compile examples and diagnose script errors.',
   keywords:
-    'latex subscript, latex superscript, subscript in latex, superscript in latex, how to do superscripts in latex, latex squared, latex exponent, latex power, latex x squared, latex underscore, latex caret, textsuperscript latex, textsubscript latex, latex ordinal, latex limits nolimits, latex prescript, latex chemistry formulas, mhchem, latex double superscript error, latex double subscript error, superscript and subscript latex, latex transpose, latex math notation',
+    'latex superscript, latex subscript, textsuperscript, textsubscript, exponent grouping, prescript, squared and cubed units, double superscript error',
 }
 
 const LAST_UPDATED = '2026-12-04'
@@ -65,7 +65,12 @@ export default function LearnPage() {
       />
       <div className="container">
         <div className="mb-8 max-w-4xl mx-auto">
-          <Link href="/learn">← Back to Learn</Link>
+          <Link
+            href="/learn"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
+          >
+            ← Back to Learn
+          </Link>
         </div>
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>{page.title}</h1>
@@ -282,6 +287,86 @@ export default function LearnPage() {
             <code>{'x^10'}</code>
             {' case.'}
           </p>
+          <h2>Quick reference: powers, annotations, and left scripts</h2>
+          <p>
+            Superscript position alone does not specify an operation. A raised T commonly denotes
+            transpose, a raised c can denote a set complement, and a raised number can denote a
+            power. Define the convention in the surrounding text rather than assuming all upper
+            annotations mean exponentiation. The table entries below are math fragments; wrap them
+            in math delimiters when inserting them into prose.
+          </p>
+          <div className="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Meaning</th>
+                  <th>Math fragment</th>
+                  <th>Check</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Squared or cubed variable</td>
+                  <td>
+                    <code>{'x^{2}, x^{3}'}</code>
+                  </td>
+                  <td>The entire exponent attaches to x.</td>
+                </tr>
+                <tr>
+                  <td>Square or cubic metres</td>
+                  <td>
+                    <code>{'5\\,\\mathrm{m}^{2}, 8\\,\\mathrm{m}^{3}'}</code>
+                  </td>
+                  <td>The unit, not the quantity, is raised.</td>
+                </tr>
+                <tr>
+                  <td>Matrix transpose</td>
+                  <td>
+                    <code>{'A^{\\mathsf{T}}, A^{\\top}'}</code>
+                  </td>
+                  <td>Choose one convention consistently.</td>
+                </tr>
+                <tr>
+                  <td>Set complement</td>
+                  <td>
+                    <code>{'S^{\\mathrm{c}}'}</code>
+                  </td>
+                  <td>State the ambient universal set.</td>
+                </tr>
+                <tr>
+                  <td>Left isotope scripts</td>
+                  <td>
+                    <code>{'{}^{14}_{6}\\mathrm{C}'}</code>
+                  </td>
+                  <td>An empty base places scripts before C.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The empty-base construction needs no package, but mathtools provides a dedicated
+            prescript command with upper, lower, and base arguments. This complete example compares
+            both forms. For chemical notation throughout a document, prefer the earlier mhchem
+            example, which also handles chemical charges and formulas.
+          </p>
+          <pre>
+            <code>{`\\documentclass{article}
+\\usepackage{mathtools}
+\\begin{document}
+\\[
+{}^{14}_{6}\\mathrm{C}
+\\qquad
+\\prescript{14}{6}{\\mathrm{C}}
+\\]
+The volume is $8\\,\\mathrm{m}^{3}$, not $(8\\,\\mathrm{m})^{3}$.
+\\end{document}`}</code>
+          </pre>
+          <p>
+            The last sentence distinguishes eight cubic metres from cubing a length of eight metres.
+            Correct placement is necessary but does not make those quantities equal. For siunitx,
+            the corresponding volume command is <code>{'\\qty{8}{\\metre\\cubed}'}</code> in a
+            document that loads the package.
+          </p>
           <h2>Documentation and scope</h2>
           <p>
             Every displayed code block above is a complete document. Inline snippets are fragments
@@ -307,6 +392,11 @@ export default function LearnPage() {
             <li>
               <a href="https://ctan.org/pkg/mhchem" target="_blank" rel="noopener noreferrer">
                 mhchem documentation: charges and isotopes
+              </a>
+            </li>
+            <li>
+              <a href="https://ctan.org/pkg/mathtools" target="_blank" rel="noopener noreferrer">
+                mathtools documentation: prescripts and mathematical extensions
               </a>
             </li>
           </ul>

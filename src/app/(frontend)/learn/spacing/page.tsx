@@ -20,7 +20,7 @@ const page = {
   description:
     'Choose LaTeX text, math, line and paragraph spacing correctly. Compile setspace and parskip examples and debug lengths, discarded gaps and forced breaks.',
   keywords:
-    'spacing latex, spacing in latex, spaces latex, latex space, latex hspace, latex vspace, latex quad, latex qquad, latex math spacing, latex thin space, latex negative space, latex line spacing, latex double spacing, latex setspace, latex linespread, latex parskip, latex paragraph spacing, latex smallskip medskip bigskip, latex vertical space, latex horizontal space, latex hfill, latex vfill, latex space between lines, latex missing number treated as zero, latex vspace star',
+    'latex spacing, hspace, vspace, math spacing, setspace, double spacing, parskip, paragraph spacing, missing length unit',
 }
 
 const LAST_UPDATED = '2026-12-04'
@@ -65,7 +65,12 @@ export default function LearnPage() {
       />
       <div className="container">
         <div className="mb-8 max-w-4xl mx-auto">
-          <Link href="/learn">← Back to Learn</Link>
+          <Link
+            href="/learn"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
+          >
+            ← Back to Learn
+          </Link>
         </div>
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>{page.title}</h1>

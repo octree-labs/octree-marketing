@@ -20,7 +20,7 @@ const page = {
   description:
     'Build LaTeX matrices with amsmath: brackets, products, determinants, symbolic patterns and augmented arrays, with complete examples and column-error fixes.',
   keywords:
-    'latex matrix, latex matrices, matrix brackets latex, latex pmatrix, latex bmatrix, latex vmatrix, latex Bmatrix, latex Vmatrix, latex determinant, latex augmented matrix, latex identity matrix, latex transpose, latex smallmatrix, latex matrix inline, latex hdotsfor, latex ddots vdots cdots, MaxMatrixCols, nicematrix, latex amsmath matrix, latex array, how to write matrix in latex, latex matrix examples, 2x2 matrix latex, 3x3 matrix latex, 4x4 matrix latex, latex 2x2 matrix, latex 3x3 matrix, latex 4x4 matrix, matrix latex, latex determinant 2x2, latex determinant 3x3, latex inverse matrix, latex matrix multiplication, latex column vector, latex row vector, latex matrices 2x2 3x3 4x4 and determinants',
+    'latex matrix, amsmath, pmatrix, bmatrix, determinant, augmented matrix, block matrix, hdotsfor, MaxMatrixCols',
 }
 
 const LAST_UPDATED = '2026-12-04'
@@ -65,7 +65,12 @@ export default function LearnPage() {
       />
       <div className="container">
         <div className="mb-8 max-w-4xl mx-auto">
-          <Link href="/learn">← Back to Learn</Link>
+          <Link
+            href="/learn"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
+          >
+            ← Back to Learn
+          </Link>
         </div>
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>{page.title}</h1>
@@ -210,6 +215,87 @@ export default function LearnPage() {
             {
               ' as four cells and explain their dimensions in prose. Nesting large literal matrices inside every cell often creates an unreadable display. If actual internal structure is essential, verify the outer row heights and bracket sizes after compilation rather than assuming each block will be equally tall.'
             }
+          </p>
+          <h2>Worked 3×3 determinant and structured matrices</h2>
+          <p>
+            A three-by-three determinant uses the same row syntax as the two-by-two example. Expand
+            along a row with zeros to simplify the arithmetic. Here the third row leaves only its
+            final entry: the determinant is five times the upper-left two-by-two determinant, giving
+            negative ten. The second display contrasts zero, diagonal, and upper-triangular
+            matrices. All entries below the triangular matrix’s diagonal are zero; its determinant
+            is the product of the diagonal entries.
+          </p>
+          <pre>
+            <code>{`\\documentclass{article}
+\\usepackage{amsmath}
+\\begin{document}
+\\[
+\\begin{vmatrix}
+1&2&0\\\\3&4&0\\\\0&0&5
+\\end{vmatrix}
+=5\\begin{vmatrix}1&2\\\\3&4\\end{vmatrix}
+=5(4-6)=-10.
+\\]
+\\[
+O=\\begin{bmatrix}0&0\\\\0&0\\end{bmatrix},\\qquad
+D=\\begin{bmatrix}2&0&0\\\\0&3&0\\\\0&0&4\\end{bmatrix},\\qquad
+U=\\begin{bmatrix}2&1&7\\\\0&3&5\\\\0&0&4\\end{bmatrix}.
+\\]
+The determinants of $D$ and $U$ are both $2\\cdot3\\cdot4=24$.
+\\end{document}`}</code>
+          </pre>
+          <p>
+            Diagonal means every off-diagonal entry is zero, not just the entries below the
+            diagonal. A lower-triangular matrix instead has zeros above its diagonal. These
+            structures affect the algebra, but LaTeX does not infer them from a name such as D or U:
+            the explicit entries must match the definition.
+          </p>
+          <h2>Systems, block dimensions, and dotted rows</h2>
+          <p>
+            The augmented example represents two equations, not a three-variable system: its last
+            column holds the right-hand side. The following complete document makes that
+            correspondence explicit. It also prints a four-by-four block matrix with two-by-two
+            blocks. Both block rows must have compatible heights and both block columns compatible
+            widths; a compact block notation cannot repair inconsistent dimensions.
+          </p>
+          <pre>
+            <code>{`\\documentclass{article}
+\\usepackage{amsmath}
+\\begin{document}
+\\[
+\\begin{aligned}
+x+2y&=4\\\\
+3x+4y&=10
+\\end{aligned}
+\\quad\\Longleftrightarrow\\quad
+\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}
+\\begin{bmatrix}x\\\\y\\end{bmatrix}
+=\\begin{bmatrix}4\\\\10\\end{bmatrix}.
+\\]
+Here $A$ is two by two and $I_2$ is the identity of that size:
+\\[
+A=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix},\\qquad
+M=\\begin{bmatrix}A&I_2\\\\0&A\\end{bmatrix}
+=\\left[\\begin{array}{cc|cc}
+1&2&1&0\\\\3&4&0&1\\\\\\hline
+0&0&1&2\\\\0&0&3&4
+\\end{array}\\right].
+\\]
+\\[
+\\begin{pmatrix}
+a_{11}&a_{12}&a_{13}\\\\
+\\hdotsfor{3}\\\\
+a_{n1}&a_{n2}&a_{n3}
+\\end{pmatrix}.
+\\]
+\\end{document}`}</code>
+          </pre>
+          <p>
+            The zero in the lower-left block denotes a two-by-two zero block, not one scalar cell in
+            the expanded matrix. The final display uses <code>{'\\hdotsfor{3}'}</code> to span all
+            three columns with a dotted row. Its argument counts columns, not dots; do not add
+            ampersands for cells already occupied by that span. Use ordinary horizontal or vertical
+            dots when only one cell should contain the omission.
           </p>
           <h2>{'Inline matrices and local spacing'}</h2>
           <p>

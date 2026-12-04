@@ -20,7 +20,7 @@ const page = {
   description:
     'Build LaTeX section hierarchies, control numbering and contents depth, link unnumbered headings and customize standard-class headings with tested examples.',
   keywords:
-    'subsections, subsection, latex subsection, subsection of a subsection, latex subsubsection of subsection, latex section, latex subsubsection, latex unnumbered section, latex section numbering, latex paragraph heading, latex chapter, latex section without number, latex secnumdepth, latex tocdepth, latex addcontentsline, latex titlesec, latex appendix, latex section font size, latex heading levels, latex part, latex frontmatter mainmatter',
+    'latex section, subsection, subsubsection, unnumbered heading, secnumdepth, tocdepth, addcontentsline, titlesec, section references',
 }
 
 const LAST_UPDATED = '2026-12-04'
@@ -65,7 +65,12 @@ export default function LearnPage() {
       />
       <div className="container">
         <div className="mb-8 max-w-4xl mx-auto">
-          <Link href="/learn">← Back to Learn</Link>
+          <Link
+            href="/learn"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
+          >
+            ← Back to Learn
+          </Link>
         </div>
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>{page.title}</h1>
@@ -223,11 +228,7 @@ export default function LearnPage() {
               </a>
             </li>
             <li>
-              <a
-                href="https://ctan.org/pkg/hyperref"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="https://ctan.org/pkg/hyperref" target="_blank" rel="noopener noreferrer">
                 hyperref manual: destinations and manual contents links
               </a>
             </li>

@@ -20,7 +20,7 @@ const page = {
   description:
     'Use xcolor for LaTeX text, hex colors, wrapping panels and table cells. Test complete examples and fix color leaks, box widths and package option clashes.',
   keywords:
-    'colorbox latex, latex colorbox, colorbox colors latex, fcolorbox latex, latex colours, latex colors, latex color names, latex svgnames, latex pagecolor, latex rowcolor, latex cellcolor, undefined color latex, option clash for package xcolor, latex color, latex text color, xcolor latex, latex textcolor, latex definecolor, latex color names, latex background color, latex colorbox, latex color mixing, latex dvipsnames, latex colored text, latex rgb color, latex highlight text',
+    'latex color, xcolor, textcolor, colorbox, definecolor, rowcolors, pagecolor, color models, package option clash',
 }
 
 const LAST_UPDATED = '2026-12-04'
@@ -65,7 +65,12 @@ export default function LearnPage() {
       />
       <div className="container">
         <div className="mb-8 max-w-4xl mx-auto">
-          <Link href="/learn">← Back to Learn</Link>
+          <Link
+            href="/learn"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
+          >
+            ← Back to Learn
+          </Link>
         </div>
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>{page.title}</h1>
@@ -234,6 +239,98 @@ export default function LearnPage() {
               'Link colors are controlled by hyperref settings rather than by wrapping every link in textcolor. Page backgrounds use pagecolor and have different scope from a text panel. Keep those tasks separate while debugging: first establish that a short phrase uses the desired color, then test the specific link, table, or background mechanism. Finally verify that important distinctions remain legible without color and that the exported PDF matches the publication’s requirements.'
             }
           </p>
+          <h2>Reference palette, alternating rows, and page backgrounds</h2>
+          <p>
+            Keep model ranges and name sets separate. A model describes a color value; an option
+            supplies additional predefined names. The following compact reference complements the
+            scoped panel rather than introducing another box package.
+          </p>
+          <div className="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Input</th>
+                  <th>Example value or name</th>
+                  <th>Requirement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>HTML</td>
+                  <td>
+                    <code>174A7E</code>
+                  </td>
+                  <td>Six hex digits, no hash.</td>
+                </tr>
+                <tr>
+                  <td>RGB</td>
+                  <td>
+                    <code>23,74,126</code>
+                  </td>
+                  <td>Three integers from zero to 255.</td>
+                </tr>
+                <tr>
+                  <td>rgb</td>
+                  <td>
+                    <code>0.1,0.3,0.5</code>
+                  </td>
+                  <td>Three components from zero to one.</td>
+                </tr>
+                <tr>
+                  <td>gray</td>
+                  <td>
+                    <code>0.8</code>
+                  </td>
+                  <td>Zero is black; one is white.</td>
+                </tr>
+                <tr>
+                  <td>dvipsnames</td>
+                  <td>
+                    <code>ForestGreen</code>
+                  </td>
+                  <td>Load the option; preserve capitalization.</td>
+                </tr>
+                <tr>
+                  <td>svgnames</td>
+                  <td>
+                    <code>SteelBlue</code>
+                  </td>
+                  <td>A separate optional name set.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            This complete example colors the first page, then explicitly resets the background for
+            the next page. The table starts its alternating scheme at row two, so B is white and A
+            and C are pale gray. Grouping confines the row-color policy to this table; page
+            backgrounds should instead be changed deliberately at page boundaries.
+          </p>
+          <pre>
+            <code>{`\\documentclass{article}
+\\usepackage[table,dvipsnames]{xcolor}
+\\begin{document}
+\\pagecolor{yellow!10}
+\\textcolor{ForestGreen}{Results on a pale page.}
+\\par
+{\\rowcolors{2}{white}{gray!15}
+\\begin{tabular}{lr}
+Sample & Score\\\\
+A & 92\\\\
+B & 61\\\\
+C & 88
+\\end{tabular}\\par}
+\\clearpage
+\\nopagecolor
+This page has no explicit background color.
+\\end{document}`}</code>
+          </pre>
+          <p>
+            Page color applies to the page background, not just the text block. It does not
+            automatically choose a contrasting foreground, and it may be unsuitable for a submission
+            or a print workflow. Always test the exported PDF and keep status labels meaningful when
+            color is unavailable.
+          </p>
           <h2>Documentation and scope</h2>
           <p>
             Every displayed code block above is a complete document. Inline snippets are fragments
@@ -243,11 +340,7 @@ export default function LearnPage() {
           </p>
           <ul>
             <li>
-              <a
-                href="https://ctan.org/pkg/xcolor"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="https://ctan.org/pkg/xcolor" target="_blank" rel="noopener noreferrer">
                 xcolor manual: models, expressions, boxes and table options
               </a>
             </li>
