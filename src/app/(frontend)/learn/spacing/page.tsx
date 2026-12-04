@@ -4,11 +4,7 @@ import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 import Link from 'next/link'
 import { buttonVariants } from '@/components/ui/button'
 import React from 'react'
-import {
-  generateBreadcrumbSchema,
-  getLearnBreadcrumbs,
-} from '@/utilities/generateBreadcrumbs'
-import { RelatedPosts } from '@/components/Learn/related-posts'
+import { generateBreadcrumbSchema, getLearnBreadcrumbs } from '@/utilities/generateBreadcrumbs'
 import { LearnSchema } from '@/components/Learn/schema'
 
 export const dynamic = 'force-static'
@@ -21,47 +17,38 @@ const page = {
   slug: 'spacing',
   title: 'Spacing in LaTeX: Horizontal, Vertical and Math Mode Spacing',
   seoTitle: 'Spacing in LaTeX: Horizontal, Vertical and Math',
-  description: 'Spacing in LaTeX: \\hspace, \\vspace, \\quad, math spaces \\, \\: \\; \\! with widths in mu, line spacing with setspace, paragraph spacing and common errors.',
-  keywords: 'spacing latex, spacing in latex, spaces latex, latex space, latex hspace, latex vspace, latex quad, latex qquad, latex math spacing, latex thin space, latex negative space, latex line spacing, latex double spacing, latex setspace, latex linespread, latex parskip, latex paragraph spacing, latex smallskip medskip bigskip, latex vertical space, latex horizontal space, latex hfill, latex vfill, latex space between lines, latex missing number treated as zero, latex vspace star',
+  description:
+    'Choose LaTeX text, math, line and paragraph spacing correctly. Compile setspace and parskip examples and debug lengths, discarded gaps and forced breaks.',
+  keywords:
+    'latex spacing, hspace, vspace, math spacing, setspace, double spacing, parskip, paragraph spacing, missing length unit',
 }
 
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-13'
+const LAST_UPDATED = '2026-12-04'
 
 const faq: FaqItem[] = [
   {
-    question: 'How do I add a space in LaTeX?',
+    question: 'How do I add horizontal space in LaTeX?',
     answer:
-      'Ordinary spaces in the source become one interword space, however many you type. For more, use \\quad (1em) or \\qquad (2em), \\hspace{1cm} for an exact width, \\, for a thin space, or ~ for a space the line cannot break at. In math mode spaces in the source are ignored entirely, so use \\, \\: \\; \\quad or \\text{ } there.',
+      'Use a normal source space between words, ~ when the space must not break, or \\hspace{1em} for an explicit width. Math mode ignores ordinary source spaces; use mathematical structure and small explicit spaces where the notation needs them.',
   },
   {
-    question: 'How do I add vertical space in LaTeX?',
+    question: 'How do I get double or one-and-a-half spacing?',
     answer:
-      'Use \\vspace{1cm} between paragraphs, \\smallskip, \\medskip or \\bigskip for standard amounts (3pt, 6pt and 12pt), or \\\\[1em] to add space after a line break. \\vspace is dropped at the top of a page; use \\vspace* there. \\vfill pushes the content apart to fill the page.',
+      'Load setspace and use \\doublespacing or \\onehalfspacing. These named settings are not aliases for literal baseline multipliers. Test wrapping paragraphs, footnotes and captions in the final class rather than judging a single line.',
   },
   {
-    question: 'What do \\, \\: \\; and \\! do in LaTeX?',
+    question: 'Why does vertical space disappear at the top of a page?',
     answer:
-      'They are the math spaces. \\, is a thin space (3mu), \\: a medium space (4mu), \\; a thick space (5mu) and \\! a negative thin space (-3mu) that pulls symbols together. One mu is 1/18 of the current math symbol font quad. \\quad and \\qquad use text em units, so they do not shrink like mu spaces in subscripts. \\, also works in text, for example between a number and its unit.',
+      'Ordinary vertical glue can be discarded at a page break. Use \\vspace* when the space must survive there. The starred form changes break behavior, not the requested length; do not use it to work around an unrelated float-placement problem.',
   },
   {
-    question: 'How do I set double spacing or 1.5 line spacing in LaTeX?',
+    question: 'Why do I get “There’s no line here to end”?',
     answer:
-      'Load the setspace package and write \\doublespacing or \\onehalfspacing in the preamble, or \\setstretch{1.5} for a custom factor. setspace resets ordinary footnotes and figure/table floats to single spacing. Captions outside floats and standalone tabular environments are not universally covered. \\linespread{1.5} also works but scales everything, and it gives noticeably more than one-and-a-half spacing, close to double.',
-  },
-  {
-    question: 'How do I add space between paragraphs instead of indenting them?',
-    answer:
-      'Load the parskip package: \\usepackage{parskip}. It sets the paragraph indent to zero and adds about half a line of space between paragraphs, while keeping lists and the table of contents tidy. Setting \\setlength{\\parskip}{1em} and \\setlength{\\parindent}{0pt} by hand also works but adds the space in places you may not want.',
-  },
-  {
-    question: 'Why does LaTeX say “Missing number, treated as zero”?',
-    answer:
-      'A command that expects a length got something else: an empty \\vspace{}, a word instead of a length, or a line that starts with [ right after \\\\, which LaTeX reads as the optional spacing argument of \\\\. Give a real length such as \\vspace{1em}, and write \\\\ \\relax or {[} when the next line starts with a bracket. A number without a unit gives “Illegal unit of measure (pt inserted)” instead.',
+      'A forced line break was used where no line exists, often after a blank source line. Remove it and choose paragraph spacing or vertical space instead. Repeated forced breaks are not a reliable way to create paragraph gaps.',
   },
 ]
 
-export default async function LearnSpacingPage() {
+export default function LearnPage() {
   return (
     <div className="pt-24 pb-24">
       <script
@@ -72,6 +59,7 @@ export default async function LearnSpacingPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
+        datePublished="2026-11-09"
         dateModified={LAST_UPDATED}
         faq={faq}
       />
@@ -84,485 +72,246 @@ export default async function LearnSpacingPage() {
             ← Back to Learn
           </Link>
         </div>
-
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
-          <h1>Spacing in LaTeX: Horizontal, Vertical and Math Mode Spacing</h1>
-
-          <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40">
-            <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
-            <ul className="space-y-2 text-base list-disc pl-5">
-              <li>
-                <strong>Small fixed spaces:</strong> <code>\,</code> thin, <code>\:</code> medium,{' '}
-                <code>\;</code> thick, <code>\!</code> negative thin, <code>\quad</code> 1em,{' '}
-                <code>\qquad</code> 2em.
-              </li>
-              <li>
-                <strong>Exact horizontal space:</strong> <code>{`\\hspace{1cm}`}</code>;{' '}
-                <code>\hfill</code> fills the line.
-              </li>
-              <li>
-                <strong>Vertical space:</strong> <code>{`\\vspace{1em}`}</code>,{' '}
-                <code>{`\\\\[1em]`}</code> after a line break, <code>\smallskip</code>{' '}
-                <code>\medskip</code> <code>\bigskip</code>; <code>{`\\vspace*{}`}</code> at the
-                top of a page.
-              </li>
-              <li>
-                <strong>Paragraphs and lines:</strong> <code>{`\\setlength{\\parskip}{0.5em}`}</code>,{' '}
-                <code>{`\\linespread{1.3}`}</code> or <code>setspace</code> with{' '}
-                <code>\onehalfspacing</code> / <code>\doublespacing</code>.
-              </li>
-            </ul>
-            <pre className="mt-4 overflow-x-auto rounded-md bg-background p-4 text-sm"><code>{`\\documentclass{article}
-\\usepackage{setspace}
-\\onehalfspacing                      % line spacing
-\\setlength{\\parskip}{0.5em}          % space between paragraphs
-
-\\begin{document}
-Left\\hspace{2cm}right \\quad a\\qquad b \\hfill end of line
-
-\\bigskip
-After a big skip.\\\\[1em]
-A new line 1em further down.
-
-\\vspace{1cm}
-Math: $a\\,b \\quad a\\:b \\quad a\\;b \\quad a\\!b$
-\\end{document}`}</code></pre>
-          </div>
-          <p className="lead">
-            LaTeX sets almost all spacing for you: spaces between words, between sentences,
-            around operators in math, between paragraphs and above headings. Most of the time the
-            right move is to leave it alone. When you do need to change it, there is a specific
-            command for each direction and mode. This guide covers horizontal space in text,
-            vertical space between paragraphs and blocks, the spacing commands for math mode
-            (with their exact widths in mu), line spacing and paragraph spacing, and the errors
-            that spacing commands produce.
-          </p>
-
-          <h2>Horizontal Spacing: Fixed Gaps and Nonbreaking Spaces</h2>
+          <h1>{page.title}</h1>
+          <p className="text-sm text-muted-foreground">Updated December 4, 2026</p>
           <p>
-            Spaces in the source are collapsed: one space, ten spaces and a single line break all
-            produce one interword space, and spaces at the start of a line are ignored. To get
-            more room, use one of the spacing commands:
+            {
+              'Choose the spacing command by what you are separating. In text, ordinary source spaces collapse to one space; use '
+            }
+            <code>{'~'}</code>
+            {' for an unbreakable space or '}
+            <code>{'\\hspace{1em}'}</code>
+            {
+              ' for an explicit width. In math, use semantic operators first and small adjustments such as '
+            }
+            <code>{'\\,'}</code>
+            {
+              ' only when needed. Between paragraphs use paragraph spacing or vertical glue, not repeated forced line breaks. For body line spacing, use setspace’s named settings.'
+            }
           </p>
-          <div className="overflow-x-auto">
-            <table>
-              <thead>
-                <tr>
-                  <th>Command</th>
-                  <th>Width</th>
-                  <th>Use</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><code>\,</code> or <code>\thinspace</code></td><td>1/6 em</td><td>Between a number and a unit, initials: <code>5\,kg</code></td></tr>
-                <tr><td><code>\enspace</code></td><td>1/2 em</td><td>A clear gap, e.g. before an item label</td></tr>
-                <tr><td><code>\quad</code></td><td>1 em</td><td>Separating items on one line</td></tr>
-                <tr><td><code>\qquad</code></td><td>2 em</td><td>A wider separation</td></tr>
-                <tr><td><code>{`\\hspace{1cm}`}</code></td><td>Exactly 1cm</td><td>Any fixed width; negative values pull back</td></tr>
-                <tr><td><code>{`\\hspace*{1cm}`}</code></td><td>Exactly 1cm</td><td>Same, but kept at the start of a line</td></tr>
-                <tr><td><code>\hfill</code></td><td>All available space</td><td>Push text to the right margin, spread items</td></tr>
-                <tr><td><code>~</code></td><td>One interword space</td><td>A space the line cannot break at: <code>Figure~1</code></td></tr>
-                <tr><td><code>{`\\ `}</code> (backslash space)</td><td>One interword space</td><td>A normal space after a command or abbreviation</td></tr>
-                <tr><td><code>{`\\phantom{text}`}</code></td><td>Width of <em>text</em></td><td>Invisible placeholder for alignment</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <pre><code>{`\\documentclass{article}
-\\begin{document}
-
-Name:\\hspace{3cm}Date:\\hspace{2cm}   % gaps for a form
-
-Left \\hfill Right                     % right-aligned text on the same line
-
-Left \\hfill Middle \\hfill Right       % three evenly spread items
-
-Chapter 1 \\dotfill 7                  % dotted leader, as in a contents line
-
-\\hspace*{2em}Indented by hand at the start of the line.
-
-5\\,kg, 20\\,\\%, D.\\,E. Knuth, Figure~3, Mr.~Smith
-
-\\end{document}`}</code></pre>
+          <h2>{'First identify the kind of gap'}</h2>
           <p>
-            Two details catch people out. First, <code>\hspace</code> at the very start of a line
-            can disappear at a line break; use <code>\hspace*</code> when the gap must survive.
-            At the start of a new paragraph, <code>\noindent</code> separately removes the normal indent.
-            Second, a command name eats the space after it, so <code>\LaTeX is</code> prints
-            &ldquo;LaTeXis&rdquo;. Write <code>{`\\LaTeX{} is`}</code> or{' '}
-            <code>{`\\LaTeX\\ is`}</code>.
-          </p>
-          <h3>Space after a period</h3>
-          <p>
-            LaTeX puts a slightly wider space after a sentence-ending period than between words.
-            It guesses that a period after a lowercase letter ends a sentence and one after a
-            capital does not. Correct the guess where it is wrong: <code>{`e.g.\\ this`}</code>{' '}
-            or <code>e.g.~this</code> after an abbreviation, and <code>{`PhD\\@. Then`}</code>{' '}
-            when a sentence ends with a capital. <code>\frenchspacing</code> in the preamble
-            turns the wider space off altogether, which many style guides now prefer.
-          </p>
-
-          <h2>Vertical Spacing</h2>
-          <p>
-            Vertical space goes between paragraphs. <code>\vspace</code> adds an exact amount;
-            the three skip commands add standard amounts that stretch slightly so pages still
-            fill well:
-          </p>
-          <div className="overflow-x-auto">
-            <table>
-              <thead>
-                <tr>
-                  <th>Command</th>
-                  <th>Amount</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><code>\smallskip</code></td><td>3pt plus 1pt minus 1pt</td></tr>
-                <tr><td><code>\medskip</code></td><td>6pt plus 2pt minus 2pt</td></tr>
-                <tr><td><code>\bigskip</code></td><td>12pt plus 4pt minus 4pt</td></tr>
-                <tr><td><code>{`\\vspace{1cm}`}</code></td><td>Exactly 1cm (any length, also negative)</td></tr>
-                <tr><td><code>{`\\vspace*{1cm}`}</code></td><td>Same, but kept at the top of a page</td></tr>
-                <tr><td><code>{`\\\\[1em]`}</code></td><td>Line break plus 1em of extra space</td></tr>
-                <tr><td><code>\vfill</code></td><td>All remaining space on the page</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <pre><code>{`\\documentclass{article}
-\\begin{document}
-
-\\vspace*{3cm}                      % kept even at the top of the page
-\\begin{center}
-  {\\Large A Title Page}\\\\[2em]
-  Ada Lovelace\\\\[0.5em]
-  \\today
-\\end{center}
-
-\\vfill                             % push the rest to the bottom
-Submitted in partial fulfilment of the requirements.
-
-\\newpage
-First paragraph.
-
-\\medskip
-Second paragraph, after a medium skip.
-
-\\vspace{1.5\\baselineskip}
-Third paragraph, one and a half blank lines further down.
-
-\\end{document}`}</code></pre>
-          <p>
-            Use units that scale with the font for spacing in running text: <code>em</code>{' '}
-            (the font&apos;s em quad, usually its nominal size), <code>ex</code> (its x-height) or{' '}
-            <code>\baselineskip</code> (one line). Fixed units such as <code>cm</code> and{' '}
-            <code>pt</code> suit title pages and forms. Do not use repeated <code>{`\\\\`}</code>{' '}
-            to make blank paragraphs: that can produce <em>Underfull \hbox</em> warnings or
-            <em>There&apos;s no line here to end</em>. Multiple blank source lines still make just
-            one paragraph break; they do not accumulate vertical space.
-          </p>
-
-          <h2>Spacing in Math Mode</h2>
-          <p>
-            In math mode, spaces in the source are ignored completely; TeX decides the spacing
-            from what each symbol is (operator, relation, punctuation). To adjust it, use the
-            math spacing commands. Their widths are given in <em>mu</em> (math units): 1mu is
-            1/18 of the math symbol font&apos;s quad at the current style. Explicit mu spaces
-            scale in subscripts; <code>\quad</code> and <code>\qquad</code> instead use text em units.
-          </p>
-          <div className="overflow-x-auto">
-            <table>
-              <thead>
-                <tr>
-                  <th>Command</th>
-                  <th>Long form (amsmath)</th>
-                  <th>Width</th>
-                  <th>Example use</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><code>\!</code></td><td><code>\negthinspace</code></td><td>&minus;3mu</td><td>Pull symbols together: <code>\int\!\!\int</code></td></tr>
-                <tr><td><code>\,</code></td><td><code>\thinspace</code></td><td>3mu</td><td>Before <code>dx</code> in an integral: <code>f(x)\,dx</code></td></tr>
-                <tr><td><code>\:</code> (also <code>\&gt;</code>)</td><td><code>\medspace</code></td><td>4mu plus 2mu minus 4mu</td><td>The space around <code>+</code> and <code>&minus;</code></td></tr>
-                <tr><td><code>\;</code></td><td><code>\thickspace</code></td><td>5mu plus 5mu</td><td>The space around <code>=</code>; before a condition</td></tr>
-                <tr><td><code>{`\\ `}</code> (backslash space)</td><td>&mdash;</td><td>one interword space (about 6mu)</td><td>A word-sized gap</td></tr>
-                <tr><td><code>\quad</code></td><td>&mdash;</td><td>1 text em</td><td>Between an equation and a condition</td></tr>
-                <tr><td><code>\qquad</code></td><td>&mdash;</td><td>2 text em</td><td>Between two equations on one line</td></tr>
-                <tr><td><code>{`\\mspace{5mu}`}</code></td><td>&mdash;</td><td>Any amount in mu</td><td>Fine-tuning (amsmath)</td></tr>
-                <tr><td><code>{`\\hspace{1em}`}</code></td><td>&mdash;</td><td>Any text length</td><td>Works in math too</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <pre><code>{`\\documentclass{article}
-\\usepackage{amsmath}
-\\begin{document}
-
-% The four small spaces, from negative to thick
-\\[ ab \\quad a\\!b \\quad a\\,b \\quad a\\:b \\quad a\\;b \\]
-
-% Typical uses
-\\[ \\int_0^1 f(x)\\,dx \\qquad \\int\\!\\!\\int_D g\\,dA \\]
-\\[ f(x) = x^2, \\quad x > 0 \\qquad \\text{for all } y \\]
-\\[ \\{\\, x \\mid x > 0 \\,\\} \\qquad \\sqrt{2}\\,x \\qquad \\sin x\\,\\cos x \\]
-\\[ a = b \\qquad\\text{and}\\qquad c = d \\]
-
-\\end{document}`}</code></pre>
-          <p>
-            For words inside math, use <code>{`\\text{ and }`}</code> from amsmath, with the
-            spaces inside the braces; they are kept because <code>\text</code> switches back to
-            text mode. Spacing around relations and operators that looks wrong is usually a sign
-            of the wrong symbol: <code>&lt;</code> instead of <code>\langle</code> (see{' '}
-            brackets), or <code>|</code> instead of{' '}
-            <code>\mid</code> in set notation. For operator names, <code>\sin</code> and{' '}
-            <code>\DeclareMathOperator</code> add the correct space automatically (see{' '}
-            math functions).
-          </p>
-
-          <h2>LaTeX Line Spacing: Single, 1.5 and Double</h2>
-          <p>
-            Line spacing (the distance between baselines, <code>\baselineskip</code>) is set by
-            the font size. To change it for the whole document, the <code>setspace</code>{' '}
-            package provides named settings for body text and resets ordinary footnotes and
-            figure/table floats to single spacing. A caption inside a float normally inherits that
-            reset; a caption outside a float or a standalone <code>tabular</code> is not
-            automatically covered. Classes and caption packages may apply their own settings,
-            so check the final PDF against your institution&apos;s rules.
-          </p>
-          <pre><code>{`\\documentclass[12pt]{article}
-\\usepackage{setspace}
-\\onehalfspacing          % or \\doublespacing, or \\setstretch{1.3}
-
-\\begin{document}
-This paragraph is one-and-a-half spaced.\\footnote{The footnote stays single-spaced.}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-tempor incididunt ut labore et dolore magna aliqua.
-
-\\begin{singlespace}
-A single-spaced block quotation or code listing, inside a
-one-and-a-half spaced document.
-\\end{singlespace}
-
-\\begin{doublespace}
-This passage uses the named double-spacing setting. It has enough
-text to wrap onto a second line so you can inspect the baseline spacing.
-\\end{doublespace}
-\\end{document}`}</code></pre>
-          <p>
-            Use <code>onehalfspace</code> or <code>doublespace</code> environments for a local
-            named setting. The <code>spacing</code> environment instead takes a literal baseline
-            multiplier: <code>{`\\begin{spacing}{2}`}</code> doubles the normal baseline skip,
-            which is not the same as <code>\doublespacing</code>. Likewise,{' '}
-            <code>{`\\setstretch{1.5}`}</code> is not an alias for <code>\onehalfspacing</code>.
-            The named commands use factors adjusted for the standard base font sizes.
+            {
+              'Horizontal spacing, baseline spacing, and paragraph spacing are independent. Increasing the distance between paragraphs does not double the spacing between lines within a paragraph. Similarly, increasing a font size may change its normal baseline distance without changing the paragraph skip. Before editing a template, decide whether the problem occurs inside a line, between wrapped lines, between paragraphs, or around a structural object such as a heading.'
+            }
           </p>
           <p>
-            Without a package, <code>{`\\linespread{1.3}`}</code> in the preamble multiplies the
-            baseline skip everywhere, including footnotes and tables. The factor is not the
-            &ldquo;line spacing&rdquo; a word processor means: because the default baseline skip
-            is already 1.2 times the font size, one-and-a-half spacing is about{' '}
-            <code>{`\\linespread{1.25}`}</code> and double spacing about{' '}
-            <code>{`\\linespread{1.65}`}</code>. In the document body, <code>\linespread</code>{' '}
-            only takes effect after <code>\selectfont</code>. For the font sizes behind{' '}
-            <code>\baselineskip</code>, see <Link href="/learn/font-size">LaTeX font size</Link>.
+            {
+              'In ordinary prose, a single newline behaves much like a space; a blank line starts a new paragraph. Multiple spaces do not make an alignment grid. A backslash command consisting of letters consumes following source spaces, so '
+            }
+            <code>{'\\LaTeX{} is'}</code>
+            {' preserves the intended gap after the logo. A nonbreaking space in '}
+            <code>{'Section~3'}</code>
+            {
+              ' keeps the label and number together, but excessive nonbreaking spaces can make a narrow line impossible to fit.'
+            }
           </p>
           <p>
-            Inside tables, the row height is controlled by{' '}
-            <code>{`\\renewcommand{\\arraystretch}{1.3}`}</code> and the column gap by{' '}
-            <code>{`\\setlength{\\tabcolsep}{8pt}`}</code>; the{' '}
-            <Link href="/learn/tables">tables guide</Link> has more on both.
+            {
+              'For columns of information, use a table or an alignment environment rather than counting spaces. The correct distance depends on font metrics and line breaking, so a sequence that looks aligned in a monospace editor will not align the printed text. Solve the document structure before tuning the dimensions; this usually removes more spacing problems than a collection of local corrections.'
+            }
           </p>
-
-          <h2>Paragraph Spacing and Indentation</h2>
+          <h2>{'A complete text and math spacing comparison'}</h2>
           <p>
-            A blank line in the source starts a new paragraph. By default LaTeX marks new
-            paragraphs with an indent (<code>\parindent</code>) and no extra space (
-            <code>\parskip</code> is 0pt plus 1pt). To switch to the block style, with space
-            between paragraphs and no indent, the <code>parskip</code> package is the clean
-            option:
+            {
+              'Compile this file with pdfLaTeX. It shows ordinary text spacing, a nonbreaking reference, a fixed horizontal gap, and mathematical spacing with an upright operator. The equation is deliberately simple enough that you can inspect the gaps rather than decipher the algebra. The two inline formulas should have the same mathematical spacing despite different spaces in their source.'
+            }
           </p>
-          <pre><code>{`\\documentclass{article}
-\\usepackage{parskip}     % no indent, half a line of space between paragraphs
-
-\\begin{document}
-First paragraph. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-
-Second paragraph, separated by space instead of an indent.
-
-\\noindent This paragraph would not be indented in the default style either.
-\\end{document}`}</code></pre>
+          <pre>
+            <code>
+              {
+                '\\documentclass{article}\n\\usepackage{amsmath}\n\\begin{document}\nSeveral     source spaces become one printed space.\nSee Section~3. \\LaTeX{} keeps this word separate.\n\nLeft\\hspace{1cm}right.\n\nCompare $a+b=c$ with $a + b = c$.\n\\[\n  \\int_{0}^{1} x^{2}\\,\\mathrm{d}x=\\frac{1}{3},\n  \\qquad \\operatorname{Var}(X)=\\sigma^{2}.\n\\]\n\\noindent Name:\\hfill Date:\n\\end{document}'
+              }
+            </code>
+          </pre>
           <p>
-            Setting the lengths by hand does the same with exact values, but the space then also
-            appears inside lists, the table of contents and some environments, which{' '}
-            <code>parskip</code> corrects:
+            {
+              'The fixed gap is one centimetre, while the stretchable hfill pushes the date label toward the right margin on its line. In the display, LaTeX supplies spacing around equality signs and the binary plus sign automatically. The thin space before the differential separates it from the integrand; the upright d is a typography choice often required by a house style, not a numerical operation.'
+            }
           </p>
-          <pre><code>{`\\documentclass{article}
-\\setlength{\\parindent}{0pt}
-\\setlength{\\parskip}{6pt plus 2pt minus 1pt}
-
-\\begin{document}
-First paragraph.
-
-Second paragraph, 6pt lower.
-\\end{document}`}</code></pre>
           <p>
-            Spacing inside lists is a separate setting; the <code>enumitem</code> package&apos;s{' '}
-            <code>nosep</code> and <code>itemsep</code> options are covered in{' '}
-            <Link href="/learn/lists">lists</Link>, and space around headings in{' '}
-            sections.
+            {'The expression '}
+            <code>{'\\operatorname{Var}'}</code>
+            {' makes a named operator with operator spacing. Typing '}
+            <code>{'Var'}</code>
+            {
+              ' directly in math would create three italic variables; manually adding spaces around those letters does not fix their role. The same principle applies to built-in functions such as sine and logarithm. Use their commands instead of rebuilding the appearance with isolated letters and glue.'
+            }
           </p>
-
-          <h2>Common Errors and Fixes</h2>
-          <div className="overflow-x-auto">
-            <table>
-              <thead>
-                <tr>
-                  <th>Message or symptom</th>
-                  <th>Cause</th>
-                  <th>Fix</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><em>Missing number, treated as zero</em></td>
-                  <td>A length was expected but not given: <code>{`\\vspace{}`}</code>, <code>{`\\hspace{big}`}</code>, or a line starting with <code>[</code> right after <code>{`\\\\`}</code></td>
-                  <td>Give a length (<code>{`\\vspace{1em}`}</code>); after <code>{`\\\\`}</code> write <code>{`\\\\ \\relax`}</code> or <code>{`{[}`}</code></td>
-                </tr>
-                <tr>
-                  <td><em>Illegal unit of measure (pt inserted)</em></td>
-                  <td>A number without a unit: <code>{`\\vspace{2}`}</code></td>
-                  <td>Add the unit: <code>{`\\vspace{2em}`}</code>, <code>2cm</code>, <code>12pt</code></td>
-                </tr>
-                <tr>
-                  <td><code>\vspace</code> at the top of a page has no effect</td>
-                  <td>Vertical space is discarded at page breaks</td>
-                  <td>Use <code>{`\\vspace*{...}`}</code></td>
-                </tr>
-                <tr>
-                  <td><code>\hspace</code> at the start of a line has no effect</td>
-                  <td>Horizontal space is discarded at line breaks</td>
-                  <td>Use <code>{`\\hspace*{...}`}</code></td>
-                </tr>
-                <tr>
-                  <td><em>LaTeX Error: There&apos;s no line here to end</em></td>
-                  <td><code>{`\\\\`}</code> after a blank line or at the start of a paragraph, used for vertical space</td>
-                  <td>Use <code>\vspace</code> or <code>\bigskip</code> between paragraphs</td>
-                </tr>
-                <tr>
-                  <td><em>Underfull \hbox (badness 10000) in paragraph</em></td>
-                  <td><code>{`\\\\`}</code> at the end of a paragraph, or <code>{`\\\\\\\\`}</code> to make a blank line</td>
-                  <td>End paragraphs with a blank line; add space with <code>{`\\\\[1em]`}</code> or <code>\vspace</code></td>
-                </tr>
-                <tr>
-                  <td>Words run together after a command (&ldquo;LaTeXis&rdquo;)</td>
-                  <td>A command name swallows the following space</td>
-                  <td><code>{`\\LaTeX{} is`}</code> or <code>{`\\LaTeX\\ is`}</code></td>
-                </tr>
-                <tr>
-                  <td>Spaces typed in math disappear</td>
-                  <td>Math mode ignores source spaces</td>
-                  <td><code>\,</code>, <code>\quad</code> or <code>{`\\text{ word }`}</code></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2>{'Math spaces are adjustments, not a layout engine'}</h2>
           <p>
-            The bracket case is the least obvious. LaTeX reads the line below as the optional
-            argument of <code>{`\\\\`}</code>, the extra space after the break, and{' '}
-            <code>[a, b]</code> is not a length:
+            {'The common explicit math spaces are a thin space, '}
+            <code>{'\\,'}</code>
+            {'; a medium space, '}
+            <code>{'\\:'}</code>
+            {'; a thick space, '}
+            <code>{'\\;'}</code>
+            {'; and a negative thin space, '}
+            <code>{'\\!'}</code>
+            {
+              '. Their nominal widths are three, four, five, and negative three mu respectively. A mu is based on the current math symbol font quad, so it is not a fixed physical millimetre measurement. Some spacing behavior also depends on math style and package definitions; inspect scripts instead of assuming a display adjustment transfers unchanged.'
+            }
           </p>
-          <pre><code>{`\\documentclass{article}
-\\begin{document}
-% Wrong: "\\\\" followed by "[a, b]" on the next line gives
-% "Missing number, treated as zero"
-% The interval is\\\\
-% [a, b].
-
-The interval is\\\\ \\relax
-[a, b].
-\\end{document}`}</code></pre>
-
-          <h2>Frequently Asked Questions</h2>
-          <h3>How do I add a space in LaTeX?</h3>
           <p>
-            Ordinary spaces in the source become one interword space, however many you type. For
-            more, use <code>\quad</code> (1em) or <code>\qquad</code> (2em),{' '}
-            <code>{`\\hspace{1cm}`}</code> for an exact width, <code>\,</code> for a thin space, or{' '}
-            <code>~</code> for a space the line cannot break at. In math mode spaces in the source
-            are ignored entirely, so use <code>\,</code> <code>\:</code> <code>\;</code>{' '}
-            <code>\quad</code> or <code>{`\\text{ }`}</code> there.
+            {
+              'The commands quad and qquad provide larger separations of one and two em. They are useful between related expressions in a display, but not for lining up equal signs across multiple rows. Use an amsmath alignment environment for that. Negative spacing can improve a specific symbol combination, yet a formula full of negative spaces often signals that the wrong operator or delimiter construction was chosen upstream.'
+            }
           </p>
-          <h3>How do I add vertical space in LaTeX?</h3>
+          <h2>{'Baseline spacing with setspace'}</h2>
           <p>
-            Use <code>{`\\vspace{1cm}`}</code> between paragraphs, <code>\smallskip</code>,{' '}
-            <code>\medskip</code> or <code>\bigskip</code> for standard amounts (3pt, 6pt and
-            12pt), or <code>{`\\\\[1em]`}</code> to add space after a line break.{' '}
-            <code>\vspace</code> is dropped at the top of a page; use <code>\vspace*</code>{' '}
-            there. <code>\vfill</code> pushes the content apart to fill the page.
+            {
+              'The named commands onehalfspacing and doublespacing are tuned settings, not literal multipliers of one and a half or two applied indiscriminately. The normal baseline already exceeds the font’s nominal point size. A custom setstretch factor multiplies the baseline mechanism, so '
+            }
+            <code>{'\\setstretch{1.5}'}</code>
+            {' is not simply another spelling of '}
+            <code>{'\\onehalfspacing'}</code>
+            {
+              '. Use the name your institution requests, then inspect the final class and font combination.'
+            }
           </p>
-          <h3>What do \, \: \; and \! do in LaTeX?</h3>
+          <pre>
+            <code>
+              {
+                "\\documentclass[12pt]{article}\n\\usepackage{setspace}\n\\onehalfspacing\n\\begin{document}\nThis paragraph contains enough text to wrap across several lines.\nIts baseline spacing follows the named one-and-a-half setting.\nCompare the distance between its lines with the local passage below,\nnot merely the gap before the next paragraph.\n\\footnote{An ordinary footnote uses the package's single-spacing reset.}\n\n\\begin{singlespace}\nThis local passage returns to single spacing. It also contains enough\ntext to wrap, so the baseline distance is visible without relying on\na one-line sample that cannot demonstrate interline spacing.\n\\end{singlespace}\n\nThe body setting resumes after the environment.\n\\end{document}"
+              }
+            </code>
+          </pre>
           <p>
-            They are the math spaces. <code>\,</code> is a thin space (3mu), <code>\:</code> a
-            medium space (4mu), <code>\;</code> a thick space (5mu) and <code>\!</code> a
-            negative thin space (-3mu) that pulls symbols together. One mu is 1/18 of the current
-            math symbol font quad. <code>\quad</code> and <code>\qquad</code> use text em units
-            instead, so they do not shrink like mu spaces in subscripts. <code>\,</code> also works
-            in text, for example between a number and its unit.
+            {
+              'Expect the main paragraph to have more space between its baselines than the local passage. Setspace normally resets footnotes and ordinary figure or table floats to single spacing. That is not a promise about every caption mechanism, standalone tabular, or custom environment. If a thesis specification has separate caption and footnote rules, test those structures explicitly in the real template rather than assuming the body setting covers them.'
+            }
           </p>
-          <h3>How do I set double spacing or 1.5 line spacing in LaTeX?</h3>
+          <h2>{'Paragraph spacing without manual blank lines'}</h2>
           <p>
-            Load the <code>setspace</code> package and write <code>\doublespacing</code> or{' '}
-            <code>\onehalfspacing</code> in the preamble, or <code>{`\\setstretch{1.5}`}</code>{' '}
-            for a custom factor. setspace resets ordinary footnotes and figure/table floats
-            to single spacing. Captions outside floats and standalone <code>tabular</code>
-            environments are not universally covered.{' '}
-            <code>{`\\linespread{1.5}`}</code> also works but scales everything, and it gives
-            noticeably more than one-and-a-half spacing, close to double.
+            {
+              'A blank source line begins a paragraph; it does not request an arbitrary vertical distance. The class decides the indentation and paragraph skip. For a block-paragraph style, parskip coordinates paragraph spacing with lists and contents structures more carefully than setting a large parskip length alone. Do not add forced line breaks at every paragraph boundary to simulate that style.'
+            }
           </p>
-          <h3>How do I add space between paragraphs instead of indenting them?</h3>
+          <pre>
+            <code>
+              {
+                "\\documentclass{article}\n\\usepackage{parskip}\n\\begin{document}\nThe first paragraph uses the package's block-paragraph style.\nIt can wrap naturally without manual line breaks.\n\nThe second paragraph is separated by vertical space rather than\nan initial indentation.\n\n\\begin{itemize}\n\\item List spacing is a separate structural concern.\n\\item Inspect it when changing the paragraph style.\n\\end{itemize}\n\\end{document}"
+              }
+            </code>
+          </pre>
           <p>
-            Load the parskip package: <code>{`\\usepackage{parskip}`}</code>. It sets the
-            paragraph indent to zero and adds about half a line of space between paragraphs, while
-            keeping lists and the table of contents tidy. Setting{' '}
-            <code>{`\\setlength{\\parskip}{1em}`}</code> and{' '}
-            <code>{`\\setlength{\\parindent}{0pt}`}</code> by hand also works but adds the space in
-            places you may not want.
+            {
+              'The output should have unindented paragraphs separated by a visible gap. If you need exact lengths instead, set parindent and parskip deliberately and inspect lists, headings, and the table of contents afterward. Paragraph skip is glue and can include stretch and shrink components, allowing the page builder to distribute space. A rigid length can be appropriate, but it removes flexibility that the original class may rely on.'
+            }
           </p>
-          <h3>Why does LaTeX say &ldquo;Missing number, treated as zero&rdquo;?</h3>
+          <h2>{'Vertical gaps and page boundaries'}</h2>
           <p>
-            A command that expects a length got something else: an empty{' '}
-            <code>{`\\vspace{}`}</code>, a word instead of a length, or a line that starts with{' '}
-            <code>[</code> right after <code>{`\\\\`}</code>, which LaTeX reads as the optional
-            spacing argument of <code>{`\\\\`}</code>. Give a real length such as{' '}
-            <code>{`\\vspace{1em}`}</code>, and write <code>{`\\\\ \\relax`}</code> or{' '}
-            <code>{`{[}`}</code> when the next line starts with a bracket. A number without a unit
-            gives &ldquo;Illegal unit of measure (pt inserted)&rdquo; instead.
+            {'Use '}
+            <code>{'\\vspace{1cm}'}</code>
+            {
+              ' between paragraphs for a deliberate vertical gap. Ordinary vertical space may disappear at a page boundary; the starred form preserves requested space there. Similarly, the starred horizontal-space command preserves space that would otherwise be discarded at a line boundary. The star is not a stronger spacing amount: it changes whether the space survives a break.'
+            }
           </p>
-
-          <h2>Next Steps</h2>
+          <p>
+            {
+              'The commands smallskip, medskip, and bigskip use predefined vertical glue, whose exact values and flexibility should not be treated as universal across classes. Vfill distributes available vertical space rather than allocating a fixed gap. Avoid using either fixed or stretchable skips to place a figure that belongs in a float: float placement and page construction have their own rules, and a local gap can become wrong when the preceding text changes.'
+            }
+          </p>
+          <h2>{'Read the error as a clue to the expected input'}</h2>
+          <p>
+            {
+              '“Missing number, treated as zero” means a numeric value was expected. “Illegal unit of measure” often means you supplied a number without its unit. The intentional-error fragment '
+            }
+            <code>{'\\vspace{2}'}</code>
+            {' needs a length such as '}
+            <code>{'\\vspace{2em}'}</code>
+            {
+              '. These fragments illustrate diagnostics; they are not complete runnable documents. A length argument cannot be replaced with a word such as “large”.'
+            }
+          </p>
+          <p>
+            {
+              'A subtler case occurs when a line after a forced break begins with an opening square bracket. LaTeX may read that bracketed text as the break command’s optional extra-spacing argument. Place '
+            }
+            <code>{'\\relax'}</code>
+            {
+              ' after the break to stop that interpretation, or group the literal opening bracket. “There’s no line here to end” instead means a forced break was used where no current line exists, often after a blank line. Remove the unnecessary break and use paragraph or vertical spacing according to the actual intent.'
+            }
+          </p>
+          <h2>Documentation and scope</h2>
+          <p>
+            Every displayed code block above is a complete document. Inline snippets are fragments
+            to use in the stated context; examples explicitly described as errors are diagnostic
+            illustrations, not runnable documents. Consult the package authors’ documentation for
+            version-specific behavior:
+          </p>
           <ul>
-            <li><Link href="/learn/font-size">LaTeX Font Size</Link> &ndash; Size commands, baseline skip and \linespread</li>
-            <li><Link href="/learn/multiline-equations">Multiline Equations</Link> &ndash; Alignment and spacing in align and split</li>
-            <li><Link href="/learn/lists">Lists</Link> &ndash; Item spacing with enumitem</li>
+            <li>
+              <a
+                href="https://www.latex-project.org/help/documentation/amsldoc.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                amsmath user guide, section 4.2: math spacing commands
+              </a>
+            </li>
+            <li>
+              <a href="https://ctan.org/pkg/setspace" target="_blank" rel="noopener noreferrer">
+                setspace documentation: named and custom line spacing
+              </a>
+            </li>
+            <li>
+              <a href="https://ctan.org/pkg/parskip" target="_blank" rel="noopener noreferrer">
+                parskip documentation: paragraph spacing and surrounding structures
+              </a>
+            </li>
           </ul>
-
-          <h2>Free LaTeX Tools</h2>
+          <h2>Frequently asked questions</h2>
+          {faq.map(({ question, answer }) => (
+            <React.Fragment key={question}>
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </React.Fragment>
+          ))}
+          <h2>Related guides</h2>
           <ul>
-            <li><Link href="https://tools.useoctree.com/tools/latex-preview" target="_blank" rel="noopener noreferrer">LaTeX Preview</Link> &ndash; Try spacing commands with a live PDF preview</li>
+            <li>
+              <Link href="/learn/font-size">Font size: baseline distance and local grouping</Link>
+            </li>
+            <li>
+              <Link href="/learn/multiline-equations">
+                Multiline equations: alignment instead of manual gaps
+              </Link>
+            </li>
+            <li>
+              <Link href="/learn/lists">Lists: item spacing and indentation</Link>
+            </li>
           </ul>
-
-          <RelatedPosts searchTerm="LaTeX" title="Related Articles" />
-
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
-            <h3 className="text-lg font-semibold mb-2">Try your spacing settings in Octree</h3>
+            <h2 className="text-lg font-semibold mb-2">Test the complete example</h2>
             <p className="text-muted-foreground mb-4">
-              Compile a complete example in Octree, change one spacing setting at a time,
-              and compare the PDF before applying the change to your main document.
+              {
+                'Compare the wrapping paragraphs in LaTeX Preview before changing your template. Open an Octree project to check the same settings with your real headings, lists and captions.'
+              }
             </p>
-            <Link
-              href="https://app.useoctree.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants()}
-            >
-              Try Octree Free →
-            </Link>
+            <p className="text-sm text-muted-foreground mb-4">
+              New accounts may need a paid plan during onboarding before entering the editor. Check
+              the access and export options shown for your account.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="https://tools.useoctree.com/tools/latex-preview"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ variant: 'outline' })}
+              >
+                Open LaTeX Preview
+              </Link>
+              <Link
+                href="https://app.useoctree.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants()}
+              >
+                Open Octree
+              </Link>
+            </div>
           </div>
         </article>
       </div>

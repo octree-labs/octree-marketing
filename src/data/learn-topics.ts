@@ -53,7 +53,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'subscripts-superscripts',
     title: 'Subscripts & Superscripts',
-    description: 'Write subscripts and superscripts in LaTeX for math, chemistry, and scientific notation with practical examples.',
+    description: 'Write LaTeX scripts with correct grouping, upright labels, operator limits, units and chemistry. Compile complete examples and diagnose script errors.',
     color: 'from-cyan-500/10 to-cyan-600/5',
   },
   {
@@ -131,7 +131,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'colors',
     title: 'Using Colors in LaTeX',
-    description: 'Add colors to your LaTeX documents with the xcolor package. Text color, backgrounds, custom colors, and color mixing.',
+    description: 'Use xcolor for scoped text colors, hex palettes, wrapping panels and table cells. Fix color leaks, box widths and package option clashes.',
     color: 'from-pink-500/10 to-pink-600/5',
   },
   {
@@ -173,7 +173,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'matrices',
     title: 'Matrices in LaTeX',
-    description: 'Matrices in LaTeX with amsmath: pmatrix and bmatrix, 2x2, 3x3 and 4x4 examples, determinants, inverse and transpose, augmented and block matrices.',
+    description: 'Build amsmath matrices, products, determinants, symbolic patterns and augmented arrays with complete examples and column-error fixes.',
     color: 'from-emerald-500/10 to-emerald-600/5',
   },
   {
@@ -293,7 +293,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'sections',
     title: 'Sections & Headings',
-    description: 'The heading hierarchy per class, unnumbered sections that still appear in the TOC, secnumdepth and tocdepth, custom numbering, titlesec formatting, \\appendix and hyperref links.',
+    description: 'Build heading hierarchies, control numbering and contents depth, link unnumbered sections and customize standard-class headings with tested examples.',
     color: 'from-lime-500/10 to-green-600/5',
   },
   {
@@ -425,7 +425,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'spacing',
     title: 'Spacing in LaTeX',
-    description: 'Horizontal and vertical spacing: \\hspace, \\vspace, \\quad, the math spaces \\, \\: \\; \\! with their widths, line spacing with setspace and paragraph spacing.',
+    description: 'Choose text, math, line and paragraph spacing correctly. Compile setspace and parskip examples and debug lengths, discarded gaps and forced breaks.',
     color: 'from-stone-500/10 to-zinc-600/5',
   },
   {
