@@ -4,11 +4,7 @@ import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 import Link from 'next/link'
 import { buttonVariants } from '@/components/ui/button'
 import React from 'react'
-import {
-  generateBreadcrumbSchema,
-  getLearnBreadcrumbs,
-} from '@/utilities/generateBreadcrumbs'
-import { RelatedPosts } from '@/components/Learn/related-posts'
+import { generateBreadcrumbSchema, getLearnBreadcrumbs } from '@/utilities/generateBreadcrumbs'
 import { LearnSchema } from '@/components/Learn/schema'
 
 export const dynamic = 'force-static'
@@ -22,47 +18,37 @@ const page = {
   title: 'Sections and Subsections in LaTeX: \\section, \\subsection, \\subsubsection',
   seoTitle: 'LaTeX Sections and Subsections: \\subsubsection',
   description:
-    'Sections and subsections in LaTeX: \\section, \\subsection, \\subsubsection (a subsection of a subsection), \\paragraph, \\section*, secnumdepth and titlesec.',
-  keywords: 'subsections, subsection, latex subsection, subsection of a subsection, latex subsubsection of subsection, latex section, latex subsubsection, latex unnumbered section, latex section numbering, latex paragraph heading, latex chapter, latex section without number, latex secnumdepth, latex tocdepth, latex addcontentsline, latex titlesec, latex appendix, latex section font size, latex heading levels, latex part, latex frontmatter mainmatter',
+    'Build LaTeX section hierarchies, control numbering and contents depth, link unnumbered headings and customize standard-class headings with tested examples.',
+  keywords:
+    'subsections, subsection, latex subsection, subsection of a subsection, latex subsubsection of subsection, latex section, latex subsubsection, latex unnumbered section, latex section numbering, latex paragraph heading, latex chapter, latex section without number, latex secnumdepth, latex tocdepth, latex addcontentsline, latex titlesec, latex appendix, latex section font size, latex heading levels, latex part, latex frontmatter mainmatter',
 }
 
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
+const LAST_UPDATED = '2026-12-04'
 
 const faq: FaqItem[] = [
   {
-    question: 'How do I make an unnumbered section in LaTeX?',
+    question: 'How do I create a subsection of a subsection?',
     answer:
-      'Use the starred form: \\section*{Title}. It prints no number and is left out of the table of contents. To list it anyway, add \\addcontentsline{toc}{section}{Title} right after it, preceded by \\phantomsection if hyperref is loaded so the link lands on the heading.',
+      'Use \\subsubsection beneath \\subsection. In standard article it is normally numbered at level three. Deeper standard commands are \\paragraph and \\subparagraph; there is no standard \\subsubsubsection command.',
   },
   {
-    question: 'How do I number subsubsections in LaTeX?',
+    question: 'How do I include an unnumbered section in the contents?',
     answer:
-      'Raise the secnumdepth counter: \\setcounter{secnumdepth}{3} numbers down to \\subsubsection in every class, and 4 includes \\paragraph. Articles number to level 3 by default; report and book stop at \\subsection (level 2). Use \\setcounter{tocdepth}{3} as well if they should appear in the contents.',
+      'Use a starred heading and add a manual contents entry with \\addcontentsline. With hyperref, ensure the entry has a destination at the intended heading, compile again, and click the resulting PDF link to verify its target.',
   },
   {
-    question: 'What is the difference between \\chapter and \\section?',
+    question: 'Why is a numbered heading missing from the contents?',
     answer:
-      '\\chapter is the top level in the report and book classes and starts a new page; \\section is the top level in article, which has no \\chapter (using it gives “Undefined control sequence”). In report and book, section numbers are prefixed with the chapter number, as in 2.1.',
+      'Numbering depth and contents depth are separate. secnumdepth controls which heading levels receive numbers; tocdepth controls which levels are displayed in the contents. Check both values and recompile to refresh the generated contents file.',
   },
   {
-    question: 'How do I change the section numbering to letters or Roman numerals?',
+    question: 'Why does a section reference show the previous number?',
     answer:
-      'Redefine the counter representation: \\renewcommand{\\thesection}{\\Alph{section}} for A, B, C or \\Roman{section} for I, II, III. Subsections follow automatically because \\thesubsection is defined as \\thesection.\\arabic{subsection}. \\appendix switches sections (or chapters) to letters for you.',
-  },
-  {
-    question: 'How do I change the font, size or color of section headings?',
-    answer:
-      'Load the titlesec package and use \\titleformat{\\section}{<format>}{\\thesection}{1em}{}, where <format> is any font commands, for example \\normalfont\\Large\\bfseries\\color{blue}. \\titlespacing* sets the space before and after. Redefining the internal \\section macro by hand is fragile and unnecessary.',
-  },
-  {
-    question: 'How do I make a subsection of a subsection in LaTeX?',
-    answer:
-      'Use \\subsubsection{Title} inside a \\subsection; it is numbered 1.1.1 in article. For one level deeper use \\paragraph and then \\subparagraph, which are unnumbered run-in headings unless you raise the counter with \\setcounter{secnumdepth}{4} or 5. There is no \\subsubsubsection command.',
+      'The label may occur before the heading updates the counter, or after a starred heading that does not create a new number. Put labels after numbered headings, keep label names unique, and do not use a numeric reference to invent numbering for an unnumbered section.',
   },
 ]
 
-export default async function LaTeXSectionsPage() {
+export default function LearnPage() {
   return (
     <div className="pt-24 pb-24">
       <script
@@ -73,621 +59,238 @@ export default async function LaTeXSectionsPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
+        datePublished="2026-10-18"
         dateModified={LAST_UPDATED}
         faq={faq}
       />
       <div className="container">
         <div className="mb-8 max-w-4xl mx-auto">
-          <Link
-            href="/learn"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
-          >
-            ← Back to Learn
-          </Link>
+          <Link href="/learn">← Back to Learn</Link>
         </div>
-
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
-          <h1>Sections and Subsections in LaTeX: \section, \subsection, \subsubsection</h1>
-          <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40 break-words">
-            <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
-            <ul className="space-y-2 text-base list-disc pl-5">
-              <li>
-                <strong>Section:</strong> <code>{`\\section{Introduction}`}</code> gives 1 Introduction.
-              </li>
-              <li>
-                <strong>Subsection:</strong> <code>{`\\subsection{Background}`}</code> gives 1.1 Background.
-              </li>
-              <li>
-                <strong>Subsection of a subsection:</strong> <code>{`\\subsubsection{Detail}`}</code> gives 1.1.1 Detail; below that come <code>{`\\paragraph`}</code> and <code>{`\\subparagraph`}</code>.
-              </li>
-              <li>
-                <strong>Unnumbered:</strong> <code>{`\\section*{Preface}`}</code> prints no number and is left out of the contents.
-              </li>
-              <li>
-                <strong>Number deeper:</strong> <code>{`\\setcounter{secnumdepth}{4}`}</code> numbers down to <code>{`\\paragraph`}</code>; <code>{`\\setcounter{tocdepth}{3}`}</code> lists subsubsections in the contents.
-              </li>
-              <li>
-                <strong>Chapters:</strong> <code>{`\\chapter`}</code> exists only in report and book, not article.
-              </li>
-            </ul>
-          </div>
-          <p className="lead">
-            LaTeX headings are a hierarchy of commands, from <code>\part</code> down to{' '}
-            <code>\subparagraph</code>, that number themselves, build the table of contents and
-            feed the running headers without any help from you. This guide covers which levels
-            each document class has, starred forms for unnumbered headings and how to keep them
-            in the contents, the <code>secnumdepth</code> and <code>tocdepth</code> counters,{' '}
-            <code>\tableofcontents</code> and its two-compile rule, short titles for the
-            contents, numbering with letters or Roman numerals, formatting with{' '}
-            <code>titlesec</code>, <code>\appendix</code>, the book-class matter commands,
-            hyperref links, and the errors headings cause.
-          </p>
-
-          {/* ── Hierarchy ── */}
-          <h2>The Section and Subsection Hierarchy</h2>
+          <h1>{page.title}</h1>
+          <p className="text-sm text-muted-foreground">Updated December 4, 2026</p>
           <p>
-            Seven commands make up the hierarchy. Which ones exist and how they number depends
-            on the document class:
+            {'Use '}
+            <code>{'\\section{Title}'}</code>
+            {', then '}
+            <code>{'\\subsection{Title}'}</code>
+            {', then '}
+            <code>{'\\subsubsection{Title}'}</code>
+            {
+              ' to build a LaTeX heading hierarchy. In the standard article class these levels normally print numbers such as 1, 1.1, and 1.1.1. A starred command such as '
+            }
+            <code>{'\\section*{Acknowledgements}'}</code>
+            {
+              ' suppresses the number and the automatic contents entry. Numbering depth, contents depth, and heading appearance are separate controls; changing one does not necessarily change the others.'
+            }
           </p>
-          <div className="overflow-x-auto">
-          <table>
-            <thead>
-              <tr>
-                <th>Command</th>
-                <th>Level</th>
-                <th>article</th>
-                <th>report / book</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>\part</code></td><td>&minus;1 (0 in article)</td><td>Yes, numbered &ldquo;Part I&rdquo;, no page break</td><td>Yes, on its own page</td></tr>
-              <tr><td><code>\chapter</code></td><td>0</td><td>Not defined</td><td>Yes, starts a new page, numbered 1, 2, 3</td></tr>
-              <tr><td><code>\section</code></td><td>1</td><td>1, 2, 3</td><td>1.1, 1.2 (chapter prefix)</td></tr>
-              <tr><td><code>\subsection</code></td><td>2</td><td>1.1</td><td>1.1.1</td></tr>
-              <tr><td><code>\subsubsection</code></td><td>3</td><td>1.1.1</td><td>Unnumbered by default</td></tr>
-              <tr><td><code>\paragraph</code></td><td>4</td><td>Unnumbered, run-in heading</td><td>Unnumbered, run-in heading</td></tr>
-              <tr><td><code>\subparagraph</code></td><td>5</td><td>Unnumbered, indented run-in</td><td>Unnumbered, indented run-in</td></tr>
-            </tbody>
-          </table>
-          </div>
-          <pre><code>{`\\documentclass{article}
-\\begin{document}
-\\tableofcontents
-\\part{Foundations}
-\\section{Introduction}
-\\subsection{Background}
-\\subsubsection{Detail}
-\\paragraph{A paragraph heading} runs into the text that follows it.
-\\subparagraph{A subparagraph} is indented and also runs in.
-\\end{document}`}</code></pre>
+          <h2>{'Match the hierarchy to the document class'}</h2>
           <p>
-            <code>\paragraph</code> and <code>\subparagraph</code> are headings, not paragraph
-            breaks: they print a bold title and the body text continues on the same line. A new
-            paragraph of ordinary text is just a blank line in the source. In the standard
-            classes, <code>\section</code> is set in <code>\Large\bfseries</code>,{' '}
-            <code>\subsection</code> in <code>\large\bfseries</code> and the lower levels in{' '}
-            <code>\normalsize\bfseries</code>; see the{' '}
-            <Link href="/learn/font-size">font size guide</Link> for what those sizes mean at
-            each base size.
+            {
+              'Article provides sections but no chapter command. Report and book add chapters above sections, so a section number usually includes the current chapter number. Using a chapter command in article produces an undefined-control-sequence error; using sections before the first chapter in report can produce a zero chapter prefix. Neither problem should be repaired by typing a desired number into the heading title.'
+            }
           </p>
           <p>
-            <code>\chapter</code> exists only in report, book and the classes derived from them
-            (memoir, KOMA-Script&apos;s scrreprt and scrbook). Using it in an article gives{' '}
-            <em>Undefined control sequence</em>. Beamer has no numbered headings at all; its{' '}
-            <code>\section</code> only populates the navigation.
-          </p>
-
-          {/* ── Subsubsection ── */}
-          <h2>Subsection of a Subsection: \subsubsection, \paragraph and \subparagraph</h2>
-          <p>
-            A subsection of a subsection is <code>\subsubsection</code>. It is numbered 1.1.1 in
-            article and appears in the table of contents. For one more level, use{' '}
-            <code>\paragraph</code>, and below that <code>\subparagraph</code>; there is no{' '}
-            <code>\subsubsubsection</code>. Those two are unnumbered run-in headings by default,
-            so raise <code>secnumdepth</code> if they should carry numbers like 1.1.1.1:
-          </p>
-          <pre><code>{`\\documentclass{article}
-\\setcounter{secnumdepth}{5}   % number down to \\subparagraph
-\\setcounter{tocdepth}{4}      % list down to \\paragraph
-\\begin{document}
-\\tableofcontents
-\\section{Methods}                 % 1
-\\subsection{Data}                 % 1.1
-\\subsubsection{Collection}        % 1.1.1
-\\paragraph{Sensors}               % 1.1.1.1
-Text runs in after a paragraph heading.
-\\subparagraph{Calibration}        % 1.1.1.1.1
-Indented and also run in.
-\\end{document}`}</code></pre>
-          <p>
-            If you find yourself needing a fifth level, the document is usually better served by
-            splitting a section, or by a description list for the lowest level. In report and
-            book, <code>\subsubsection</code> is unnumbered by default because{' '}
-            <code>secnumdepth</code> is 2 there; <code>{`\\setcounter{secnumdepth}{3}`}</code>{' '}
-            numbers it again. To make <code>\paragraph</code> start on its own line like the
-            other headings instead of running in, give it a <code>hang</code> shape with titlesec:
-          </p>
-          <pre><code>{`\\usepackage{titlesec}
-\\titleformat{\\paragraph}[hang]{\\normalfont\\normalsize\\bfseries}{\\theparagraph}{1em}{}
-\\titlespacing*{\\paragraph}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}`}</code></pre>
-
-          {/* ── Unnumbered ── */}
-          <h2>Unnumbered Sections: \section* and \subsection*</h2>
-          <p>
-            Every heading command has a starred form that prints no number, does not advance
-            the counter, and is omitted from the table of contents and the running headers.
-            That is what you want for a preface, acknowledgements or a one-off note. If the
-            heading should still be listed, add it to the contents by hand:
-          </p>
-          <pre><code>{`\\section*{Acknowledgements}
-\\addcontentsline{toc}{section}{Acknowledgements}
-
-% with hyperref, anchor the link first so it lands on this heading
-\\clearpage
-\\phantomsection
-\\addcontentsline{toc}{section}{Preface}
-\\section*{Preface}
-
-% in report and book
-\\chapter*{Foreword}
-\\addcontentsline{toc}{chapter}{Foreword}
-\\markboth{Foreword}{}     % the starred form sets no running header`}</code></pre>
-          <p>
-            <code>\addcontentsline{'{toc}{level}{text}'}</code> writes one line to the{' '}
-            <code>.toc</code> file at the given level (<code>chapter</code>,{' '}
-            <code>section</code>, <code>subsection</code>, …). Without <code>\phantomsection</code>,
-            hyperref links the entry to the most recent anchor, which is usually the previous
-            numbered heading. Placing <code>\phantomsection</code> and{' '}
-            <code>\addcontentsline</code> <em>before</em> the starred heading, as in the preface
-            example, is the ordering that works when the heading starts a new page; after a{' '}
-            <code>\section*</code> that does not break the page, either order is fine. The
-            KOMA-Script classes provide <code>\addsec</code> and <code>\addchap</code> that do
-            all of this in one command.
-          </p>
-
-          {/* ── Depth counters ── */}
-          <h2>How Deep to Number: secnumdepth and tocdepth</h2>
-          <p>
-            Two counters control the hierarchy. <code>secnumdepth</code> is the lowest level
-            that receives a number, and <code>tocdepth</code> the lowest level that appears in
-            the contents. The levels are the numbers in the table above. Articles default to 3
-            for both; report and book default to 2, which is why their subsubsections are
-            unnumbered:
-          </p>
-          <pre><code>{`\\setcounter{secnumdepth}{4}   % number down to \\paragraph
-\\setcounter{tocdepth}{2}      % list only down to \\subsection
-
-\\setcounter{secnumdepth}{0}   % parts and chapters only (book); parts only (article)
-\\setcounter{secnumdepth}{-2}  % no numbers anywhere, but headings stay in the TOC`}</code></pre>
-          <p>
-            Setting <code>secnumdepth</code> low is the clean way to get an entire document
-            without section numbers while keeping the headings in the contents, which the
-            starred forms would not do. Remember that <code>\part</code> sits at level 0 in
-            article and &minus;1 in report and book, so <code>-1</code> still numbers the parts
-            of a book; <code>-2</code> switches every number off. Both settings belong in the
-            preamble. To change the
-            contents depth part-way through, for example to list only chapters in an appendix,
-            write the change into the <code>.toc</code> file:
-          </p>
-          <pre><code>{`\\addtocontents{toc}{\\protect\\setcounter{tocdepth}{0}}`}</code></pre>
-
-          {/* ── TOC ── */}
-          <h2>The Table of Contents</h2>
-          <p>
-            This section covers how headings reach the contents. For a complete example,
-            depth control, clickable entries, renaming, tocloft styling and Beamer outlines, see
-            the full <Link href="/learn/table-of-contents">table of contents in LaTeX</Link> guide.
+            {
+              'The standard hierarchy continues below subsubsection with paragraph and subparagraph. These are heading commands, not commands for beginning ordinary paragraphs. In standard classes they normally create run-in headings, with the following prose continuing on the same line. A blank source line is the normal way to begin a paragraph of prose. There is no standard subsubsubsection command, so avoid inventing one merely to reproduce an excessively deep outline.'
+            }
           </p>
           <p>
-            <code>\tableofcontents</code> prints the contents where it appears. Each heading
-            command writes its title and page number to the <code>.toc</code> file during the
-            run, and <code>\tableofcontents</code> reads that file. On the first compile the
-            file is empty, so the table is blank; the second compile fills it in; and if the
-            table itself changed the page numbers, a third makes them right. With hyperref,
-            three runs is the norm. <code>latexmk</code> and most editors, including Octree,
-            repeat the compile until the document is stable.
+            {
+              'Keep levels consecutive when the document’s structure permits it. Jumping from section straight to subsubsection can give confusing numbers and an outline that is difficult to navigate. A short document may need only sections. Choose a deeper level because it represents a genuine subdivision, not because its default font happens to be smaller. Formatting and structure should remain independently adjustable.'
+            }
           </p>
-          <pre><code>{`\\renewcommand{\\contentsname}{Table of Contents}   % default is "Contents"
-\\tableofcontents
-\\listoffigures
-\\listoftables`}</code></pre>
+          <h2>{'Complete article: numbered headings, contents, and references'}</h2>
           <p>
-            To put the contents on its own page, follow it with <code>\clearpage</code>{' '}
-            (chapters do this themselves). The <code>tocloft</code> package controls the
-            typography of the contents, and <code>tocbibind</code> adds the bibliography and
-            index to it. <code>\tableofcontents</code> can also be placed at the end of the
-            document; nothing requires it at the front.
+            {'Save this file as '}
+            <code>{'sections.tex'}</code>
+            {
+              ' and run pdfLaTeX twice. The first run writes the contents and label information; the second reads it back. The document sets both depths explicitly so the example’s intent is visible instead of depending on remembered class defaults. It also demonstrates the optional short title used for a contents entry.'
+            }
           </p>
-
-          <h3>Short titles for the contents and headers</h3>
+          <pre>
+            <code>
+              {
+                '\\documentclass{article}\n\\usepackage[hidelinks]{hyperref}\n\\setcounter{secnumdepth}{3}\n\\setcounter{tocdepth}{2}\n\\begin{document}\n\\tableofcontents\n\\section{Experiment}\\label{sec:experiment}\nThe procedure appears in Section~\\ref{sec:procedure}.\n\\subsection[Procedure]{Procedure for the controlled comparison}\n\\label{sec:procedure}\nWe hold the input conditions constant.\n\\subsubsection{Calibration}\\label{sec:calibration}\nCalibration is numbered but omitted from this contents list.\n\\paragraph{Acceptance rule}\nRepeat the measurement if the control fails.\n\\section{Results}\\label{sec:results}\nCompare with Section~\\ref{sec:experiment}.\n\\end{document}'
+              }
+            </code>
+          </pre>
           <p>
-            A long title is often too much for the contents and the running header. The optional
-            argument gives a shorter version used in both places, while the full title is still
-            printed in the body:
+            {
+              'After the second run, the contents should list Experiment, Procedure, and Results, but not Calibration. Calibration still has a three-level number because numbering goes deeper than the contents. The printed Procedure heading uses the long title, while its contents entry uses the short title. The acceptance rule should be a run-in heading rather than a new numbered section at these settings.'
+            }
           </p>
-          <pre><code>{`\\section[Short title]{A very long section title that would clutter the
-  table of contents and the running header}`}</code></pre>
           <p>
-            The same optional argument is the fix for things that should not travel to the{' '}
-            <code>.toc</code> file and the running header: a footnote (which is an error there),
-            a <code>\\</code> line break or complex math in the title goes in the mandatory
-            argument only, and a plain version in the brackets. With hyperref, math or
-            formatting in a title also needs{' '}
-            <code>\texorpdfstring{'{tex}{pdf}'}</code> so the PDF bookmark gets plain text:
+            {
+              'The reference to Procedure should resolve to 1.1. A label belongs after the heading that updates the counter; placing it before the heading can capture the previous value. Give labels meaningful prefixes and unique names. The prefix is only an authoring convention, not a command that changes the reference type. A duplicate label can silently point readers to the wrong section, so treat the corresponding compiler warning as a document defect.'
+            }
           </p>
-          <pre><code>{`\\section{Results\\texorpdfstring{ for $x^2$}{ for x\\textasciicircum2}}
-\\section[Two-line title]{A title with a forced\\texorpdfstring{\\\\}{ }line break}`}</code></pre>
-
-          {/* ── Numbering styles ── */}
-          <h2>Changing the Numbering Style</h2>
+          <h2>{'Numbering depth and contents depth are independent'}</h2>
           <p>
-            A heading&apos;s number is printed by the macro <code>\the&lt;level&gt;</code>:{' '}
-            <code>\thesection</code>, <code>\thesubsection</code>, and so on. The default
-            definitions chain together, so <code>\thesubsection</code> is{' '}
-            <code>\thesection.\arabic{'{subsection}'}</code>, and changing the top level changes
-            everything below it. The counter representations are <code>\arabic</code>,{' '}
-            <code>\alph</code>, <code>\Alph</code>, <code>\roman</code> and <code>\Roman</code>:
+            {
+              'In the standard classes, section is level one, subsection level two, subsubsection level three, paragraph level four, and subparagraph level five. Chapter is level zero where available. The secnumdepth counter determines which levels receive numbers. The tocdepth counter determines which entries are displayed by the table of contents. A document can therefore show numbered subsubsections while listing only sections and subsections in its contents.'
+            }
           </p>
-          <pre><code>{`\\renewcommand{\\thesection}{\\Roman{section}}          % I, II, III
-\\renewcommand{\\thesection}{\\Alph{section}}           % A, B, C
-\\renewcommand{\\thesubsection}{\\thesection.\\roman{subsection}}   % A.i, A.ii
-
-% report/book: sections numbered 1, 2, 3 without the chapter prefix
-\\renewcommand{\\thesection}{\\arabic{section}}
-
-% a trailing period after the number ("1." instead of "1")
-\\renewcommand{\\thesection}{\\arabic{section}.}`}</code></pre>
           <p>
-            The last form puts the period into every reference too, so{' '}
-            <code>Section~\ref{'{sec:x}'}</code> prints &ldquo;Section 1.&rdquo;; titlesec&apos;s{' '}
-            <code>\titlelabel</code> or <code>\titleformat</code> changes the heading without
-            affecting references. Dropping the chapter prefix with <code>\arabic{'{section}'}</code>{' '}
-            also means the section counter still resets at each chapter, so two chapters will
-            both contain a Section 1; that is sometimes intended and sometimes a surprise.
+            {
+              'Standard article numbers through subsubsection by default; standard report and book normally stop at subsection. Custom classes may change those defaults or even implement headings differently, so the numeric examples here describe the standard hierarchy rather than every class in existence. If a template ignores a setting, read its documented sectioning interface before adding a package that overrides its internals.'
+            }
           </p>
-
-          <h3>Restarting numbering</h3>
           <p>
-            Counters can be set directly. <code>\setcounter{'{section}{0}'}</code> before a
-            section makes it number 1 again; <code>\setcounter{'{section}{4}'}</code> makes the
-            next section 5. Restarting creates duplicate numbers, and with hyperref duplicate
-            anchors as well, which shows up as a <em>destination with the same identifier has
-            been already used</em> warning and links that jump to the wrong place. If the
-            restart is for an appendix, use <code>\appendix</code> instead, which changes the
-            numbering style so nothing is duplicated.
+            {
+              'Raising secnumdepth does not transform a run-in paragraph heading into a displayed heading. Likewise, hiding an entry with tocdepth does not make its heading unnumbered. Test these dimensions separately: first establish the correct hierarchy, then the numbering policy, then the contents policy, and only afterward the visual spacing. That order makes regressions much easier to isolate.'
+            }
           </p>
-
-          {/* ── titlesec ── */}
-          <h2>Formatting Headings with titlesec</h2>
+          <h2>{'Unnumbered headings with working contents links'}</h2>
           <p>
-            The standard classes bury the heading fonts inside internal macros. The{' '}
-            <code>titlesec</code> package exposes them through two commands:{' '}
-            <code>\titleformat</code> for the font, label and layout, and{' '}
-            <code>\titlespacing</code> for the space around the heading. A plain{' '}
-            <code>\titleformat</code> has five arguments: the command, the format applied to
-            the whole heading, the label, the gap between label and title, and code run before
-            the title:
+            {
+              'A starred heading does not automatically create the normal numbered contents entry. When an unnumbered heading should appear in the contents, add an entry explicitly. With hyperref, provide a deliberate destination for that manual entry. This complete example starts the unnumbered material on a new page and puts the destination immediately before its heading, so the contents link goes to the start of that material rather than a previous section.'
+            }
           </p>
-          <pre><code>{`\\usepackage{xcolor}
-\\usepackage{titlesec}
-
-% blue sans-serif section titles
-\\titleformat{\\section}
-  {\\normalfont\\sffamily\\Large\\bfseries\\color{blue!60!black}}
-  {\\thesection}{1em}{}
-
-% subsections as run-in headings ending with a period
-\\titleformat{\\subsection}[runin]
-  {\\normalfont\\bfseries}{\\thesubsection}{1em}{}[.\\quad]
-
-% space: left indent, before, after
-\\titlespacing*{\\section}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}
-
-% chapters as "Chapter 1" on one line and the title below, in book/report
-\\titleformat{\\chapter}[display]
-  {\\normalfont\\huge\\bfseries}{\\chaptertitlename\\ \\thechapter}{20pt}{\\Huge}
-
-% start every section on a new page
-\\newcommand{\\sectionbreak}{\\clearpage}`}</code></pre>
+          <pre>
+            <code>
+              {
+                '\\documentclass{article}\n\\usepackage[hidelinks]{hyperref}\n\\begin{document}\n\\tableofcontents\n\\section{Main discussion}\nThe main text is numbered normally.\n\\clearpage\n\\phantomsection\n\\addcontentsline{toc}{section}{Acknowledgements}\n\\section*{Acknowledgements}\nThanks to the laboratory team.\n\\end{document}'
+              }
+            </code>
+          </pre>
           <p>
-            The optional shape argument (<code>[runin]</code>, <code>[display]</code>,{' '}
-            <code>[block]</code>, <code>[hang]</code>, <code>[frame]</code>) changes the
-            layout, and the trailing optional argument is code run after the title. The
-            starred <code>\titlespacing*</code> suppresses the paragraph indentation after the
-            heading, which matches the default classes. For a quick, uniform change, the{' '}
-            <code>sectsty</code> package offers one-liners such as{' '}
-            <code>\sectionfont{'{\\color{red}\\large}'}</code>, and the KOMA-Script classes have
-            their own <code>\setkomafont{'{section}{...}'}</code>; do not combine titlesec with
-            KOMA or memoir, which have native mechanisms. Colors are covered in the{' '}
-            <Link href="/learn/colors">colors guide</Link>.
+            {
+              'Compile twice, then click the Acknowledgements entry in the PDF. Check the destination, not just the printed page number. A manual contents entry can look correct while linking to an older anchor. In other layouts, especially custom classes that add their own anchors, test the documented arrangement rather than assuming the same sequence always applies. Avoid adding duplicate manual entries when the class already inserts one.'
+            }
           </p>
-
-          {/* ── Appendix and matter ── */}
-          <h2>\appendix and the Book Matter Commands</h2>
           <p>
-            <code>\appendix</code> is a switch, not an environment: everything after it is
-            numbered as an appendix. In article the sections become A, B, C; in report and
-            book the chapters do, and sections inside them become A.1, A.2. The headings are
-            written with the ordinary commands:
+            {
+              'A label after a starred heading does not create a new section number. A normal numeric reference may therefore reuse the previous counter value, which is misleading. Refer to the heading by its name or use an explicit hyperlink with descriptive text when appropriate. Do not assign a fake number merely to make a numeric reference look populated; the absence of numbering is part of the structural decision.'
+            }
           </p>
-          <pre><code>{`\\appendix
-\\section{Data tables}        % printed as "A  Data tables"
-\\subsection{Raw values}      % A.1`}</code></pre>
+          <h2>{'Number representations, appendices, and counters'}</h2>
           <p>
-            The <code>appendix</code> package adds &ldquo;Appendix A&rdquo; wording and a
-            contents heading, and <code>\appendixname</code> holds the word used by chapter
-            headings in book and report. The book class also has three commands that organise
-            the whole document:
+            {
+              'The stored counter value and its printed representation are separate. Redefining thesection to use Roman numerals changes how the current section counter is printed; it does not reset the counter or alter the meaning of the hierarchy. Subordinate representations often include their parent representation, but custom classes can define them differently. Inspect both headings and cross-references after a representation change.'
+            }
           </p>
-          <pre><code>{`\\documentclass{book}
-\\begin{document}
-\\frontmatter      % roman page numbers, chapters unnumbered but in the TOC
-\\tableofcontents
-\\chapter{Preface}
-\\mainmatter       % arabic page numbers restarting at 1, numbered chapters
-\\chapter{Introduction}
-\\appendix
-\\chapter{Proofs}  % Appendix A
-\\backmatter       % chapters unnumbered again, for the bibliography and index
-\\chapter{Index-like material}
-\\end{document}`}</code></pre>
           <p>
-            These three exist in book, memoir and scrbook, not in report or article. The page
-            numbering changes they make are detailed in the{' '}
-            <Link href="/learn/page-numbering">page numbering guide</Link>.
+            {
+              'For a normal appendix transition, use the class’s appendix command instead of manually resetting section counters and typing letters. In article it switches section-level appendices to lettered numbering; in report and book it operates at chapter level. Keep detailed appendix layout decisions in the appendix workflow, rather than mixing them into every section heading. Manual resets can also interact with hyperlink destinations, so a correct-looking printed number alone is not sufficient validation.'
+            }
           </p>
-
-          {/* ── hyperref ── */}
-          <h2>Links in the Contents with hyperref</h2>
+          <h2>{'Change heading appearance only after structure works'}</h2>
           <p>
-            Loading <code>hyperref</code> turns every contents entry into a link and builds the
-            PDF bookmark panel from the headings; no further setup is needed. Three options are
-            worth knowing: <code>bookmarksnumbered</code> puts the section numbers in the
-            bookmarks, <code>linktoc=all</code> makes the page number as well as the title
-            clickable, and <code>hidelinks</code> removes the coloured boxes:
+            {
+              'For standard article-based documents, titlesec offers a public interface for heading font and spacing changes. The next complete example changes section formatting without replacing the section command itself. The format argument contains font declarations, the label argument prints the counter, and the separation length controls the gap between the number and title.'
+            }
           </p>
-          <pre><code>{`\\usepackage[bookmarksnumbered, linktoc=all, hidelinks]{hyperref}`}</code></pre>
+          <pre>
+            <code>
+              {
+                '\\documentclass{article}\n\\usepackage{xcolor}\n\\usepackage{titlesec}\n\\titleformat{\\section}\n  {\\normalfont\\Large\\bfseries\\color{blue}}\n  {\\thesection}{1em}{}\n\\titlespacing*{\\section}{0pt}{2ex plus 1ex minus .2ex}{1ex}\n\\begin{document}\n\\section{Method}\nThis paragraph follows a blue, bold section heading.\n\\subsection{Inputs}\nSubsections retain their class formatting.\n\\section{Results}\nThe second section uses the same declared style.\n\\end{document}'
+              }
+            </code>
+          </pre>
           <p>
-            Load hyperref after titlesec and most other packages. <code>\phantomsection</code>{' '}
-            creates an anchor for links that have no heading of their own, as shown above, and{' '}
-            <code>\pdfbookmark[level]{'{text}{name}'}</code> adds a bookmark with no contents
-            entry. Referencing a section is the same as any other label: <code>\label</code>{' '}
-            after the heading and <code>\ref</code> or <code>\pageref</code> to cite it; see
-            the <Link href="/learn/hyperlinks">hyperlinks guide</Link> for the options.
+            {
+              'Expect only section headings to change; the subsection keeps its default appearance. The starred spacing command suppresses indentation of the paragraph following that heading. The before-spacing argument includes stretch and shrink, allowing the page builder some flexibility. Test headings near page boundaries and titles long enough to wrap, not only short headings in the middle of an otherwise empty page.'
+            }
           </p>
-
-          {/* ── Page breaks ── */}
-          <h2>Page Breaks Before Headings</h2>
           <p>
-            Chapters start a new page by themselves (a right-hand page in two-sided book
-            layouts, via <code>\cleardoublepage</code>). Sections do not; a{' '}
-            <code>\clearpage</code> before the heading forces one and flushes pending floats,
-            while <code>\newpage</code> breaks without flushing them. For a global rule, the{' '}
-            <code>\sectionbreak</code> hook from titlesec shown above is cleaner than editing
-            every section. LaTeX already prevents a heading from being stranded at the bottom
-            of a page, so there is no need for manual breaks to avoid that.
+            {
+              'Do not assume titlesec is the right interface for KOMA-Script, memoir, or a publisher-controlled class. Those classes may provide their own mechanisms and compatibility constraints. Preserve a required template unless its documentation permits the change. If customization breaks bookmarks, numbering, or spacing, reduce the test to one heading with the real class before changing unrelated packages.'
+            }
           </p>
-
-          {/* ── Errors ── */}
-          <h2>Common Errors and Fixes</h2>
-          <div className="overflow-x-auto">
-          <table>
-            <thead>
-              <tr>
-                <th>Message or symptom</th>
-                <th>Cause</th>
-                <th>Fix</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>The table of contents is empty or shows old entries</td>
-                <td>Only one compile since the headings changed</td>
-                <td>Compile twice (three times with hyperref) or use latexmk</td>
-              </tr>
-              <tr>
-                <td><em>Undefined control sequence \chapter</em></td>
-                <td>Article class has no chapters</td>
-                <td>Use <code>\section</code>, or switch to report or book</td>
-              </tr>
-              <tr>
-                <td><code>\ref</code> to a section prints the wrong number</td>
-                <td><code>\label</code> placed before the heading, or after a starred heading that has no number</td>
-                <td>Put <code>\label</code> after <code>\section</code>, and only on numbered headings (or use <code>\nameref</code>)</td>
-              </tr>
-              <tr>
-                <td>Subsubsections have no number (report, book)</td>
-                <td><code>secnumdepth</code> is 2 in those classes</td>
-                <td><code>{`\\setcounter{secnumdepth}{3}`}</code></td>
-              </tr>
-              <tr>
-                <td>A heading is missing from the contents</td>
-                <td>Starred form, or <code>tocdepth</code> too small</td>
-                <td><code>\addcontentsline</code>, or <code>{`\\setcounter{tocdepth}{3}`}</code></td>
-              </tr>
-              <tr>
-                <td>Contents link jumps to the previous section</td>
-                <td><code>\addcontentsline</code> without an anchor</td>
-                <td><code>\phantomsection</code> before <code>\addcontentsline</code></td>
-              </tr>
-              <tr>
-                <td><em>Token not allowed in a PDF string (Unicode)</em> warning</td>
-                <td>Math or a command in a heading that hyperref cannot put in a bookmark</td>
-                <td><code>\texorpdfstring{'{tex}{plain}'}</code></td>
-              </tr>
-              <tr>
-                <td><em>Use of \@xfootnote doesn&apos;t match its definition</em> (older kernels: <em>Argument of \@sect has an extra {'}'}</em>), or <em>\verb illegal in argument</em></td>
-                <td>A <code>\footnote</code> or <code>\verb</code> in a heading</td>
-                <td>Give a plain optional title so the footnote never reaches the <code>.toc</code> file, or prefix it with <code>\protect</code>; replace <code>\verb</code> with <code>\texttt</code></td>
-              </tr>
-              <tr>
-                <td>Starred chapter or section has no running header</td>
-                <td>Starred forms do not set the header marks</td>
-                <td><code>\markboth{'{Title}{}'}</code> or <code>\sectionmark{'{Title}'}</code> after the heading</td>
-              </tr>
-              <tr>
-                <td><em>destination with the same identifier has been already used</em></td>
-                <td>Numbering restarted with <code>\setcounter</code>, so two headings share a hyperref anchor</td>
-                <td>Use <code>\appendix</code>, or accept the warning if links are not needed</td>
-              </tr>
-              <tr>
-                <td>Number has a stray period in cross-references</td>
-                <td><code>\thesection</code> redefined with a trailing period</td>
-                <td>Format the label with titlesec instead</td>
-              </tr>
-            </tbody>
-          </table>
-          </div>
-
-          {/* ── Complete example ── */}
-          <h2>Complete Example</h2>
-          <pre><code>{`\\documentclass{article}
-\\usepackage{xcolor}
-\\usepackage{titlesec}
-\\usepackage[bookmarksnumbered, hidelinks]{hyperref}
-
-\\setcounter{secnumdepth}{3}
-\\setcounter{tocdepth}{2}
-\\titleformat{\\section}
-  {\\normalfont\\Large\\bfseries\\color{blue!60!black}}{\\thesection}{1em}{}
-
-\\begin{document}
-\\tableofcontents
-\\clearpage
-
-\\section{Introduction}\\label{sec:intro}
-\\subsection{Motivation}
-\\subsubsection{A numbered subsubsection}
-\\paragraph{Scope.} This paragraph heading runs into its text.
-
-\\section[Methods]{Methods, materials and a title too long for the contents}
-Section~\\ref{sec:intro} begins on page~\\pageref{sec:intro}.
-
-\\phantomsection
-\\addcontentsline{toc}{section}{Acknowledgements}
-\\section*{Acknowledgements}
-Unnumbered, but listed and linked.
-
-\\appendix
-\\section{Supplementary data}
-\\subsection{Raw measurements}
-\\end{document}`}</code></pre>
-
-          {/* ── Quick reference ── */}
-          <h2>Quick Reference</h2>
-          <div className="overflow-x-auto">
-          <table>
-            <thead>
-              <tr>
-                <th>Task</th>
-                <th>Code</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Headings</td><td><code>\part</code>, <code>\chapter</code> (report/book), <code>\section</code>, <code>\subsection</code>, <code>\subsubsection</code>, <code>\paragraph</code>, <code>\subparagraph</code></td></tr>
-              <tr><td>Unnumbered</td><td><code>\section*{'{Title}'}</code></td></tr>
-              <tr><td>Unnumbered but in the TOC</td><td><code>\phantomsection</code> <code>\addcontentsline{'{toc}{section}{Title}'}</code></td></tr>
-              <tr><td>Short title for TOC and header</td><td><code>\section[Short]{'{Long}'}</code></td></tr>
-              <tr><td>Numbering depth</td><td><code>\setcounter{'{secnumdepth}{n}'}</code></td></tr>
-              <tr><td>TOC depth</td><td><code>\setcounter{'{tocdepth}{n}'}</code></td></tr>
-              <tr><td>Table of contents</td><td><code>\tableofcontents</code>, compile twice</td></tr>
-              <tr><td>Rename the TOC</td><td><code>\renewcommand{'{\\contentsname}{...}'}</code></td></tr>
-              <tr><td>Roman / letter numbering</td><td><code>\renewcommand{'{\\thesection}{\\Roman{section}}'}</code>, <code>\Alph</code></td></tr>
-              <tr><td>Restart numbering</td><td><code>\setcounter{'{section}{0}'}</code></td></tr>
-              <tr><td>Appendices</td><td><code>\appendix</code> then ordinary headings</td></tr>
-              <tr><td>Heading font / color</td><td><code>\titleformat{'{\\section}{\\Large\\bfseries\\color{blue}}{\\thesection}{1em}{}'}</code> (titlesec)</td></tr>
-              <tr><td>Heading spacing</td><td><code>\titlespacing*{'{\\section}{0pt}{before}{after}'}</code></td></tr>
-              <tr><td>New page before each section</td><td><code>\newcommand{'{\\sectionbreak}{\\clearpage}'}</code> (titlesec)</td></tr>
-              <tr><td>Book structure</td><td><code>\frontmatter</code>, <code>\mainmatter</code>, <code>\backmatter</code></td></tr>
-              <tr><td>Math in a heading with hyperref</td><td><code>\texorpdfstring{'{$x^2$}{x^2}'}</code></td></tr>
-            </tbody>
-          </table>
-          </div>
-
-          {/* ── FAQ ── */}
-          <h2>Frequently Asked Questions</h2>
-          <h3>How do I make an unnumbered section in LaTeX?</h3>
+          <h2>{'Debug stale references and unexpected output'}</h2>
           <p>
-            Use the starred form: <code>\section*{'{Title}'}</code>. It prints no number and is
-            left out of the table of contents. To list it anyway, add{' '}
-            <code>\addcontentsline{'{toc}{section}{Title}'}</code> right after it, preceded by{' '}
-            <code>\phantomsection</code> if hyperref is loaded so the link lands on the heading.
+            {
+              'Question marks usually mean a label has not been resolved yet, but repeated runs cannot repair a misspelled label or a duplicate name. Confirm that the main file being compiled actually includes the section source. After large structural changes, generated auxiliary files can become stale; rebuild them locally when needed, without deleting source files. Read the log for rerun requests and multiply defined labels, then verify the resulting contents and clickable references in the PDF.'
+            }
           </p>
-          <h3>How do I number subsubsections in LaTeX?</h3>
+          <h2>Documentation and scope</h2>
           <p>
-            Raise the <code>secnumdepth</code> counter: <code>{`\\setcounter{secnumdepth}{3}`}</code>{' '}
-            numbers down to <code>\subsubsection</code> in every class, and 4 includes{' '}
-            <code>\paragraph</code>. Articles number to level 3 by default; report and book stop
-            at <code>\subsection</code> (level 2). Use <code>{`\\setcounter{tocdepth}{3}`}</code>{' '}
-            as well if they should appear in the contents.
+            Every displayed code block above is a complete document. Inline snippets are fragments
+            to use in the stated context; examples explicitly described as errors are diagnostic
+            illustrations, not runnable documents. Consult the package authors’ documentation for
+            version-specific behavior:
           </p>
-          <h3>What is the difference between \chapter and \section?</h3>
-          <p>
-            <code>\chapter</code> is the top level in the report and book classes and starts a
-            new page; <code>\section</code> is the top level in article, which has no{' '}
-            <code>\chapter</code> (using it gives &ldquo;Undefined control sequence&rdquo;). In
-            report and book, section numbers are prefixed with the chapter number, as in 2.1.
-          </p>
-          <h3>How do I change the section numbering to letters or Roman numerals?</h3>
-          <p>
-            Redefine the counter representation:{' '}
-            <code>{`\\renewcommand{\\thesection}{\\Alph{section}}`}</code> for A, B, C or{' '}
-            <code>\Roman{'{section}'}</code> for I, II, III. Subsections follow automatically
-            because <code>\thesubsection</code> is defined as{' '}
-            <code>\thesection.\arabic{'{subsection}'}</code>. <code>\appendix</code> switches
-            sections (or chapters) to letters for you.
-          </p>
-          <h3>How do I change the font, size or color of section headings?</h3>
-          <p>
-            Load the <code>titlesec</code> package and use{' '}
-            <code>{`\\titleformat{\\section}{<format>}{\\thesection}{1em}{}`}</code>, where{' '}
-            <code>&lt;format&gt;</code> is any font commands, for example{' '}
-            <code>{`\\normalfont\\Large\\bfseries\\color{blue}`}</code>.{' '}
-            <code>\titlespacing*</code> sets the space before and after. Redefining the internal{' '}
-            <code>\section</code> macro by hand is fragile and unnecessary.
-          </p>
-          <h3>How do I make a subsection of a subsection in LaTeX?</h3>
-          <p>
-            Use <code>{`\\subsubsection{Title}`}</code> inside a <code>{`\\subsection`}</code>; it is numbered 1.1.1 in article. For one level deeper use <code>{`\\paragraph`}</code> and then <code>{`\\subparagraph`}</code>, which are unnumbered run-in headings unless you raise the counter with <code>{`\\setcounter{secnumdepth}{4}`}</code> or 5. There is no <code>{`\\subsubsubsection`}</code> command.
-          </p>
-
-          {/* ── Next Steps ── */}
-          <h2>Next Steps</h2>
-          <p>Structure in place? These guides cover the rest of the document skeleton:</p>
           <ul>
-            <li><Link href="/learn/page-numbering">LaTeX Page Numbering</Link> &ndash; Roman and arabic numbers, the matter commands and fancyhdr headers</li>
-            <li><Link href="/learn/font-size">LaTeX Font Size</Link> &ndash; The size commands used in heading formats and what they mean at each base size</li>
-            <li><Link href="/learn/hyperlinks">Hyperlinks in LaTeX</Link> &ndash; hyperref options, link colors and cross-references</li>
-            <li><Link href="/learn/colors">Using Colors in LaTeX</Link> &ndash; xcolor names and mixes for colored headings</li>
-            <li><Link href="/learn/page-size-margins">Page Size and Margins</Link> &ndash; geometry settings that go with your heading layout</li>
-            <li><Link href="/learn/latex">Learn LaTeX</Link> &ndash; Complete beginner tutorial covering all the basics</li>
+            <li>
+              <a
+                href="https://mirrors.ctan.org/macros/latex/base/classes.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Standard LaTeX classes documentation: sectioning and contents
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://ctan.org/pkg/hyperref"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                hyperref manual: destinations and manual contents links
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://mirrors.ctan.org/macros/latex/contrib/titlesec/titlesec.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                titlesec manual: heading formats, spacing and compatibility
+              </a>
+            </li>
           </ul>
-
-          {/* ── Free LaTeX Tools ── */}
-          <h2>Free LaTeX Tools</h2>
+          <h2>Frequently asked questions</h2>
+          {faq.map(({ question, answer }) => (
+            <React.Fragment key={question}>
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </React.Fragment>
+          ))}
+          <h2>Related guides</h2>
           <ul>
-            <li><Link href="https://tools.useoctree.com/tools/latex-preview" target="_blank" rel="noopener noreferrer">LaTeX Preview</Link> &ndash; See heading styles and the contents with a live PDF preview</li>
-            <li><Link href="https://tools.useoctree.com/tools/math-to-latex" target="_blank" rel="noopener noreferrer">Math to LaTeX</Link> &ndash; Convert handwritten equations to LaTeX</li>
-            <li><Link href="https://tools.useoctree.com/symbols" target="_blank" rel="noopener noreferrer">LaTeX Symbols Reference</Link> &ndash; Browse every symbol by category</li>
+            <li>
+              <Link href="/learn/table-of-contents">Table of contents: entries and depth</Link>
+            </li>
+            <li>
+              <Link href="/learn/cross-referencing">
+                Cross-references: labels, numbers and reruns
+              </Link>
+            </li>
+            <li>
+              <Link href="/learn/appendix">Appendices: lettered structural transitions</Link>
+            </li>
           </ul>
-
-          <RelatedPosts searchTerm="LaTeX document structure" title="Related Articles" />
-
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
-            <h3 className="text-lg font-semibold mb-2">Structure documents faster with AI</h3>
+            <h2 className="text-lg font-semibold mb-2">Test the complete example</h2>
             <p className="text-muted-foreground mb-4">
-              Octree&apos;s AI editor sets up heading levels, numbering and a linked table of
-              contents for your class, explains hyperref and titlesec warnings, and recompiles
-              until the TOC is right.
+              {
+                'Open an Octree project to compile the complete heading examples and inspect their contents links in the PDF. Recompile after changing labels or the outline.'
+              }
             </p>
-            <Link
-              href="https://app.useoctree.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants()}
-            >
-              Try Octree Free →
-            </Link>
+            <p className="text-sm text-muted-foreground mb-4">
+              New accounts may need a paid plan during onboarding before entering the editor. Check
+              the access and export options shown for your account.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="https://tools.useoctree.com/tools/latex-preview"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ variant: 'outline' })}
+              >
+                Open LaTeX Preview
+              </Link>
+              <Link
+                href="https://app.useoctree.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants()}
+              >
+                Open Octree
+              </Link>
+            </div>
           </div>
         </article>
       </div>
