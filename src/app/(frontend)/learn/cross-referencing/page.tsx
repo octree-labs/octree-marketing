@@ -444,7 +444,7 @@ As \\vref{fig:map} shows, the route is short.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

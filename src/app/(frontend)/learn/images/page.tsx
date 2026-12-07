@@ -529,7 +529,7 @@ As Figure~\\ref{fig:error} on page~\\pageref{fig:error} shows, the error drops.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

@@ -631,7 +631,7 @@ is not numbered because it is never referenced; \\cref{eq:binom} is.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

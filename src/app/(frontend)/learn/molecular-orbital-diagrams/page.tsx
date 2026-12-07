@@ -741,7 +741,7 @@ He2+: (σ1s)² (σ*1s)¹   bond order = (2 − 1)/2 = ½,  observed as a weak io
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

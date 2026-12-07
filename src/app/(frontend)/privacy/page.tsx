@@ -122,7 +122,7 @@ export default function PrivacyPolicy() {
           If you have questions about this Privacy Policy, please contact us at:
         </p>
         <ul>
-          <li>Email: basil@useoctree.online</li>
+          <li>Email: basil@useoctree.com</li>
         </ul>
       </div>
     </article>

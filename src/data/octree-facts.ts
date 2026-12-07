@@ -62,18 +62,18 @@ export const AGENT_CONNECT_LINES: string[] = [
 
 /** Pricing as shown on www.useoctree.com and in the app (USD list prices). */
 export const EDITOR_ACCESS_NOTE =
-  'New accounts may need a paid plan during onboarding before entering the editor. The app defaults to this requirement for accounts created from November 25, 2026, but it depends on the deployed configuration; older accounts and users who already completed onboarding are unaffected.'
+  'Accounts created from November 25, 2026 choose a Pro plan during sign-up before entering the editor; the free tier applies to accounts created before then.'
 
 export const PRICING = {
   free: `Free tier: $0. 5 AI edits per day, unlimited projects and files, PDF compile and preview. ${EDITOR_ACCESS_NOTE}`,
   proMonthly:
-    'Pro: $9.99 per month. 500 AI edits per month, AI document generation, PDF and ZIP export, priority support.',
+    'Pro: $9.99 per month. 500 AI edits per month, AI document generation, PDF and ZIP export.',
   proAnnual: 'Pro annual: $79 per year (about $6.58 a month, roughly 34% less than monthly).',
   semester: 'Semester pass: a recurring Pro subscription at $29 every 4 months until cancelled, not a one-time purchase. Cancel anytime.',
   credits: 'Extra AI edits: a one-off pack of 100 edits for $5.',
   regional:
     'Regional prices: visitors in many lower- and middle-income countries are charged less, about 40% or 60% off the list price (for example $5.99 or $3.99 a month for Pro monthly), chosen automatically from the country.',
-  enterprise: 'Enterprise: custom pricing, including a privately hosted AI model.',
+  enterprise: 'Enterprise: custom pricing for teams; contact sales.',
 } as const
 
 export const PRICING_LINES = Object.values(PRICING)

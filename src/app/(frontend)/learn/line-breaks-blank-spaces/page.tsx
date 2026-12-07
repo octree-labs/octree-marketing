@@ -453,7 +453,7 @@ Signature: \\hrulefill \\quad Date: \\rule{3cm}{0.4pt}
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

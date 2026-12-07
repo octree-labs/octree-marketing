@@ -444,7 +444,7 @@ markup on top of it \\cite{lamport1987}. Several sources at once
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

@@ -96,7 +96,7 @@ export function HeroSection() {
                 location="hero"
                 className="text-base md:text-lg px-4 py-2 md:px-5 md:py-2.5 h-auto"
               >
-                Try now - it&apos;s free!
+                Try Octree
               </PrimaryButton>
             </AnimatedGroup>
           </div>

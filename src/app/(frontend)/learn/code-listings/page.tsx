@@ -583,7 +583,7 @@ nombre = "José Núñez"   # señal, über, schön
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

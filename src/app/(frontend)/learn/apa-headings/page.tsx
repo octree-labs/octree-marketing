@@ -503,7 +503,7 @@ Accuracy was lower after 24 hours of wakefulness.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

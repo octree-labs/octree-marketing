@@ -786,7 +786,7 @@ Margins are back to the original 1-inch setting.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

@@ -164,7 +164,7 @@ export default function TermsAndConditions() {
         <h2>15. Contact</h2>
         <p>For questions about these Terms, please contact us at:</p>
         <ul>
-          <li>Email: basil@useoctree.online</li>
+          <li>Email: basil@useoctree.com</li>
         </ul>
       </div>
     </article>

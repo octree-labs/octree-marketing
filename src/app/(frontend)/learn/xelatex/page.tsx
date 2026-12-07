@@ -496,7 +496,7 @@ This compiles with pdfLaTeX, XeLaTeX and LuaLaTeX.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

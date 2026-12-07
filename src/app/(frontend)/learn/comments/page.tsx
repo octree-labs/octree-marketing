@@ -182,7 +182,7 @@ export default async function LaTeXCommentsPage() {
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

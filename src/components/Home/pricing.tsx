@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, GraduationCap, Users, Zap } from 'lucide-react'
 import { cn } from '@/utilities/ui'
 import { BEFORE_NAVIGATION, EVENTS, track } from '@/lib/analytics'
-import Compass from '@/components/icons/compass'
 import Sparkles from '@/components/icons/sparkles'
 import { PrimaryButton } from './primary-button'
 
@@ -57,25 +56,15 @@ export function Pricing({ section = 'home' }: { section?: string }) {
   const sectionRef = useRef<HTMLDivElement>(null)
   usePricingViewed(sectionRef, section)
 
-  const starterFeatures = [
-    '5 AI edits per day',
-    'Unlimited projects and files',
-    'Fast PDF preview',
-    'Community support',
-  ]
-
   const proFeatures = [
     '500 AI edits per month',
     'AI document generation',
     'Export as PDF or ZIP',
     'Unlimited projects and files',
-    'Priority support',
   ]
 
   const enterpriseFeatures = [
     'Everything in Pro plan',
-    'Privately hosted AI model',
-    '10+ integrations',
     'Dedicated support',
   ]
 
@@ -122,18 +111,7 @@ export function Pricing({ section = 'home' }: { section?: string }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <PricingCard
-          icon={<Compass className="w-4 h-4 md:w-5 md:h-5" />}
-          plan="free"
-          name="Free"
-          description="Everything you need to start writing in LaTeX"
-          price="$0"
-          features={starterFeatures}
-          buttonText="Get Started"
-          buttonHref={`${APP_URL}/auth/sign-up`}
-        />
-
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <PricingCard
           icon={<Sparkles className="size-4 text-primary" />}
           plan={isAnnual ? 'annual' : 'monthly'}

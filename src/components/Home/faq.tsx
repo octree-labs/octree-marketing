@@ -12,18 +12,21 @@ export function FAQ() {
         <AccordionTrigger className="text-lg">Is my data private?</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4">
           <p>
-            Absolutely. Octree uses only <strong>Claude Sonnet 4.5</strong> for AI generation. Your
-            files and inputs are <strong>never stored, shared, or used for model training</strong>.
-            All compilation happens securely on our own servers.
+            Yes. Your projects are saved to your account so you can come back to them, and they are
+            <strong> never sold or used to train AI models</strong>. AI edits and generation run on
+            Anthropic&apos;s Claude models and image-to-LaTeX on an OpenAI model, both through their
+            APIs, which don&apos;t train on your data. All compilation happens securely on our own servers.
           </p>
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="item-2">
-        <AccordionTrigger className="text-lg">Is Octree free to use?</AccordionTrigger>
+        <AccordionTrigger className="text-lg">How much does Octree cost?</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4">
           <p>
-            Yes — you get <strong>5 free AI credits every day</strong>, no card required. You can
-            upgrade later for more usage and faster compile times.
+            New accounts choose a <strong>Pro plan</strong> when they sign up: $9.99 a month, $79 a
+            year, or $29 every 4 months, with <strong>500 AI edits a month</strong>, AI document
+            generation and PDF/ZIP export. Cancel anytime; lower regional prices apply
+            automatically in many countries.
           </p>
         </AccordionContent>
       </AccordionItem>
@@ -80,10 +83,10 @@ export function FAQ() {
           <p>
             Simply email{' '}
             <a
-              href="mailto:basil@useoctree.online"
+              href="mailto:basil@useoctree.com"
               className="text-primary hover:underline font-medium"
             >
-              basil@useoctree.online
+              basil@useoctree.com
             </a>{' '}
             — we&apos;ll respond within 24 hours.
           </p>
