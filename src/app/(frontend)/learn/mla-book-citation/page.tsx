@@ -710,7 +710,7 @@ one volume of a set \\autocite[140]{santos2020}, a republished classic
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

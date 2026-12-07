@@ -186,7 +186,7 @@ export default async function LearnGuidePage() {
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

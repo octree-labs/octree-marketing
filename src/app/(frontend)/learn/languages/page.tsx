@@ -598,7 +598,7 @@ English, then \\foreignlanguage{greek}{Καλημέρα κόσμε}.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

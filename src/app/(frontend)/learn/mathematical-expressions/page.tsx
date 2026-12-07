@@ -1221,7 +1221,7 @@ As shown in Equation~\\ref{eq:einstein}, energy and mass are equivalent.`}</code
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

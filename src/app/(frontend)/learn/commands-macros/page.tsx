@@ -191,7 +191,7 @@ export default async function LearnCommandsMacrosPage() {
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

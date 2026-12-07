@@ -720,7 +720,7 @@ export default async function LearnTikzPage() {
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

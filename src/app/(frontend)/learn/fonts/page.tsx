@@ -289,7 +289,7 @@ Back to the default font.
             <p className="text-muted-foreground mb-4">
               Paste a preamble into Octree, switch between <code>newtx</code>,{' '}
               <code>libertine</code> and <code>helvet</code>, and compare the PDF in seconds.
-              Sign up free; the full TeX Live font collection is already there.
+              Sign up; the full TeX Live font collection is already there.
             </p>
             <Link
               href="https://app.useoctree.com"
@@ -509,7 +509,7 @@ Comparisons in text: a < b and c > d.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

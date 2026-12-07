@@ -442,7 +442,7 @@ GDP grew by 3\\%.\\blfootnote{Source: World Bank, 2024.}`}</code></pre>
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

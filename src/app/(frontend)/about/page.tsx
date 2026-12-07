@@ -58,7 +58,7 @@ export default function AboutPage() {
               </p>
               <p className="text-muted-foreground">
                 <span className="font-medium text-foreground">What is Octree?</span>{' '}
-                {OCTREE_SUMMARY} There is a free plan, and Pro costs $9.99 a month. Read the{' '}
+                {OCTREE_SUMMARY} Pro costs $9.99 a month. Read the{' '}
                 <Link href="/learn/what-is-octree" className="underline underline-offset-4">
                   full answer
                 </Link>

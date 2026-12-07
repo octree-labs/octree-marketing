@@ -522,7 +522,7 @@ Details are in Supplement~\\ref{app:extra}.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

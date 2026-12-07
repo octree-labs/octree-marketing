@@ -577,7 +577,7 @@ Product and chain rule, $f(x) = x^2 \\sin(3x)$:
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

@@ -478,7 +478,7 @@ Tight frame, no padding: {\\setlength{\\fboxsep}{0pt}\\fbox{\\rule{3cm}{1cm}}}  
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

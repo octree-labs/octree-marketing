@@ -60,7 +60,7 @@ export function Features() {
 
           <FeatureDescription
             title="AI-Powered Assistance"
-            description="Get intelligent suggestions and autocompletions as you write your LaTeX documents."
+            description="Ask the AI to edit any part of your document and review its changes as suggestions, with LaTeX command autocompletion as you type."
           />
         </FeatureCard>
 

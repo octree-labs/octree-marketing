@@ -427,7 +427,7 @@ Ready-made symbols: \\textonehalf, \\textonequarter, \\textthreequarters.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

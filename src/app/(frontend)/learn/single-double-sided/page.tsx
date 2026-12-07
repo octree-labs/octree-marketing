@@ -377,7 +377,7 @@ Odd pages have the wide margin on the left.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

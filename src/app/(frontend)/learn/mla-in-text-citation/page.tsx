@@ -701,7 +701,7 @@ online seminars \\mlacite{Harrow and Vance}{47}.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

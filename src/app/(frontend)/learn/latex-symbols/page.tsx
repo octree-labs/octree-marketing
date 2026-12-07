@@ -531,7 +531,7 @@ $f(n) \\coloneqq n^2$, \\quad $u \\perp v$, \\quad $x \\not\\approx y$
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
 
@@ -834,7 +834,7 @@ Math mode: an angle of $90^\\circ$ and $\\theta = 45^{\\circ}$.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

@@ -192,7 +192,7 @@ l.12 The value is \\alpah
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>

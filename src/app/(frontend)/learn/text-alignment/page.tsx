@@ -463,7 +463,7 @@ Right-aligned with ragged2e.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Try Octree →
             </Link>
           </div>
         </article>
