@@ -18,24 +18,24 @@ const page = {
   title: 'Table of Contents in LaTeX: \\tableofcontents, Depth and Styling',
   seoTitle: 'Table of Contents in LaTeX: Depth, Links, Styling',
   description:
-    'Table of contents in LaTeX: \\tableofcontents, compiling twice, tocdepth, unnumbered sections, lists of figures, hyperref links, tocloft styling and errors.',
+    'Build a LaTeX table of contents, control depth and links, trace auxiliary files and includeonly, fix duplicate entries, and customize tocloft styling.',
   keywords:
     'table of contents, table of contents example, latex table of contents, table of contents latex, table of contents in latex, toc latex, latex toc depth, titletoc, \\tableofcontents, latex tableofcontents, latex toc, tocdepth, latex tocdepth, secnumdepth, addcontentsline, latex unnumbered section in table of contents, tocloft, latex table of contents dots, hyperref table of contents, clickable table of contents latex, contentsname, latex list of figures, listoffigures, listoftables, tocbibind, beamer table of contents, beamer outline currentsection, latex table of contents not showing',
 }
 
 /** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-16'
+const LAST_UPDATED = '2026-12-07'
 
 const faq: FaqItem[] = [
   {
     question: 'How do I make a table of contents in LaTeX?',
     answer:
-      'Put \\tableofcontents where the contents should appear, usually right after \\maketitle, and use \\chapter, \\section and \\subsection for your headings. Compile twice: the first run writes the headings to a .toc file and the second run prints them. latexmk repeats runs until auxiliary files stabilize; check the build log if your editor still shows stale entries.',
+      'Put \\tableofcontents where the contents should appear and use ordinary sectioning commands. Compile until auxiliary files stabilize; latexmk can manage the repeated runs.',
   },
   {
     question: 'Why is my LaTeX table of contents empty?',
     answer:
-      'The contents are read from the .toc file written by the previous run, so after a single compile the table is empty or out of date. Compile again, or use latexmk. If it stays empty, check that your headings are not starred (\\section* never goes to the contents) and that tocdepth is not set too low.',
+      'Compile again, then check for starred headings and a tocdepth setting that hides entries. After cleaning a split-file project, rebuild all included chapters before using includeonly.',
   },
   {
     question: 'How do I add an unnumbered section to the table of contents?',
@@ -45,17 +45,17 @@ const faq: FaqItem[] = [
   {
     question: 'How do I limit the table of contents to chapters and sections?',
     answer:
-      'Set the tocdepth counter in the preamble: \\setcounter{tocdepth}{1} lists parts, chapters and sections only. The levels are part -1 (0 in article), chapter 0, section 1, subsection 2, subsubsection 3, paragraph 4 and subparagraph 5. The setting must come before \\tableofcontents.',
+      'Set \\setcounter{tocdepth}{1} before \\tableofcontents. This lists sections and higher levels; use 2 to include subsections. Numbering depth is controlled separately by secnumdepth.',
   },
   {
     question: 'How do I make the table of contents clickable?',
     answer:
-      'Load hyperref, normally as the last package: \\usepackage{hyperref}. Every entry becomes a link and the PDF gets bookmarks. Add linktoc=all to make the page numbers clickable too, colorlinks to colour the text instead of drawing boxes, or hidelinks for a print version with no visible link styling.',
+      'Load hyperref near the end of the preamble. Use linktoc=all for linked titles and page numbers, or hidelinks to retain links without visible borders or colors.',
   },
   {
     question: 'How do I add dots to the table of contents in LaTeX?',
     answer:
-      'In article, subsections and lower levels have dotted leaders by default, but sections and parts do not. In report and book, sections have dots but chapters and parts do not. Load tocloft and redefine the leader, for example \\renewcommand{\\cftsecleader}{\\cftdotfill{\\cftdotsep}} for sections in article, or \\cftchapleader for chapters in report and book.',
+      'With tocloft, redefine \\cftsecleader as \\cftdotfill{\\cftdotsep} for article sections. For report or book chapters, use \\cftchapleader instead. Check compatibility with your document class.',
   },
 ]
 
@@ -144,12 +144,9 @@ export default async function TableOfContentsPage() {
             </pre>
           </div>
           <p className="lead">
-            A <strong>table of contents</strong> (TOC) lists the chapters and sections of a document
-            with their page numbers. In LaTeX you never type the TOC by hand: one command,{' '}
-            <code>\tableofcontents</code>, builds it from your headings and keeps the page numbers
-            right as the document grows. This guide starts with a three-line version and complete
-            examples, then covers depth, unnumbered entries, clickable links, renaming, styling with
-            tocloft, lists of figures and tables, and troubleshooting.
+            Use <code>\tableofcontents</code> to print headings and page numbers from auxiliary
+            records. Recompile after edits until those records stabilize. Do not manually patch the
+            generated contents file: correct the source that writes it.
           </p>
           <h2 id="minimal">A Table of Contents in Three Lines</h2>
           <p>The smallest working document needs only the command itself and a few headings:</p>
@@ -546,6 +543,47 @@ The main text starts here.
             <Link href="/blog/insert-images-latex-complete-guide">guide to figures and images</Link>{' '}
             and the <Link href="/learn/tables">tables guide</Link> for the floats themselves.
           </p>
+          <h2>Split files, includeonly, and duplicate entries</h2>
+          <p>
+            Sectioning commands write contents records through auxiliary files; the next contents
+            rendering reads the generated <code>.toc</code>. With <code>\include</code>, each file
+            has its own <code>.aux</code>, and the master auxiliary file reads those records.{' '}
+            <code>\includeonly</code> skips source processing but can retain the excluded
+            chapters&apos; existing contents and counter checkpoints. It is not a command to remove
+            those chapters from the final contents.
+          </p>
+          <p>
+            Save this complete example in a fresh directory and compile twice without the commented
+            line. Expect chapters 1 and 2 in the contents. Then enable the include-only line and
+            compile again: the saved entry for chapter 1 remains while only chapter 2 is typeset. If
+            you delete the auxiliary files first, those saved records are unavailable. Restore them
+            with a full build before trusting a partial build.
+          </p>
+          <pre>
+            <code>{`\\begin{filecontents*}{intro.tex}
+\\chapter{Introduction}
+The first chapter.
+\\end{filecontents*}
+\\begin{filecontents*}{results.tex}
+\\chapter{Results}
+The second chapter.
+\\end{filecontents*}
+\\documentclass{report}
+% \\includeonly{results}
+\\begin{document}
+\\tableofcontents
+\\include{intro}
+\\include{results}
+\\end{document}`}</code>
+          </pre>
+          <p>
+            Two identical entries usually mean two writers, not too few compilation passes. Search
+            for a normal numbered heading followed by a manual <code>\addcontentsline</code>, or a
+            bibliography package option combined with a manual entry. Remove the redundant writer,
+            then rebuild until stable. Inspect the auxiliary records to locate the duplication;
+            editing the generated file hides the symptom only until the next run. Clean stale files
+            after fixing the source, and do a full build rather than include-only recovery.
+          </p>
           <h2 id="errors">Common Errors</h2>
           <div className="overflow-x-auto">
             <table>
@@ -653,6 +691,19 @@ The main text starts here.
             </React.Fragment>
           ))}
 
+          <p className="text-sm text-muted-foreground">Updated December 7, 2026</p>
+          <h2>Primary references</h2>
+          <p>
+            See the{' '}
+            <a href="https://www.latex-project.org/help/documentation/source2e.pdf">
+              LaTeX kernel documentation
+            </a>{' '}
+            for file inclusion and auxiliary writes, and the{' '}
+            <a href="https://mirrors.ctan.org/macros/latex/contrib/tocloft/tocloft.pdf">
+              tocloft manual
+            </a>{' '}
+            for contents formatting.
+          </p>
           <h2>Related guides and a place to test</h2>
           <ul>
             <li>
@@ -672,13 +723,15 @@ The main text starts here.
           </p>
 
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
-            <h3 className="text-lg font-semibold mb-2">
-              A table of contents that is never out of date
-            </h3>
+            <h3 className="text-lg font-semibold mb-2">Test your table of contents in Octree</h3>
             <p className="text-muted-foreground mb-4">
-              Octree is an AI-powered LaTeX editor with TeX Live already set up and every compile
-              run to completion, so the contents, page numbers and links are always current. Paste
-              any example above, or ask for &quot;dots after the chapters&quot; in plain English.
+              Compile a complete example in Octree, inspect the contents and its link targets, then
+              apply the change to your main project. Check compiler warnings before treating the PDF
+              as final.
+            </p>
+            <p className="text-sm text-muted-foreground mb-4">
+              New accounts may need a paid plan during onboarding. Check the access and export
+              options shown for your account.
             </p>
             <Link
               href="https://app.useoctree.com"
@@ -686,7 +739,7 @@ The main text starts here.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree →
+              Open Octree →
             </Link>
           </div>
         </article>

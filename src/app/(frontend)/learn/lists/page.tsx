@@ -18,13 +18,13 @@ const page = {
   title: 'Lists and Bullet Points in LaTeX: itemize, enumerate, description',
   seoTitle: 'Lists and Bullet Points in LaTeX',
   description:
-    'Bullet points and numbered lists in LaTeX: itemize, enumerate and description, custom bullets, enumitem labels and spacing, inline lists and Beamer.',
+    'Build LaTeX lists with itemize, enumerate and enumitem. Test named series, resume*, reference labels, custom spacing, inline lists and Beamer.',
   keywords:
     "bullet points in latex, latex bullet points, latex list, latex itemize, latex enumerate, latex numbered list, latex number list, numbered list latex, numbering latex, numbers in latex, latex enumerate start number, latex enumerate resume, latex nested numbering, latex setcounter enumi, latex description list, latex enumerate letters, enumerate with letters latex, latex lettered list, latex custom bullets, latex nested list, enumitem latex, latex list spacing, latex inline list, latex bullet symbol, latex checkmark bullet, latex change bullet style, latex resume list numbering, latex beamer itemize, something's wrong perhaps a missing item, too deeply nested latex, latex itemize enumerate description, latex star bullet, latex list indentation, latex leftmargin, latex multicolumn list",
 }
 
 /** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-16'
+const LAST_UPDATED = '2026-12-07'
 
 const faq: FaqItem[] = [
   {
@@ -279,6 +279,48 @@ Some text that interrupts the list.
             <code>\theenumi</code>, or better <code>\label</code> and <code>\ref</code>.
           </p>
 
+          <h3>Resume the right list with a named series</h3>
+          <p>
+            Plain <code>resume</code> continues a previous list, but a document can contain several
+            independent procedures. Assign a meaningful <code>series</code> name to the first list
+            and resume that series explicitly. The name identifies stored list state, not a
+            cross-reference label. Keep different workflows under different names so an intervening
+            checklist cannot silently become the numbering source.
+          </p>
+          <p>
+            The distinction between <code>resume=method</code> and <code>resume*=method</code>{' '}
+            matters: the former restores the counter, while the latter also restores the saved list
+            options. Here the starred form retains the parenthesized letters and calculated
+            indentation. Compile this complete document twice: the final procedure item should be
+            (c), the unrelated list should start at 1, and the reference should print c without
+            parentheses.
+          </p>
+          <pre>
+            <code>{`\\documentclass{article}
+\\usepackage{enumitem}
+\\begin{document}
+\\begin{enumerate}[label=(\\alph*),ref=\\alph*,leftmargin=*,series=method]
+  \\item Prepare the sample.
+  \\item Record the temperature.
+\\end{enumerate}
+An independent checklist follows.
+\\begin{enumerate}
+  \\item Confirm the instrument identifier.
+\\end{enumerate}
+\\begin{enumerate}[resume*=method]
+  \\item\\label{step:measure} Measure the response.
+\\end{enumerate}
+The measurement is step~\\ref{step:measure}.
+\\end{document}`}</code>
+          </pre>
+          <p>
+            Continuation is not a replacement for semantic references. Put <code>\label</code>{' '}
+            after the relevant item command and use <code>\ref</code> in prose; inserting an earlier
+            step then updates both the displayed item and its reference. The <code>label</code>{' '}
+            option controls printed punctuation, whereas <code>ref</code> controls the reference
+            representation. If a resumed list has the right number but the wrong shape, first check
+            whether you used the starred continuation and whether later local options override it.
+          </p>
           <h3>Nested numbering: 1.1, 1.2, 1.2.1</h3>
           <p>
             By default a nested list restarts with its own style, (a), (b). For legal-style or
@@ -596,6 +638,20 @@ We need
             </React.Fragment>
           ))}
 
+          <p className="text-sm text-muted-foreground">Updated December 7, 2026</p>
+          <h2>Primary references</h2>
+          <p>
+            The{' '}
+            <a href="https://mirrors.ctan.org/macros/latex/contrib/enumitem/enumitem.pdf">
+              enumitem manual
+            </a>{' '}
+            documents named series, continuation, reference labels, and list dimensions. For slides,
+            consult the{' '}
+            <a href="https://mirrors.ctan.org/macros/latex/contrib/beamer/doc/beameruserguide.pdf">
+              Beamer user guide
+            </a>{' '}
+            instead of assuming article list customizations preserve overlay behavior.
+          </p>
           <h2>Related guides and a place to test</h2>
           <ul>
             <li>
@@ -620,13 +676,17 @@ We need
               Octree&apos;s AI editor helps you generate and format LaTeX lists, nested structures,
               and custom numbering &ndash; so you can focus on your content instead of syntax.
             </p>
+            <p className="text-sm text-muted-foreground mb-4">
+              New accounts may need a paid plan during onboarding. Check the access and export
+              options shown for your account.
+            </p>
             <Link
               href="https://app.useoctree.com"
               target="_blank"
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree →
+              Open Octree →
             </Link>
           </div>
         </article>
