@@ -24,7 +24,7 @@ const page = {
 }
 
 /** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-16'
+const LAST_UPDATED = '2026-12-07'
 
 const faq: FaqItem[] = [
   {
@@ -216,6 +216,62 @@ See Appendix~\\ref{app:data} for the raw data.
             equations, figures and tables are already numbered per chapter, so they become (A.1)
             without extra work. A bibliography placed after the appendices uses an unnumbered
             chapter and is not lettered.
+          </p>
+          <h2>Keep the appendix switch in the master file</h2>
+          <p>
+            Splitting a project into files does not isolate numbering state. <code>\input</code>{' '}
+            reads another file at the current location, so an appendix switch in that file affects
+            later material too. Keep the switch once in the master document, before the appendix
+            inputs. Do not repeat it at the top of each appendix: every repetition resets the
+            top-level counter and can produce several appendices called A.
+          </p>
+          <p>
+            Save the next block as <code>main.tex</code> in an otherwise empty folder. Its{' '}
+            <code>filecontents*</code> environments create two small source files for a reproducible
+            example; in an existing project, maintain those files separately instead. Compile the
+            master twice. The appendix sections should be A and B, the subsection A.1, and the
+            equations (A.1) and (B.1). The earlier main-text equation remains (1).
+          </p>
+          <pre>
+            <code>{`\\begin{filecontents*}{proofs.tex}
+\\section{Proofs}\\label{app:proofs}
+\\subsection{Boundary case}
+\\begin{equation}\\label{eq:boundary}
+  0+0=0
+\\end{equation}
+\\end{filecontents*}
+\\begin{filecontents*}{data.tex}
+\\section{Additional data}
+\\begin{equation}
+  1+1=2
+\\end{equation}
+\\end{filecontents*}
+\\documentclass{article}
+\\usepackage{amsmath}
+\\usepackage{hyperref}
+\\begin{document}
+\\section{Main result}
+\\begin{equation}2+2=4\\end{equation}
+See Appendix~\\ref{app:proofs}, equation~\\eqref{eq:boundary}.
+\\appendix
+\\numberwithin{equation}{section}
+\\input{proofs}
+\\input{data}
+\\end{document}`}</code>
+          </pre>
+          <p>
+            Changing only the printed equation representation is insufficient. The counter must also
+            reset when the parent section advances, which is why this example uses{' '}
+            <code>\numberwithin</code> rather than just redefining <code>\theequation</code>. A
+            subsection does not reset these equations: the parent is the section. Choose the
+            hierarchy your submission requires before adding reset rules.
+          </p>
+          <p>
+            For chapter-based projects, <code>\include</code> adds page breaks and maintains
+            per-file auxiliary state. It cannot be nested, and <code>\includeonly</code> does not
+            filter ordinary inputs. Keep appendix-mode setup outside selectively included files,
+            then run a complete build before delivery. Skipping a file is a drafting convenience,
+            not evidence that every reference and number is current.
           </p>
           <h2>The appendix Package: \begin{`{appendices}`}</h2>
           <p>
@@ -492,6 +548,20 @@ Details are in Supplement~\\ref{app:extra}.
             </React.Fragment>
           ))}
 
+          <p className="text-sm text-muted-foreground">Updated December 7, 2026</p>
+          <h2>Primary references</h2>
+          <p>
+            Read the{' '}
+            <a href="https://mirrors.ctan.org/macros/latex/contrib/appendix/appendix.pdf">
+              appendix package manual
+            </a>{' '}
+            for its environment and heading options, and the{' '}
+            <a href="https://www.latex-project.org/help/documentation/amsldoc.pdf">
+              amsmath user guide
+            </a>{' '}
+            for dependent equation numbering. Class-specific thesis templates can replace these
+            defaults.
+          </p>
           <h2>Related guides and a place to test</h2>
           <ul>
             <li>
@@ -513,8 +583,12 @@ Details are in Supplement~\\ref{app:extra}.
           <div className="not-prose mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
             <h3 className="text-lg font-semibold mb-2">Finish your thesis appendices with AI</h3>
             <p className="text-muted-foreground mb-4">
-              Octree&apos;s AI editor sets up lettered appendices, fixes their numbering and table
-              of contents entries, and compiles your document in seconds.
+              Test the master document in Octree and inspect its PDF, references, and compiler log
+              before applying the same structure to your thesis.
+            </p>
+            <p className="text-sm text-muted-foreground mb-4">
+              New accounts may need a paid plan during onboarding. Check the access and export
+              options shown for your account.
             </p>
             <Link
               href="https://app.useoctree.com"
@@ -522,7 +596,7 @@ Details are in Supplement~\\ref{app:extra}.
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Open Octree →
             </Link>
           </div>
         </article>

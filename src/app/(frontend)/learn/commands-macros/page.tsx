@@ -15,14 +15,14 @@ const page = {
   title: 'LaTeX Commands and Macros: \\newcommand, \\renewcommand and \\def',
   seoTitle: 'LaTeX newcommand: Arguments, Defaults and Macros',
   description:
-    'Define LaTeX commands with newcommand, mandatory and optional arguments, safe redefinitions, math operators, and practical fixes for macro errors.',
+    'Define LaTeX macros with newcommand, arguments and defaults. Test nested parameter escaping, robust moving arguments, math operators and PDF bookmarks.',
   keywords:
     'latex newcommand, latex commands, latex macros, latex newcommand optional argument, latex renewcommand, latex def',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(
   getLearnBreadcrumbs('LaTeX Commands and Macros', page.slug),
 )
-const LAST_UPDATED = '2026-11-16'
+const LAST_UPDATED = '2026-12-07'
 const faq: FaqItem[] = [
   {
     question: 'How do I define a new command in LaTeX?',
@@ -109,6 +109,16 @@ const sections: { title: string; paragraphs: string[]; code?: string }[] = [
     code: '\\documentclass{article}\n\\usepackage{amsmath}\n\\NewDocumentCommand{\\projectnorm}{s m O{2}}{%\n  \\IfBooleanTF{#1}\n    {\\left\\lVert #2 \\right\\rVert_{#3}}\n    {\\lVert #2 \\rVert_{#3}}%\n}\n\\begin{document}\n$\\projectnorm{x}$ and $\\projectnorm{x}[\\infty]$.\n\\[\n  \\projectnorm*{\\frac{x}{2}}[1]\n\\]\n\\end{document}',
   },
   {
+    title: 'Nested definitions and moving arguments',
+    paragraphs: [
+      'A definition that creates another definition has two parameter-processing stages. Write #1 for the outer argument and ##1 for the argument belonging to the command being created. When TeX stores the outer replacement, the doubled marker becomes one literal parameter marker for the inner definition. Doubling is about nesting depth, not the number of arguments.',
+      'Here the installer supplies the prefix, while the generated command supplies the number. The printed result is Sample 7. Call the installer only once: its inner newcommand deliberately rejects a second definition of the same name. For two nested definition boundaries a marker needs another doubling; prefer a simpler interface before building several layers of generated commands.',
+      'A section title is also a moving argument: LaTeX writes it to an auxiliary file and reads it on a later run. A robust command survives that write without prematurely expanding its implementation. Robustness does not make a command meaningful in every context, and it does not convert formatting into PDF bookmark text.',
+      'The second command below uses DeclareRobustCommand for the printed heading and texorpdfstring for a plain bookmark alternative. Compile twice and inspect the heading, contents entry, and PDF bookmark separately. All should say Sample 7; only the first two use the formatting. If a bookmark warning remains, check the alternative text rather than adding protect indiscriminately.',
+    ],
+    code: '\\documentclass{article}\n\\usepackage{hyperref}\n\\newcommand{\\installlabel}[1]{%\n  \\newcommand{\\samplelabel}[1]{#1~##1}%\n}\n\\installlabel{Sample}\n\\DeclareRobustCommand{\\sampleheading}[1]{\\textbf{\\samplelabel{#1}}}\n\\begin{document}\n\\tableofcontents\n\\section{\\texorpdfstring{\\sampleheading{7}}{Sample 7}}\n\\samplelabel{7} is the selected observation.\n\\end{document}',
+  },
+  {
     title: 'Debug the definition before the whole document',
     paragraphs: [
       'For an undefined control sequence, check the exact name, capitalization, package imports, and definition order. For an already-defined error, search the class and packages before choosing a new name. Do not replace \\newcommand with \\renewcommand just to silence the message unless you understand what you are replacing.',
@@ -146,7 +156,7 @@ export default async function LearnCommandsMacrosPage() {
               'Use \\newcommand{\\name}{replacement} to define a LaTeX shortcut. For a command with one argument, write \\newcommand{\\name}[1]{replacement using #1}. Put reusable definitions in the preamble, after any packages they depend on. Use \\renewcommand only when you deliberately want to replace an existing command; a name collision is usually a reason to choose a clearer name.'
             }
           </p>
-          <p className="text-sm text-muted-foreground">Updated November 16, 2026</p>
+          <p className="text-sm text-muted-foreground">Updated December 7, 2026</p>
           {sections.map(({ title, paragraphs, code }) => (
             <section key={title}>
               <h2>{title}</h2>
@@ -167,6 +177,19 @@ export default async function LearnCommandsMacrosPage() {
               <p>{answer}</p>
             </section>
           ))}
+          <h2>Primary references</h2>
+          <p>
+            Consult the{' '}
+            <a href="https://www.latex-project.org/help/documentation/usrguide.pdf">
+              LaTeX user guide
+            </a>{' '}
+            for document commands and the{' '}
+            <a href="https://mirrors.ctan.org/macros/latex/contrib/hyperref/doc/hyperref-doc.pdf">
+              hyperref manual
+            </a>{' '}
+            for bookmark strings. Check your installed format version when using modern command
+            interfaces.
+          </p>
           <h2>Related guides</h2>
           <ul>
             <li>
@@ -185,13 +208,19 @@ export default async function LearnCommandsMacrosPage() {
               Open a small project in Octree, paste a complete example, and compile it before moving
               the changes into your main document. Check the PDF as well as the error log.
             </p>
+            <p className="text-sm text-muted-foreground mb-4">
+              For a single-file check, use the{' '}
+              <Link href="https://tools.useoctree.com/tools/latex-preview">LaTeX preview tool</Link>
+              . New Octree accounts may need a paid plan during onboarding; check your
+              account&apos;s access and export options.
+            </p>
             <Link
               href="https://app.useoctree.com"
               target="_blank"
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Open Octree →
             </Link>
           </div>
         </article>

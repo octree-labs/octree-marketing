@@ -59,13 +59,13 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'lists',
     title: 'Lists and Bullet Points',
-    description: 'Bullet points and numbered lists in LaTeX with itemize, enumerate and description. Custom bullets, enumitem labels and spacing, inline lists and Beamer.',
+    description: 'Build LaTeX lists with itemize, enumerate and description. Test named enumitem series, resume*, reference labels, spacing, inline lists and Beamer.',
     color: 'from-teal-500/10 to-teal-600/5',
   },
   {
     slug: 'document-classes',
     title: 'LaTeX Document Classes: article, report, book and Options',
-    description: 'LaTeX document classes compared: article, report, book, KOMA-Script and memoir, and the options 12pt, a4paper, twoside, twocolumn, draft and openany.',
+    description: 'Choose article, report or book, trace global and package-local options, diagnose unused options and package clashes, and test a minimal class template.',
     color: 'from-blue-500/10 to-sky-600/5',
   },
   {
@@ -113,7 +113,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'commands-macros',
     title: 'LaTeX Commands and Macros: \\newcommand, \\renewcommand and \\def',
-    description: 'LaTeX commands and macros: define your own with \\newcommand, arguments and defaults, \\renewcommand, \\DeclareMathOperator, \\def, and 40 common LaTeX codes.',
+    description: 'Define LaTeX macros with arguments and defaults, escape nested parameter markers, and test robust commands in headings, contents and PDF bookmarks.',
     color: 'from-violet-500/10 to-indigo-600/5',
   },
   {
@@ -305,7 +305,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'appendix',
     title: 'Appendix in LaTeX: \\appendix, Numbering and the appendix Package',
-    description: 'Appendix in LaTeX: \\appendix for lettered sections and chapters, the appendix package, appendices in the table of contents, equation numbering and errors.',
+    description: 'Set up lettered LaTeX appendices, keep split-file numbering state in the master, reset subordinate counters, and test references and contents entries.',
     color: 'from-lime-500/10 to-lime-600/5',
   },
   {
@@ -407,7 +407,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'table-of-contents',
     title: 'Table of Contents in LaTeX',
-    description: 'A complete table of contents example, \\tableofcontents and the .toc file, tocdepth vs secnumdepth, unnumbered entries, hyperref links, renaming, tocloft styling, lists of figures and Beamer outlines.',
+    description: 'Build a LaTeX table of contents, control depth and links, trace auxiliary files and includeonly, diagnose duplicate entries, and customize tocloft styling.',
     color: 'from-lime-500/10 to-green-600/5',
   },
   {
