@@ -14,12 +14,12 @@ const page = {
   title: 'LaTeX Document Classes: article, report, book and Options',
   seoTitle: 'LaTeX Document Classes: article, report, book',
   description:
-    'Choose a LaTeX document class, compare article, report and book, set paper and font options, and fix class errors with complete examples.',
+    'Choose a LaTeX document class, compare article, report and book, trace global options, and diagnose unused settings and package clashes with tested examples.',
   keywords:
     'latex document classes, documentclass, article report book, latex class options, twoside',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
-const LAST_UPDATED = '2026-11-19'
+const LAST_UPDATED = '2026-12-07'
 const faq: FaqItem[] = [
   {
     question: 'What is the difference between article, report, and book?',
@@ -98,6 +98,17 @@ const sections: { title: string; paragraphs: string[]; code?: string }[] = [
     ],
   },
   {
+    title: 'Trace global options before fixing an option clash',
+    paragraphs: [
+      'Options on documentclass are global: packages can inspect them as well as the class. Options on usepackage are local to that package. Consequently, the absence of an unused-option warning does not prove the class understood a setting. Another loaded package may have consumed it. The draft option is a common example of a setting whose effects extend beyond the class.',
+      'In this complete example, article does not define the dvipsnames color set, but xcolor sees the global option and enables those named colors. The sentence prints in ForestGreen without an unused-global-option warning. The explicit geometry margin remains a package-local setting. Inspect the PDF and log together rather than inferring layout from the preamble alone.',
+      'An Option clash for package error is different from an unused global option. It commonly occurs when a class or earlier package already loaded a package, then a later usepackage call asks for an option that was not part of its original option set. Search the log for the first load and inspect the class documentation before moving package lines at random.',
+      'For a required load-time option, PassOptionsToPackage before documentclass can supply it before a class loads the package. If a package provides a runtime configuration command, such as hypersetup, use that for settings it supports instead. Passing options does not load the package, and it cannot reconcile contradictory settings. Keep one authoritative configuration location.',
+      'To isolate a template failure, retain the required class, one representative heading, and one equation; remove unrelated packages in a scratch copy. Add them back in groups until the warning or clash returns. Keep the original class file unchanged. A clean minimal article proves the engine works, but does not establish compatibility with a publisher class.',
+    ],
+    code: '\\documentclass[11pt,a4paper,dvipsnames]{article}\n\\usepackage{xcolor}\n\\usepackage[margin=25mm]{geometry}\n\\begin{document}\n\\section{Option propagation}\n\\textcolor{ForestGreen}{The package consumed the global color option.}\n\\end{document}',
+  },
+  {
     title: 'Diagnose class errors before adjusting the layout',
     paragraphs: [
       'An Unused global option warning means no loaded class or package consumed the option. Check spelling first: a4 is not the standard a4paper option, and article does not support 14pt. Use a suitable extended-size class if that size is genuinely required, rather than assuming LaTeX accepted the request.',
@@ -138,6 +149,7 @@ export default async function LearnPage() {
               'Choose article for a paper without chapters, report for a longer document with chapters, and book for a book with front matter and two-sided layout. Put \\documentclass[12pt,a4paper]{article} at the top of the file. If a publisher or university supplies a template, use its class instead of choosing your own.'
             }
           </p>
+          <p className="text-sm text-muted-foreground">Updated December 7, 2026</p>
           {sections.map(({ title, paragraphs, code }) => (
             <section key={title}>
               <h2>{title}</h2>
@@ -158,6 +170,19 @@ export default async function LearnPage() {
               <p>{answer}</p>
             </section>
           ))}
+          <h2>Primary references</h2>
+          <p>
+            The{' '}
+            <a href="https://www.latex-project.org/help/documentation/classes.pdf">
+              standard classes source documentation
+            </a>{' '}
+            specifies class defaults. The{' '}
+            <a href="https://www.latex-project.org/help/documentation/clsguide.pdf">
+              class and package author guide
+            </a>{' '}
+            explains option processing and forwarding; use the documentation for your specific class
+            before overriding its choices.
+          </p>
           <h2>Related guides</h2>
           <ul>
             <li>
@@ -176,13 +201,19 @@ export default async function LearnPage() {
               Open a small project in Octree, paste a complete example, and compile it before moving
               the changes into your main document. Check the PDF as well as the error log.
             </p>
+            <p className="text-sm text-muted-foreground mb-4">
+              For a single-file check, use the{' '}
+              <Link href="https://tools.useoctree.com/tools/latex-preview">LaTeX preview tool</Link>
+              . New Octree accounts may need a paid plan during onboarding; check your
+              account&apos;s access and export options.
+            </p>
             <Link
               href="https://app.useoctree.com"
               target="_blank"
               rel="noopener noreferrer"
               className={buttonVariants()}
             >
-              Try Octree Free →
+              Open Octree →
             </Link>
           </div>
         </article>
