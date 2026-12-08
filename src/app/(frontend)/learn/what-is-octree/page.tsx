@@ -16,7 +16,7 @@ const page = {
   title: 'What is Octree? The AI LaTeX Editor, Explained',
   seoTitle: 'What is Octree? AI LaTeX Editor Explained',
   description:
-    'Octree is a browser-based AI LaTeX editor with PDF compiling. Pro is $9.99/month; new accounts may need a paid plan during onboarding despite the free tier.',
+    'Octree is a browser-based AI LaTeX editor with PDF compiling. Pro is $29.97/month; new accounts may need a paid plan during onboarding despite the free tier.',
   keywords:
     'what is octree, octree latex, octree ai latex editor, ai latex editor, octree pricing, octree review',
 }
@@ -27,7 +27,7 @@ const faq: FaqItem[] = [
   {
     question: 'Is Octree free?',
     answer:
-      `The free tier includes 5 AI edits per day, unlimited projects and files, and PDF compiling and preview. ${EDITOR_ACCESS_NOTE} Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off export unlock ($4.99 US list price; regional rates may apply). Pro costs $9.99 a month, $79 a year or $29 every 4 months on the recurring semester subscription (cancel anytime), and adds 500 AI edits a month, AI document generation and PDF/ZIP export. Lower regional prices apply automatically in many countries.`,
+      `The free tier includes 5 AI edits per day, unlimited projects and files, and PDF compiling and preview. ${EDITOR_ACCESS_NOTE} Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off export unlock ($4.99 US list price; regional rates may apply). Pro costs $29.97 a month, $237 a year or $87 every 4 months on the recurring semester subscription (cancel anytime), and adds 500 AI edits a month, AI document generation and PDF/ZIP export. Lower regional prices apply automatically in many countries.`,
   },
   {
     question: 'Do I need to install LaTeX to use Octree?',
@@ -83,7 +83,7 @@ export default async function LearnPage() {
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>{page.title}</h1>
           <p className="lead">
-            {OCTREE_SUMMARY} The free tier includes 5 AI edits a day; Pro costs $9.99 a month.
+            {OCTREE_SUMMARY} The free tier includes 5 AI edits a day; Pro costs $29.97 a month.
             New accounts may need a paid plan during onboarding before entering the editor.
           </p>
 

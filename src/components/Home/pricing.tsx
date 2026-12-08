@@ -11,8 +11,8 @@ const APP_URL = 'https://app.useoctree.com'
 
 /** Keep in sync with data/constants.ts (PRO_PLANS, CREDIT_PACKS) in the app. */
 const PLANS = {
-  monthly: { price: '9.99', per: '/ month', note: 'Billed monthly · cancel anytime' },
-  annual: { price: '79', per: '/ year', note: '$6.58/mo · save 34% · cancel anytime' },
+  monthly: { price: '29.97', per: '/ month', note: 'Billed monthly · cancel anytime' },
+  annual: { price: '237', per: '/ year', note: '$19.75/mo · save 34% · cancel anytime' },
 } as const
 
 /** Fires pricing_viewed once per page load, when at least half of the section is visible. */
@@ -148,7 +148,7 @@ export function Pricing({ section = 'home' }: { section?: string }) {
         <OfferRow
           plan="semester"
           icon={<GraduationCap className="size-5" />}
-          title="Semester pass · $29 for 4 months"
+          title="Semester pass · $87 for 4 months"
           description="Students: all of Pro for the term, billed once every 4 months. Cancel anytime."
           href={`${APP_URL}/buy?plan=semester`}
           cta="Get the Semester pass"
