@@ -23,8 +23,8 @@ export function FAQ() {
         <AccordionTrigger className="text-lg">How much does Octree cost?</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4">
           <p>
-            New accounts choose a <strong>Pro plan</strong> when they sign up: $9.99 a month, $79 a
-            year, or $29 every 4 months, with <strong>500 AI edits a month</strong>, AI document
+            New accounts choose a <strong>Pro plan</strong> when they sign up: $29.97 a month, $237 a
+            year, or $87 every 4 months, with <strong>500 AI edits a month</strong>, AI document
             generation and PDF/ZIP export. Cancel anytime; lower regional prices apply
             automatically in many countries.
           </p>

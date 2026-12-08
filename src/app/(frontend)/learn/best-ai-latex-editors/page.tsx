@@ -40,7 +40,7 @@ const editors: Editor[] = [
     url: SITE_LINKS.www,
     bestFor: 'Writing alone with an AI that edits the LaTeX source for you.',
     ai: 'An assistant (Anthropic Claude models) that proposes line-level edits you accept or reject, generates complete documents from a prompt, and fixes failed compiles in one click. Compile API and MCP server for AI agents.',
-    price: 'Free tier (5 AI edits/day), subject to onboarding access. Pro $9.99/month, $79/year or a recurring $29 every 4 months for the semester subscription, until cancelled; lower regional prices in many countries.',
+    price: 'Free tier (5 AI edits/day), subject to onboarding access. Pro $29.97/month, $237/year or a recurring $87 every 4 months for the semester subscription, until cancelled; lower regional prices in many countries.',
     watchOut: `No real-time collaboration yet. ${EDITOR_ACCESS_NOTE} Eligible accounts get a free first PDF/ZIP export that keeps that project unlocked; other projects need Pro or a one-off export unlock ($4.99 US list price; regional rates may apply). The free export does not bypass onboarding access requirements.`,
   },
   {

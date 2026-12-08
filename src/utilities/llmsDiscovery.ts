@@ -135,7 +135,7 @@ export async function buildLlmsTxt(): Promise<string> {
   return [
     '# Octree',
     '',
-    `> ${OCTREE_SHORT_SUMMARY} The free tier includes 5 AI edits/day, but new accounts may need a paid plan during onboarding. Pro is $9.99/month.`,
+    `> ${OCTREE_SHORT_SUMMARY} The free tier includes 5 AI edits/day, but new accounts may need a paid plan during onboarding. Pro is $29.97/month.`,
     '',
     'www.useoctree.com hosts the product site, LaTeX guides and blog. The editor is at app.useoctree.com and free LaTeX tools and templates are at tools.useoctree.com (available in 16 languages; this file lists the English pages).',
     '',

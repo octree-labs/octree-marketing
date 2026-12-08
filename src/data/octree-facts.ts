@@ -67,9 +67,9 @@ export const EDITOR_ACCESS_NOTE =
 export const PRICING = {
   free: `Free tier: $0. 5 AI edits per day, unlimited projects and files, PDF compile and preview. ${EDITOR_ACCESS_NOTE}`,
   proMonthly:
-    'Pro: $9.99 per month. 500 AI edits per month, AI document generation, PDF and ZIP export.',
-  proAnnual: 'Pro annual: $79 per year (about $6.58 a month, roughly 34% less than monthly).',
-  semester: 'Semester pass: a recurring Pro subscription at $29 every 4 months until cancelled, not a one-time purchase. Cancel anytime.',
+    'Pro: $29.97 per month. 500 AI edits per month, AI document generation, PDF and ZIP export.',
+  proAnnual: 'Pro annual: $237 per year (about $19.75 a month, roughly 34% less than monthly).',
+  semester: 'Semester pass: a recurring Pro subscription at $87 every 4 months until cancelled, not a one-time purchase. Cancel anytime.',
   credits: 'Extra AI edits: a one-off pack of 100 edits for $5.',
   regional:
     'Regional prices: visitors in many lower- and middle-income countries are charged less, about 40% or 60% off the list price (for example $5.99 or $3.99 a month for Pro monthly), chosen automatically from the country.',
@@ -102,7 +102,7 @@ export const answerPages: { slug: string; title: string; description: string }[]
     slug: 'what-is-octree',
     title: 'What is Octree?',
     description:
-      'What Octree is, who it is for, what the AI does, pricing (free, Pro $9.99/month, annual, semester and regional prices) and its current limits.',
+      'What Octree is, who it is for, what the AI does, pricing (free, Pro $29.97/month, annual, semester and regional prices) and its current limits.',
   },
   {
     slug: 'octree-vs-overleaf',

@@ -60,7 +60,7 @@ const rows: { topic: string; octree: string; overleaf: string }[] = [
   {
     topic: 'Pricing',
     octree:
-      'Free tier, subject to onboarding access. Pro $9.99/month, $79/year or a recurring $29 every 4 months for the semester subscription, until cancelled. Lower regional prices in many countries.',
+      'Free tier, subject to onboarding access. Pro $29.97/month, $237/year or a recurring $87 every 4 months for the semester subscription, until cancelled. Lower regional prices in many countries.',
     overleaf:
       'Free; Student, Standard and Pro plans billed monthly or annually, priced in your local currency on overleaf.com/plans. Institutional licences (Overleaf Commons).',
   },
@@ -106,7 +106,7 @@ const faq: FaqItem[] = [
   {
     question: 'Which one is cheaper?',
     answer:
-      `Both have a free tier. ${EDITOR_ACCESS_NOTE} Octree Pro is $9.99 a month, $79 a year or a recurring $29 every 4 months for the semester subscription (cancel anytime), with lower prices in many countries. Overleaf prices depend on the plan and your currency; compare the current figures on overleaf.com/plans.`,
+      `Both have a free tier. ${EDITOR_ACCESS_NOTE} Octree Pro is $29.97 a month, $237 a year or a recurring $87 every 4 months for the semester subscription (cancel anytime), with lower prices in many countries. Overleaf prices depend on the plan and your currency; compare the current figures on overleaf.com/plans.`,
   },
 ]
 
@@ -138,7 +138,7 @@ export default async function LearnPage() {
           <h1>{page.title}</h1>
           <p className="lead">
             Choose Octree if you write LaTeX mostly on your own and want an AI assistant that makes
-            the edits for you, at $9.99 a month for Pro. Choose Overleaf if you co-author in real
+            the edits for you, at $29.97 a month for Pro. Choose Overleaf if you co-author in real
             time, need track changes, Git or Zotero sync, or rely on journal templates and a
             university licence. Both run in the browser on TeX Live and have a free tier, but new
             Octree accounts may need a paid plan during onboarding before entering the editor.
@@ -206,7 +206,7 @@ export default async function LearnPage() {
               compilable document from a prompt and attached files.
             </li>
             <li>
-              <strong>Price.</strong> Pro is $9.99 a month, $79 a year or a recurring $29 every
+              <strong>Price.</strong> Pro is $29.97 a month, $237 a year or a recurring $87 every
               4 months for the semester subscription (cancel anytime), and cheaper still in many countries.
             </li>
             <li>
