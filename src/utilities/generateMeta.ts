@@ -4,9 +4,9 @@ import type { Media, Page, Blog, Config } from '../payload-types'
 
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
+import { OCTREE_SHORT_SUMMARY } from '@/data/octree-facts'
 
-export const DEFAULT_DESCRIPTION =
-  'The open-source LaTeX editor that makes academic writing feel natural and effortless. Write faster with AI assistance, real-time collaboration, and beautiful templates.'
+export const DEFAULT_DESCRIPTION = OCTREE_SHORT_SUMMARY
 
 const isAbsoluteURL = (url: string) => url.startsWith('http://') || url.startsWith('https://')
 

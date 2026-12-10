@@ -311,7 +311,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'code-listings',
     title: 'Code Listings in LaTeX: listings, minted and verbatim',
-    description: 'Code in LaTeX: lstlisting with language=Python, \\lstinputlisting, \\lstset styling, minted and -shell-escape, verbatim, \\verb and \\lstinline, plus errors.',
+    description: 'Show code with listings, minted or verbatim. Configure file imports and line numbers, distinguish minted helpers and versions, and diagnose shell-policy errors safely.',
     color: 'from-slate-500/10 to-zinc-600/5',
   },
   {
@@ -383,7 +383,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'bibtex',
     title: 'Bibliography Management with BibTeX',
-    description: 'The .bib file and its entry types, \\cite and \\nocite, \\bibliographystyle styles, the LaTeX-BibTeX-LaTeX-LaTeX compile order, natbib vs biblatex, and citation errors.',
+    description: 'Build a bibliography from a .bib database, choose BibTeX or biblatex with Biber, inspect .aux and .bcf control files, and debug backend changes without losing source data.',
     color: 'from-rose-500/10 to-pink-600/5',
   },
   {
@@ -419,7 +419,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'beamer',
     title: 'Beamer Presentations',
-    description: 'Slides in LaTeX with Beamer: frames, themes and color themes, overlays with \\pause and \\only, columns and blocks, title page and sections, handouts and speaker notes.',
+    description: 'Build Beamer slides with frames, themes, overlays, columns and notes. Test frame-to-page output and keep allowframebreaks separate from overlay reveals.',
     color: 'from-sky-500/10 to-blue-600/5',
   },
   {

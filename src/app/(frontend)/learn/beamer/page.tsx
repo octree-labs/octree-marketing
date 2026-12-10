@@ -25,18 +25,18 @@ const page = {
 }
 
 /** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
+const LAST_UPDATED = '2026-12-10'
 
 const faq: FaqItem[] = [
   {
     question: 'What is Beamer in LaTeX?',
     answer:
-      'Beamer is a LaTeX document class for presentations. You write \\documentclass{beamer} instead of article, put each slide in a frame environment, and compile to a PDF in which every page is a slide. It ships with every TeX distribution, so there is nothing extra to install.',
+      'Beamer is a LaTeX document class for presentations. Use \\documentclass{beamer}, organize content in frame environments, and compile to PDF slides. One frame can produce multiple slides. Beamer is available in TeX Live and MiKTeX; minimal installations may need the package installed.',
   },
   {
     question: 'What is a frame in LaTeX Beamer?',
     answer:
-      'A frame is one slide: everything between \\begin{frame} and \\end{frame}. The frame title goes in braces after \\begin{frame} or in \\frametitle. With overlays such as \\pause, one frame can produce several PDF pages that build up step by step.',
+      'A frame is a logical unit between \\begin{frame} and \\end{frame}, not necessarily one PDF page. Its title goes after \\begin{frame} or in \\frametitle. Overlays can reveal one frame across several slides; allowframebreaks can split long content, but does not support overlays.',
   },
   {
     question: 'How do I change the Beamer theme?',
@@ -51,7 +51,7 @@ const faq: FaqItem[] = [
   {
     question: 'How do I fix content that does not fit on a Beamer frame?',
     answer:
-      'Beamer does not move overflowing content to a new slide; it simply runs off the bottom. Split the frame, use \\begin{frame}[allowframebreaks] to continue it on extra slides (useful for bibliographies), or \\begin{frame}[shrink=10] to scale the content down. Reducing the font with \\small inside the frame also works.',
+      'Split an overcrowded frame into smaller logical frames. For a bibliography or long non-overlay content, allowframebreaks permits continuation slides; it cannot be combined with overlays. Shrinking text can make the slide unreadable, so inspect the final PDF at presentation size.',
   },
   {
     question: 'Why does verbatim or lstlisting fail inside a Beamer frame?',
@@ -72,6 +72,7 @@ export default async function LearnBeamerPage() {
         title={page.title}
         description={page.description}
         dateModified={LAST_UPDATED}
+        datePublished="2026-11-09"
         faq={faq}
       />
       <div className="container">
@@ -91,8 +92,9 @@ export default async function LearnBeamerPage() {
             <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
             <ul className="space-y-2 text-base list-disc pl-5">
               <li>
-                <strong>Class:</strong> <code>{`\\documentclass{beamer}`}</code>. Each slide is a{' '}
-                <code>frame</code>: <code>{`\\begin{frame}{Title} ... \\end{frame}`}</code>.
+                <strong>Class:</strong> <code>{`\\documentclass{beamer}`}</code>.
+                {' '}A <code>frame</code> can produce multiple slides:
+                {' '}<code>{`\\begin{frame}{Title} ... \\end{frame}`}</code>.
               </li>
               <li>
                 <strong>Theme:</strong> <code>{`\\usetheme{Madrid}`}</code>, colors with{' '}
@@ -104,7 +106,8 @@ export default async function LearnBeamerPage() {
               </li>
               <li>
                 <strong>Code on a slide:</strong> <code>{`\\begin{frame}[fragile]`}</code>.{' '}
-                <strong>Too much content:</strong> <code>[allowframebreaks]</code> or <code>[shrink]</code>.
+                <strong>Too much content:</strong> split the frame; use <code>[allowframebreaks]</code>
+                {' '}only for content without overlays.
               </li>
             </ul>
             <pre className="mt-4 overflow-x-auto rounded-md bg-background p-4 text-sm"><code>{`\\documentclass{beamer}
@@ -144,7 +147,8 @@ export default async function LearnBeamerPage() {
           <h2>Frames in Beamer (\begin&#123;frame&#125;)</h2>
           <p>
             A Beamer document is a sequence of <em>frames</em>. Each{' '}
-            <code>{`\\begin{frame} ... \\end{frame}`}</code> is one slide, and the frame title can
+            <code>{`\\begin{frame} ... \\end{frame}`}</code> is a logical unit that can produce
+            one or more slides, and the frame title can
             be given in braces right after <code>{`\\begin{frame}`}</code> or with{' '}
             <code>\frametitle</code> inside it. A subtitle goes in a second pair of braces or{' '}
             <code>\framesubtitle</code>:
@@ -178,7 +182,7 @@ export default async function LearnBeamerPage() {
               </thead>
               <tbody>
                 <tr><td><code>[fragile]</code></td><td>Allows <code>verbatim</code>, <code>\verb</code>, <code>lstlisting</code> and <code>minted</code> on the frame</td></tr>
-                <tr><td><code>[allowframebreaks]</code></td><td>Content that does not fit continues on extra slides, titled &ldquo;Title I, II, &hellip;&rdquo;</td></tr>
+                <tr><td><code>[allowframebreaks]</code></td><td>Content continues on extra slides, titled &ldquo;Title I, II, &hellip;&rdquo;; overlays are not supported</td></tr>
                 <tr><td><code>[shrink=10]</code></td><td>Shrinks the content by at least 10% (more if needed) to fit; small text, use sparingly</td></tr>
                 <tr><td><code>[plain]</code></td><td>Hides headline, footline and sidebars, e.g. for a full-slide image</td></tr>
                 <tr><td><code>[t]</code>, <code>[c]</code>, <code>[b]</code></td><td>Aligns content at the top, center (default) or bottom</td></tr>
@@ -502,6 +506,45 @@ export default async function LearnBeamerPage() {
             <code>pdfpc</code> splits them so the audience sees the slide and you see the notes.
           </p>
 
+          <h2>Can allowframebreaks preserve overlays?</h2>
+          <p>
+            No. Choose automatic continuation for bibliography-like material, or separate
+            frames with overlays for a staged explanation. The
+            <a href="https://ctan.org/pkg/beamer"> Beamer manual</a>, section
+            &ldquo;Creating Frames,&rdquo; explicitly excludes overlays with
+            <code> allowframebreaks</code>. Neither <code>\pause</code> nor
+            <code> fragile</code> removes that restriction.
+          </p>
+          <pre><code>{`\\documentclass{beamer}
+\\begin{document}
+\\begin{frame}{Two overlay slides}
+First result.
+\\pause
+Second result.
+\\end{frame}
+\\begin{frame}[allowframebreaks]{Two continuation slides}
+First reference group.\\par
+\\framebreak
+Second reference group.
+\\end{frame}
+\\end{document}`}</code></pre>
+          <p>
+            Compile this complete example twice with <code>pdflatex main.tex</code>.
+            It produces four PDF pages: two overlay states, then two continuation pages
+            with Roman-numeral title suffixes. The explicit <code>\framebreak</code>
+            makes the second split reproducible without relying on font-dependent overflow.
+            End the paragraph with <code>\par</code> before breaking; the command inside
+            an unfinished paragraph did not split this local test. These are two source
+            frame environments, not two PDF pages.
+          </p>
+          <p>
+            For unexpected missing content, reduce the deck to this example before adding
+            the theme, notes and handout options back. Check the rendered pages and
+            overfull-box warnings. A successful compile does not prove that material
+            fits; a PDF page count does not measure the number of logical arguments in
+            your talk.
+          </p>
+
           {/* ── Errors ── */}
           <h2>Common Errors and Fixes</h2>
           <div className="overflow-x-auto">
@@ -517,7 +560,7 @@ export default async function LearnBeamerPage() {
                 <tr>
                   <td>Frame is too large: content runs off the bottom, <em>Overfull \vbox</em></td>
                   <td>Beamer never moves content to a new slide by itself</td>
-                  <td>Split the frame, or use <code>[allowframebreaks]</code> (bibliographies, long lists) or <code>[shrink=10]</code></td>
+                  <td>Split the frame, or use <code>[allowframebreaks]</code> for non-overlay material; avoid unreadably small text</td>
                 </tr>
                 <tr>
                   <td><em>Missing &#125; inserted</em>, <em>\verb illegal in command argument</em> or <em>File ended while scanning use of \@xverbatim</em></td>
@@ -571,19 +614,11 @@ def square(x):
           <h2>Frequently Asked Questions</h2>
           <h3>What is Beamer in LaTeX?</h3>
           <p>
-            Beamer is a LaTeX document class for presentations. You write{' '}
-            <code>{`\\documentclass{beamer}`}</code> instead of <code>article</code>, put each
-            slide in a <code>frame</code> environment, and compile to a PDF in which every page
-            is a slide. It ships with every TeX distribution, so there is nothing extra to
-            install.
+            {faq[0].answer}
           </p>
           <h3>What is a frame in LaTeX Beamer?</h3>
           <p>
-            A frame is one slide: everything between <code>{`\\begin{frame}`}</code> and{' '}
-            <code>{`\\end{frame}`}</code>. The frame title goes in braces after{' '}
-            <code>{`\\begin{frame}`}</code> or in <code>\frametitle</code>. With overlays such as{' '}
-            <code>\pause</code>, one frame can produce several PDF pages that build up step by
-            step.
+            {faq[1].answer}
           </p>
           <h3>How do I change the Beamer theme?</h3>
           <p>
@@ -602,11 +637,7 @@ def square(x):
           </p>
           <h3>How do I fix content that does not fit on a Beamer frame?</h3>
           <p>
-            Beamer does not move overflowing content to a new slide; it simply runs off the
-            bottom. Split the frame, use <code>{`\\begin{frame}[allowframebreaks]`}</code> to
-            continue it on extra slides (useful for bibliographies), or{' '}
-            <code>{`\\begin{frame}[shrink=10]`}</code> to scale the content down. Reducing the
-            font with <code>\small</code> inside the frame also works.
+            {faq[4].answer}
           </p>
           <h3>Why does verbatim or lstlisting fail inside a Beamer frame?</h3>
           <p>

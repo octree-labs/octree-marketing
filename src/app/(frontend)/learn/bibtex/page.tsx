@@ -26,7 +26,7 @@ const page = {
 }
 
 /** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
+const LAST_UPDATED = '2026-12-10'
 
 const faq: FaqItem[] = [
   {
@@ -68,6 +68,7 @@ export default async function LearnBibtexPage() {
         title={page.title}
         description={page.description}
         dateModified={LAST_UPDATED}
+        datePublished="2026-11-09"
         faq={faq}
       />
       <div className="container">
@@ -283,9 +284,10 @@ markup on top of it \\cite{lamport1987}. Several sources at once
 
 \\end{document}`}</code></pre>
           <p>
-            <code>biblatex</code> replaces BibTeX entirely. It uses the <code>biber</code>{' '}
-            program, takes the file name <em>with</em> its extension, and sets the style as a
-            package option:
+            <code>biblatex</code> replaces LaTeX&apos;s bibliography and citation macros, not
+            the idea of a <code>.bib</code> database. It normally uses <code>biber</code>;
+            a limited BibTeX backend also exists. The example explicitly selects Biber,
+            takes the file name <em>with</em> its extension, and sets the style as a package option:
           </p>
           <pre><code>{`\\documentclass{article}
 \\usepackage[style=authoryear, backend=biber]{biblatex}
@@ -319,6 +321,68 @@ markup on top of it \\cite{lamport1987}. Several sources at once
             Do not load both, and do not mix their commands. The usual APA and MLA styles
             (biblatex-apa, biblatex-mla) are biblatex styles; see <Link href="/learn/mla-in-text-citation">MLA in-text citations</Link>{' '}
             and the <Link href="/learn/ama-citation-format">AMA citation format</Link>.
+          </p>
+
+          <h2>Why does switching bibliography backends break a working document?</h2>
+          <p>
+            Separate three things: <code>.bib</code> is the database format, BibTeX is a
+            processing program, and <code>biblatex</code> is a LaTeX package. The name of
+            your database does not select the backend. Traditional BibTeX reads
+            <code> main.aux</code>, including the citation keys, database and
+            <code> .bst</code> style. Biber reads biblatex&apos;s
+            <code> main.bcf</code> control file. Both produce a <code>.bbl</code>, but
+            those outputs are not interchangeable.
+          </p>
+          <p>
+            Test a migration in a separate directory before changing a journal template.
+            Save this small database as <code>refs.bib</code>, then use the complete
+            biblatex document above as <code>main.tex</code>:
+          </p>
+          <pre><code>{`@book{knuth1984,
+  author = {Donald E. Knuth},
+  title = {The {TeX}book},
+  year = {1984},
+  publisher = {Addison-Wesley}
+}`}</code></pre>
+          <pre><code>{`pdflatex -interaction=nonstopmode -halt-on-error main.tex
+biber main
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex`}</code></pre>
+          <p>
+            Pass the document job name to Biber, not <code>refs.bib</code>. The first
+            LaTeX pass should create <code>main.bcf</code> and request a backend run.
+            Biber should report reading that file, finding the database and writing
+            <code> main.bbl</code>. Later LaTeX passes resolve the citation and bibliography.
+            This fixture should show Knuth&apos;s author-year citation and one bibliography
+            entry. Verify both the PDF and the final log; merely getting a PDF on the first
+            pass is not success.
+          </p>
+          <p>
+            If Biber cannot find the control file, first check the working directory,
+            output directory and job name. Then check whether the first LaTeX pass failed
+            before writing it. Running BibTeX on this Biber configuration is not a repair.
+            Conversely, a traditional document using <code>{`\\bibliographystyle{plain}`}</code>
+            {' '}and <code>{`\\bibliography{refs}`}</code> needs <code>bibtex main</code>,
+            not Biber. Read the first relevant message in <code>main.blg</code> rather
+            than cycling through both commands.
+          </p>
+          <p>
+            When changing backends, preserve your source and database but remove the
+            old generated files for this job, or build in a fresh output directory.
+            Stale <code>.aux</code>, <code>.bbl</code>, <code>.bcf</code> and
+            <code> .run.xml</code> files can retain the previous workflow. Do not delete
+            a journal-supplied <code>.bbl</code> unless you have the database and tools
+            needed to regenerate it. Rebuild from the first LaTeX pass after cleanup.
+          </p>
+          <p>
+            A Biber/biblatex control-file version mismatch calls for compatible package
+            versions, not repeated compilation. Update the pair through your TeX
+            distribution. For journal submissions, follow the publisher&apos;s required
+            backend and style rather than migrating just to remove a warning. See the
+            <a href="https://ctan.org/pkg/biblatex"> biblatex documentation</a> and
+            <a href="https://ctan.org/pkg/biber"> Biber manual</a>; use
+            <Link href="/learn/bibliography-examples"> bibliography examples</Link> for
+            style-specific output rather than mixing style selection into backend diagnosis.
           </p>
 
           {/* ── Mistakes ── */}
