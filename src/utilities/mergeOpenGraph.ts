@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import { getServerSideURL } from './getURL'
+import { OCTREE_SHORT_SUMMARY } from '@/data/octree-facts'
 
 const defaultOpenGraph: Metadata['openGraph'] = {
   type: 'website',
-  description:
-    'The open-source LaTeX editor that makes academic writing feel natural and effortless',
+  description: OCTREE_SHORT_SUMMARY,
   images: [
     {
       url: `${getServerSideURL()}/images/homepage-og.png`,

@@ -21,12 +21,12 @@ const page = {
   slug: 'code-listings',
   title: 'Code Listings in LaTeX: listings, minted and verbatim',
   seoTitle: 'Code Listings in LaTeX: listings, minted, verbatim',
-  description: 'Code in LaTeX: lstlisting with language=Python, \\lstinputlisting, \\lstset styling, minted and -shell-escape, verbatim, \\verb and \\lstinline, plus errors.',
+  description: 'Show code in LaTeX with listings, minted or verbatim. Test file imports, highlighting and line numbers; diagnose minted versions without blindly enabling shell escape.',
   keywords: 'coding in latex, latex listing, listing latex, latex lstlisting, lstlisting python, latex code block, latex code listing, latex source code, latex lstset, lstinputlisting, latex minted, minted shell-escape, latex verbatim, latex verb, lstinline, latex syntax highlighting, latex code style, latex python code, listings package, couldn\'t load requested language, listings utf8, listings extendedchars',
 }
 
 /** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
+const LAST_UPDATED = '2026-12-10'
 
 const faq: FaqItem[] = [
   {
@@ -37,7 +37,7 @@ const faq: FaqItem[] = [
   {
     question: 'What is the difference between listings and minted?',
     answer:
-      'listings is written in TeX, needs no external program and works on every compiler, but its highlighting only knows keywords, comments and strings. minted calls the Python program Pygments, so it highlights far more languages more accurately, but it needs Pygments installed and LaTeX run with -shell-escape. Use listings when you cannot control the compiler, minted when you can.',
+      'listings highlights code inside TeX without an external program. minted uses Pygments through an external helper. minted 3 can use restricted shell escape on up-to-date TeX Live 2024+; older minted 2 setups generally need unrestricted shell escape. Choose according to the compiler environment, not just the desired colors.',
   },
   {
     question: 'How do I add colors and line numbers to a listing?',
@@ -47,7 +47,7 @@ const faq: FaqItem[] = [
   {
     question: 'Why does minted say “You must invoke LaTeX with the -shell-escape flag”?',
     answer:
-      'minted runs Pygments as an external program, which LaTeX blocks by default. Compile with pdflatex -shell-escape (or latexmk -shell-escape), enable shell escape in your editor settings, and make sure Pygments is installed (pip install Pygments). If you cannot enable shell escape, switch to the listings package, which needs no external program.',
+      'Check the minted version in the log first. minted 2 uses pygmentize and generally needs unrestricted shell escape; minted 3 uses latexminted and can work with restricted shell escape on current TeX Live. Check the matching helper and compiler policy. For untrusted documents or a locked-down service, use listings rather than enabling unrestricted execution.',
   },
   {
     question: 'Which languages does the listings package support?',
@@ -73,6 +73,7 @@ export default async function LearnCodeListingsPage() {
         title={page.title}
         description={page.description}
         dateModified={LAST_UPDATED}
+        datePublished="2026-11-09"
         faq={faq}
       />
       <div className="container">
@@ -105,8 +106,8 @@ export default async function LearnCodeListingsPage() {
               </li>
               <li>
                 <strong>Better highlighting:</strong> <code>{`\\usepackage{minted}`}</code> and{' '}
-                <code>{`\\begin{minted}{python}`}</code>; needs Pygments and compiling with{' '}
-                <code>-shell-escape</code>.
+                <code>{`\\begin{minted}{python}`}</code>; needs a working external helper.
+                Check the minted version and shell policy below.
               </li>
               <li>
                 <strong>No package, no colors:</strong> <code>{`\\begin{verbatim}`}</code> &hellip;{' '}
@@ -160,7 +161,7 @@ Inline: \\lstinline|square(3)| or \\verb|square(3)|.
                 <tr><td>Syntax highlighting</td><td>Keywords, comments, strings</td><td>Full, token-by-token (Pygments)</td><td>None</td></tr>
                 <tr><td>Languages</td><td>About 100 built in</td><td>500+</td><td>Any (no highlighting)</td></tr>
                 <tr><td>External program</td><td>No</td><td>Pygments (Python)</td><td>No</td></tr>
-                <tr><td>Needs <code>-shell-escape</code></td><td>No</td><td>Yes (see below)</td><td>No</td></tr>
+                <tr><td>Needs unrestricted <code>-shell-escape</code></td><td>No</td><td>Version/environment dependent</td><td>No</td></tr>
                 <tr><td>Block environment</td><td><code>lstlisting</code></td><td><code>minted</code></td><td><code>verbatim</code></td></tr>
                 <tr><td>From a file</td><td><code>\lstinputlisting</code></td><td><code>\inputminted</code></td><td><code>\verbatiminput</code> (verbatim package)</td></tr>
                 <tr><td>Inline</td><td><code>\lstinline</code></td><td><code>\mintinline</code></td><td><code>\verb</code></td></tr>
@@ -356,10 +357,10 @@ print(top_words("the cat and the hat and the bat"))
           {/* ── minted ── */}
           <h2>Syntax Highlighting with minted</h2>
           <p>
-            <code>minted</code> hands the code to Pygments, the highlighter many websites use,
-            so it colors every token correctly and knows hundreds of languages. The price is an
-            external program: Pygments must be installed (<code>pip install Pygments</code>), and
-            LaTeX must be allowed to run it with the <code>-shell-escape</code> flag.
+            <code>minted</code> uses Pygments lexers, not a compiler for the displayed language:
+            highlighting does not establish that your Python program runs correctly.
+            Version 3 uses <code>latexminted</code>; version 2 uses <code>pygmentize</code>.
+            The helper must be installed and permitted by the TeX environment.
           </p>
           <pre><code>{`\\documentclass{article}
 \\usepackage{minted}
@@ -373,18 +374,36 @@ def greet(name: str) -> str:
 
 Inline: \\mintinline{python}|greet("Ada")|.
 \\end{document}`}</code></pre>
-          <p>Compile it with shell escape enabled:</p>
-          <pre><code>{`pdflatex -shell-escape main.tex
-latexmk -pdf -shell-escape main.tex`}</code></pre>
+          <p>
+            Save this as <code>main.tex</code>. On up-to-date TeX Live 2024+ with minted 3,
+            the trusted <code>latexminted</code> helper can run under restricted shell escape.
+            Start without granting unrestricted execution:
+          </p>
+          <pre><code>{`pdflatex -interaction=nonstopmode -halt-on-error main.tex
+kpsewhich minted.sty
+latexminted --version`}</code></pre>
+          <p>
+            These are local diagnostic commands, not Octree settings. Inspect
+            <code> main.log</code> for the package version and first error. A missing helper,
+            incompatible Python installation or disabled shell execution is different from
+            malformed LaTeX. Installing Pygments alone does not supply minted 3&apos;s helper.
+          </p>
+          <p>
+            For a trusted document using minted 2, check <code>pygmentize -V</code>;
+            its legacy workflow generally requires <code>pdflatex -shell-escape main.tex</code>.
+            Do not enable unrestricted execution for an unreviewed upload or weaken a hosted
+            compiler&apos;s security policy. Replace the minted block with
+            <code> lstlisting[language=Python]</code> when external helpers are unavailable.
+            The listings example above was compiled locally without shell escape;
+            minted 3 behavior here follows the maintainer&apos;s documentation, not a hosted-service test.
+          </p>
           <p>
             Other useful options are <code>style=friendly</code> (any Pygments color scheme),{' '}
             <code>bgcolor</code> and <code>\inputminted&#123;python&#125;&#123;file.py&#125;</code>{' '}
             for files. Captions work by wrapping the code in{' '}
             <code>{`\\begin{listing}`}</code> with <code>\caption</code> and <code>\label</code>.
-            Recent minted versions (3.x) use a helper program that up-to-date TeX
-            distributions can allow under restricted shell escape; with older setups the full{' '}
-            <code>-shell-escape</code> flag is required. Shell escape lets a document run
-            programs, so only enable it for documents you trust.
+            See the <a href="https://github.com/gpoore/minted/blob/main/latex/minted/minted.pdf">minted manual</a>
+            {' '}for installation and restricted-shell requirements, including MiKTeX differences.
           </p>
 
           {/* ── verbatim ── */}
@@ -431,8 +450,8 @@ Plain monospace without verbatim: \\texttt{x\\_max = 10\\%}.
               <tbody>
                 <tr>
                   <td><em>Package minted Error: You must invoke LaTeX with the -shell-escape flag</em></td>
-                  <td>minted cannot run Pygments without shell escape</td>
-                  <td>Compile with <code>-shell-escape</code> (or turn it on in the editor); otherwise switch to <code>listings</code></td>
+                  <td>Legacy minted cannot launch its helper under the current policy</td>
+                  <td>Check package/helper versions first; use <code>listings</code> if unrestricted execution is inappropriate</td>
                 </tr>
                 <tr>
                   <td><em>Package minted Error: You must have &lsquo;pygmentize&rsquo; installed</em></td>
@@ -508,11 +527,7 @@ nombre = "José Núñez"   # señal, über, schön
           </p>
           <h3>What is the difference between listings and minted?</h3>
           <p>
-            listings is written in TeX, needs no external program and works on every compiler,
-            but its highlighting only knows keywords, comments and strings. minted calls the
-            Python program Pygments, so it highlights far more languages more accurately, but it
-            needs Pygments installed and LaTeX run with -shell-escape. Use listings when you
-            cannot control the compiler, minted when you can.
+            {faq[1].answer}
           </p>
           <h3>How do I add colors and line numbers to a listing?</h3>
           <p>
@@ -526,11 +541,7 @@ nombre = "José Núñez"   # señal, über, schön
           </p>
           <h3>Why does minted say &ldquo;You must invoke LaTeX with the -shell-escape flag&rdquo;?</h3>
           <p>
-            minted runs Pygments as an external program, which LaTeX blocks by default. Compile
-            with <code>pdflatex -shell-escape</code> (or <code>latexmk -shell-escape</code>),
-            enable shell escape in your editor settings, and make sure Pygments is installed (
-            <code>pip install Pygments</code>). If you cannot enable shell escape, switch to the
-            listings package, which needs no external program.
+            {faq[3].answer}
           </p>
           <h3>Which languages does the listings package support?</h3>
           <p>

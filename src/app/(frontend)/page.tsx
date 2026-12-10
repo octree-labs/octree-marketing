@@ -10,6 +10,7 @@ import { FeatureHeader } from '@/components/Home/feature-header'
 // import { ResourcesSection } from '@/components/Home/resources-section'
 import { GridSection, HatchGround } from '@/components/grid'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
+import { OCTREE_SHORT_SUMMARY } from '@/data/octree-facts'
 
 export default function Page() {
   return (
@@ -48,10 +49,10 @@ export default function Page() {
 // Explicit metadata for home page - ensures Google shows "Octree" as site name
 export const metadata: Metadata = {
   title: 'Octree – AI LaTeX Editor',
-  description: 'The open-source LaTeX editor that makes academic writing feel natural and effortless. Write faster with AI assistance, real-time collaboration, and beautiful templates.',
+  description: OCTREE_SHORT_SUMMARY,
   openGraph: mergeOpenGraph({
     title: 'Octree – AI LaTeX Editor',
-    description: 'The open-source LaTeX editor that makes academic writing feel natural and effortless.',
+    description: OCTREE_SHORT_SUMMARY,
     url: '/',
   }),
   alternates: {
