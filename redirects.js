@@ -44,8 +44,15 @@ const redirects = async () => {
     { source: '/docs/compile-api', destination: '/developers', permanent: true },
   ]
 
+  // Mediavine Journey hosts the ads.txt for useoctree.com and its subdomains.
+  const adsTxt = {
+    source: '/ads.txt',
+    destination: 'https://adstxt.journeymv.com/sites/36c60625-a8d7-481a-8350-4b90d74d08d9/ads.txt',
+    permanent: true,
+  }
+
   // trailingSlashRedirect first: see src/lib/posthogRelay.js.
-  const redirects = [trailingSlashRedirect, internetExplorerRedirect, ...retiredBlogPosts, ...retiredPages]
+  const redirects = [trailingSlashRedirect, internetExplorerRedirect, adsTxt, ...retiredBlogPosts, ...retiredPages]
 
   return redirects
 }
