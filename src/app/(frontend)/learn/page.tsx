@@ -7,6 +7,7 @@ import Link from 'next/link'
 import React from 'react'
 
 import { learnTopics } from '@/data/learn-topics'
+import { answerPages } from '@/data/octree-facts'
 import {
   generateBreadcrumbSchema,
   getLearnBreadcrumbs,
@@ -29,11 +30,21 @@ export default function LearnPage() {
         <div className="prose dark:prose-invert max-w-2xl mx-auto text-center">
           <h1>Learn</h1>
           <p className="text-lg text-muted-foreground">
-            Master LaTeX and its powerful packages with our comprehensive guides. 
-            Whether you&apos;re writing your first document or creating complex visualizations, 
-            we&apos;ve got you covered.
+            Start with your first LaTeX document or find a tutorial on equations, tables,
+            citations and diagrams.
           </p>
         </div>
+        <nav
+          aria-label="Choosing a LaTeX editor"
+          className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm"
+        >
+          <span className="font-medium">Choosing a LaTeX editor?</span>
+          {answerPages.map(({ slug, title }) => (
+            <Link key={slug} href={`/learn/${slug}`} className="underline underline-offset-4">
+              {title}
+            </Link>
+          ))}
+        </nav>
       </div>
 
       <div className="container">
