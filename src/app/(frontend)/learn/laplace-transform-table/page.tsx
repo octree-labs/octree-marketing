@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Laplace transform table with 26 pairs and regions of convergence, all properties and theorems, inverse transforms by partial fractions, and LaTeX source.',
   keywords: 'laplace transform table, laplace table, table of laplace transforms, laplace transform chart, laplace transform properties, inverse laplace transform table, laplace transform of sin, laplace transform of cos, laplace transform of e^at, laplace transform of t^n, laplace transform of unit step, laplace transform of delta function, laplace transform pairs, laplace transform latex, mathcal L latex',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-10-18'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function LaplaceTransformTablePage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['laplace-transform-table']}
         faq={faq}
       />
       <div className="container">

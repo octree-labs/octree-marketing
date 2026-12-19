@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Set margins in LaTeX with the geometry package: a4paper or letterpaper, per-side margins, landscape, \\newgeometry for one page, and the headheight warning.',
   keywords: 'latex margins, margins latex, geometry package latex, latex geometry, latex 1 inch margins, latex change margins, latex newgeometry, latex headheight too small, latex default margins, latex page size, latex margins, latex geometry package, latex a4 paper, latex letter size, latex page layout, latex margin settings, latex landscape, latex page dimensions, set margins in latex, latex paper size',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-08'
 
 const faq: FaqItem[] = [
   {
@@ -67,7 +65,7 @@ export default async function PageSizeMarginsPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['page-size-margins']}
         faq={faq}
       />
       <div className="container">

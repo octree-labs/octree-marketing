@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'LaTeX inline math with $…$ or \\(…\\), display math with \\[…\\] and equation, why $$ is discouraged, math syntax basics, \\text in math and common errors.',
   keywords: 'latex inline, latex in line, latex inline math, inline math latex, latex inline equation, latex maths, latex math syntax, latex display math, latex equation vs equation*, latex displaymath, latex double dollar, latex displaystyle inline, latex text in math, latex math, latex equation, latex math mode, latex fraction, latex square root, latex nth root, latex brackets, latex align, latex equation numbering, latex amsmath, latex cases, piecewise function latex, latex dcases, latex rcases, latex mathstrut, latex displaystyle, how to write equations in latex, latex math errors',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function MathematicalExpressionsPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['mathematical-expressions']}
         faq={faq}
       />
       <div className="container">

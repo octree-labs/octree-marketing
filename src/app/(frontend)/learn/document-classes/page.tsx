@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 import Link from 'next/link'
@@ -19,7 +20,6 @@ const page = {
     'latex document classes, documentclass, article report book, latex class options, twoside',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
-const LAST_UPDATED = '2026-12-07'
 const faq: FaqItem[] = [
   {
     question: 'What is the difference between article, report, and book?',
@@ -130,7 +130,7 @@ export default async function LearnPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-11-09"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['document-classes']}
         faq={faq}
       />
       <div className="container">

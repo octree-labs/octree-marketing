@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -20,7 +21,6 @@ const page = {
     'latex underline, underline latex, latex bold, bold in latex, latex italic, latex italics, textbf, textit, emph, ulem, soul',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
-const LAST_UPDATED = '2026-11-19'
 const faq: FaqItem[] = [
   {
     question: 'How do I underline text in LaTeX?',
@@ -119,7 +119,7 @@ export default async function LearnPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-02-24"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['bold-italics-underline']}
         faq={faq}
       />
       <div className="container">

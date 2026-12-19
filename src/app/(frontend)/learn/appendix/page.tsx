@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -22,9 +23,6 @@ const page = {
   keywords:
     'latex appendix, appendix latex, appendix in latex, latex appendices, appendix package latex, begin appendices, latex appendix toc, latex appendix table of contents, latex appendix numbering, latex appendix equation numbering, latex appendix figure numbering, latex appendixname, latex appendix title, latex appendix chapter, latex appendix article, latex appendix section, latex single appendix, latex appendix reference, latex numberwithin, latex appendix page, latex subappendices',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-12-07'
 
 const faq: FaqItem[] = [
   {
@@ -71,7 +69,7 @@ export default async function LearnAppendixPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-11-09"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['appendix']}
         faq={faq}
       />
       <div className="container">

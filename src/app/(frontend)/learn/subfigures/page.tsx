@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -23,9 +24,6 @@ const page = {
   description: 'LaTeX subfigures with the subcaption package: two figures side by side, a 2×2 grid, panel captions and labels, \\ref and \\subref, legacy subfig and fixes.',
   keywords: 'subfigures in latex, latex subfigures, subfigure latex, latex subfigure, subcaption, subcaption package, begin subfigure, side by side figures latex, latex figures side by side, latex two figures side by side, latex subfigure grid, latex 2x2 figure, subref, subfig, subfloat, latex subfigure caption, latex subfigure label, environment subfigure undefined, latex minipage figures',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-28'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function LearnSubfiguresPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-11-09"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['subfigures']}
         faq={faq}
       />
       <div className="container">

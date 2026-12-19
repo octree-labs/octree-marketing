@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'MLA in-text citation examples: one, two or more authors, no author, no page numbers, qtd. in, block quotes and repeat citations, plus the LaTeX commands.',
   keywords: 'mla in text citation, mla in-text citation, mla in text citation example, mla parenthetical citation, mla citation no author, mla citation no page number, mla et al, mla qtd in, mla block quote citation, mla two authors in text, mla same author multiple works, mla 9th edition in text citation, mla citation latex, biblatex mla, autocite mla, mla works cited',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-10-19'
 
 const faq: FaqItem[] = [
   {
@@ -62,7 +60,7 @@ export default async function MlaInTextCitationPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['mla-in-text-citation']}
         faq={faq}
       />
       <div className="container">

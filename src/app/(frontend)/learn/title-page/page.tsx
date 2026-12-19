@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Make a title page in LaTeX: \\title, \\author, \\date and \\maketitle, the titlepage environment for custom designs with a logo, a thesis example and fixes.',
   keywords: 'titlepage, latex title page, title page latex, latex titlepage, maketitle, latex maketitle, begin titlepage, titlepage environment, latex custom title page, latex thesis title page, latex title page logo, latex title page template, latex title author date, latex thanks, latex and author, titlepage class option, notitlepage, titling package, no title given, latex blank page after title page, latex title page page number',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function LearnTitlePagePage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['title-page']}
         faq={faq}
       />
       <div className="container">

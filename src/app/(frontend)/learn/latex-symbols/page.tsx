@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -25,9 +26,6 @@ const page = {
   description: 'Every common LaTeX symbol with its command and package: math operators, Greek letters, relations (\\approx), logic, sets, arrows, brackets, \\# and \\sum.',
   keywords: 'latex symbols, symbols in latex, latex symbol, symbol latex, latex math symbols, math symbols latex, latex mathematical symbols, greek symbols math, greek symbols in math, latex greek symbols, latex approximately symbol, latex about symbol, latex approx, latex and symbol, latex land, latex wedge, latex # symbol, latex hash symbol, latex sum symbol, latex sum with limits, latex integral symbol, latex arrow symbols, latex set symbols, latex logic symbols, latex relation symbols, latex brackets, latex special characters, amssymb symbols, latex symbol list',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const TOOLS = 'https://tools.useoctree.com/symbols'
 
@@ -315,7 +313,7 @@ export default async function LearnLatexSymbolsPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['latex-symbols']}
         faq={faq}
       />
       <div className="container">

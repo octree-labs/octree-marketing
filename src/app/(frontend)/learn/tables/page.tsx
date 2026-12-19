@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 import Link from 'next/link'
@@ -19,7 +20,6 @@ const page = {
     'latex table, latex multicolumn, latex multirow, latex tabular, latex booktabs, latex table width',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
-const LAST_UPDATED = '2026-11-25'
 const faq: FaqItem[] = [
   {
     question: 'How do I merge two columns in LaTeX?',
@@ -131,7 +131,7 @@ export default async function LearnGuidePage() {
         title={page.title}
         description={page.description}
         datePublished="2026-10-18"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['tables']}
         faq={faq}
       />
       <div className="container">

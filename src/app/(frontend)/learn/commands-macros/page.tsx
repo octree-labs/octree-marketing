@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -22,7 +23,6 @@ const page = {
 const breadcrumbSchema = generateBreadcrumbSchema(
   getLearnBreadcrumbs('LaTeX Commands and Macros', page.slug),
 )
-const LAST_UPDATED = '2026-12-07'
 const faq: FaqItem[] = [
   {
     question: 'How do I define a new command in LaTeX?',
@@ -140,7 +140,7 @@ export default async function LearnCommandsMacrosPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-11-09"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['commands-macros']}
         faq={faq}
       />
       <div className="container">

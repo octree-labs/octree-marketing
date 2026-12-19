@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Cross-reference in LaTeX: \\label and \\ref for sections, figures, tables and equations, \\eqref, \\pageref, \\autoref, cleveref, varioref, and fixing ?? marks.',
   keywords: 'latex cross reference, cross reference latex, latex ref, latex label, label ref latex, latex reference figure, latex reference table, latex reference section, latex reference equation, latex eqref, latex pageref, latex autoref, autoref, cleveref, latex cref, cref vs autoref, latex varioref, vref, latex nameref, latex question marks instead of reference, latex ?? reference, latex undefined references, label before caption, hyperref link color, colorlinks, latex hyperref ref, latex reference appendix, latex multiply defined labels',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -67,7 +65,7 @@ export default async function LearnCrossReferencingPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['cross-referencing']}
         faq={faq}
       />
       <div className="container">

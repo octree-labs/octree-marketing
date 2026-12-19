@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'APA headings explained: all five APA 7 heading levels with exact formatting, the rules for using them, a worked outline, and the LaTeX (apa7) to match.',
   keywords: 'apa headings, apa heading levels, apa 7 headings, apa headings in latex, apa heading format, apa level 1 heading, apa level 2 heading, apa level 3 heading, apa level 4 heading, apa level 5 heading, apa 7th edition headings, apa subheadings, apa section headings, apa title case, apa introduction heading, apa7 latex class, apa headings latex, titlesec apa',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-10-19'
 
 const faq: FaqItem[] = [
   {
@@ -62,7 +60,7 @@ export default async function ApaHeadingsPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['apa-headings']}
         faq={faq}
       />
       <div className="container">

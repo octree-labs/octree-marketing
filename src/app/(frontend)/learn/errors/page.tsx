@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import Link from 'next/link'
@@ -24,9 +25,6 @@ const page = {
   keywords:
     'latex errors, latex error messages, latex warnings, latex compile error, latex log, undefined control sequence, missing $ inserted, missing right inserted, missing } inserted, runaway argument, file not found latex, environment undefined, overfull hbox, underfull hbox, citation undefined, reference undefined, too many unprocessed floats, emergency stop latex, tex capacity exceeded, misplaced alignment tab character, extra alignment tab, no line here to end, missing item, latex error fix',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -67,7 +65,7 @@ export default function LatexErrorsIndexPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['errors']}
         faq={faq}
       />
       <div className="container">

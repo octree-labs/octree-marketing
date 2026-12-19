@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -23,9 +24,6 @@ const page = {
   description: 'pgfplots tutorial: the preamble and compat=1.18, line plots from coordinates and CSV files, function plots, bar charts, legends, and common errors.',
   keywords: 'pgfplots, pgfplots tutorial, pgfplots examples, latex pgfplots, pgfplots csv, pgfplots table, pgfplots bar chart, pgfplots legend, pgfplots axis labels, pgfplots function plot, pgfplots compat, pgfplotsset compat, pgfplots dimension too large, pgfplots multiple plots, pgfplots scatter plot, pgfplots 3d, pgfplots log axis, pgfplots error bars, latex plot, latex graph, latex chart',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -66,7 +64,7 @@ export default async function LearnPgfplotsPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['pgfplots']}
         faq={faq}
       />
       <div className="container">

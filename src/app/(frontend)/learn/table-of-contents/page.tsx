@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -22,9 +23,6 @@ const page = {
   keywords:
     'table of contents, table of contents example, latex table of contents, table of contents latex, table of contents in latex, toc latex, latex toc depth, titletoc, \\tableofcontents, latex tableofcontents, latex toc, tocdepth, latex tocdepth, secnumdepth, addcontentsline, latex unnumbered section in table of contents, tocloft, latex table of contents dots, hyperref table of contents, clickable table of contents latex, contentsname, latex list of figures, listoffigures, listoftables, tocbibind, beamer table of contents, beamer outline currentsection, latex table of contents not showing',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-12-07'
 
 const faq: FaqItem[] = [
   {
@@ -71,7 +69,7 @@ export default async function TableOfContentsPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-11-09"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['table-of-contents']}
         faq={faq}
       />
       <div className="container">

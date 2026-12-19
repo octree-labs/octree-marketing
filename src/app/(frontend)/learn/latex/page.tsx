@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Learn LaTeX step by step: a LaTeX tutorial for beginners with a first compilable document, what to install, a learning path, math, tables and figures.',
   keywords: 'latex tutorial, tutorial latex, learn latex, latex for beginners, how to use latex, latex basics, latex beginner guide, how to write latex, latex first document, latex preamble, latex document class, latex packages, latex online editor, latex vs word, bibtex tutorial, latex figures, latex tables, latex math, latex errors, overleaf alternative',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const APP_URL = 'https://app.useoctree.com/?utm_source=www&utm_medium=learn&utm_campaign=learn-latex'
 
@@ -74,7 +72,7 @@ export default async function LearnLatexPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['latex']}
         faq={faq}
       />
       <div className="container">

@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Show code in LaTeX with listings, minted or verbatim. Test file imports, highlighting and line numbers; diagnose minted versions without blindly enabling shell escape.',
   keywords: 'coding in latex, latex listing, listing latex, latex lstlisting, lstlisting python, latex code block, latex code listing, latex source code, latex lstset, lstinputlisting, latex minted, minted shell-escape, latex verbatim, latex verb, lstinline, latex syntax highlighting, latex code style, latex python code, listings package, couldn\'t load requested language, listings utf8, listings extendedchars',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-12-10'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function LearnCodeListingsPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['code-listings']}
         datePublished="2026-11-09"
         faq={faq}
       />

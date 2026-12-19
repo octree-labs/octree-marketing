@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -23,9 +24,6 @@ const page = {
   description: 'Draw a LaTeX horizontal line with rule, hrule or hrulefill. Fix list widths, table rules and dividers stranded at page breaks.',
   keywords: 'horizontal line latex, latex horizontal line, horizontal line in latex, horizontal line in text latex, latex horizontal line in text, latex line in text, latex noindent rule, latex rule linewidth, latex horizontal rule, latex hrule, latex rule, latex hrulefill, latex line across page, latex draw line, latex dashed line, latex colored line, latex hline, booktabs toprule midrule bottomrule, latex signature line, latex headrulewidth, misplaced noalign, latex vertical line',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-12-01'
 
 const faq: FaqItem[] = [
   {
@@ -57,7 +55,7 @@ export default async function LaTeXHorizontalLinesPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-10-17"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['horizontal-lines']}
         faq={faq}
       />
       <div className="container">

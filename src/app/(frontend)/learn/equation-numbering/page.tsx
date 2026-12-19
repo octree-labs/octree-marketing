@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -59,9 +60,6 @@ const faq: FaqItem[] = [
   },
 ]
 
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-13'
-
 export default async function LaTeXEquationNumberingPage() {
   return (
     <div className="pt-24 pb-24">
@@ -73,7 +71,7 @@ export default async function LaTeXEquationNumberingPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['equation-numbering']}
         faq={faq}
       />
       <div className="container">

@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -23,9 +24,6 @@ const page = {
   description: 'Set LaTeX page numbers, roman front matter and fancyhdr footers. Fix hidden numbers and duplicate hyperref page destinations.',
   keywords: 'page numbering latex, page number latex, latex page numbering, latex page number, page numbers in latex, latex page number position, latex page number bottom right, latex roman numerals page numbers, latex start page number, latex remove page number, latex no page number first page, latex page number position, fancyhdr page number, latex page x of y, latex pagenumbering, latex setcounter page, latex frontmatter mainmatter, beamer frame number, latex thispagestyle empty',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-12-01'
 
 const faq: FaqItem[] = [
   {
@@ -57,7 +55,7 @@ export default async function LaTeXPageNumberingPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-10-17"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['page-numbering']}
         faq={faq}
       />
       <div className="container">

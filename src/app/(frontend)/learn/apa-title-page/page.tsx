@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'How to format an APA 7 title page: exact elements and order for student and professional papers, fonts, margins, spacing, running head rules, two full examples, and complete LaTeX (apa7), Word, and Google Docs instructions.',
   keywords: 'apa title page format, apa format title page, apa title page example, apa 7 title page, apa cover page, apa title page latex, apa 7th edition title page, apa student title page, apa professional title page, apa running head, apa7 latex class, apa title page word, apa title page google docs',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-10-17'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function ApaTitlePagePage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['apa-title-page']}
         faq={faq}
       />
       <div className="container">

@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Fonts in LaTeX: serif, sans serif and monospace families, \\textsf and \\sffamily, font packages like newtx and libertine, fontspec with XeLaTeX, and fixes.',
   keywords: 'fonts latex, fonts in latex, latex fonts, latex font, sans serif latex, latex sans serif, latex sans serif font, textsf, sffamily, rmfamily, ttfamily, familydefault sfdefault, latex change font, latex font packages, lmodern, helvet, times new roman latex, newtx, mathptmx, libertine, palatino latex, fontspec, setmainfont, xelatex font, lualatex font, latex font encoding, t1 fontenc, ot1, fontfamily selectfont, latex font not found',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function LearnFontsPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['fonts']}
         faq={faq}
       />
       <div className="container">

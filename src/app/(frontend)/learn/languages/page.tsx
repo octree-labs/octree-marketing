@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'LaTeX in any language: babel for pdfLaTeX, polyglossia for XeLaTeX, Spanish, French, German, Arabic and Hebrew, Chinese and Japanese, Russian, Greek.',
   keywords: 'latex languages, latex language, language latex, babel latex, latex babel, polyglossia, latex polyglossia, latex spanish, latex in spanish, spanish latex, babel spanish, latex arabic, arabic latex, latex arabic text, latex hebrew, latex right to left, latex rtl, latex french, latex german, latex chinese, xecjk, ctex, cjkutf8, latex japanese, latex russian, t2a fontenc, latex greek, lgr, selectlanguage, foreignlanguage, otherlanguage, latex hyphenation language, unknown option babel, babel es-tabla, multilingual latex',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function LearnLanguagesPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['languages']}
         faq={faq}
       />
       <div className="container">

@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -26,9 +27,6 @@ const page = {
   keywords:
     'framebox latex, latex frame box, latex framebox, empty box latex, blank box latex, latex fbox, fbox latex, latex box around text, latex boxed text, latex checkbox, latex empty checkbox, latex square box, fboxsep, fboxrule, latex boxed equation, latex parbox frame, latex minipage frame, fcolorbox, latex form fields',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-10-20'
 
 const faq: FaqItem[] = [
   {
@@ -69,7 +67,7 @@ export default async function FrameboxPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['framebox']}
         faq={faq}
       />
       <div className="container">

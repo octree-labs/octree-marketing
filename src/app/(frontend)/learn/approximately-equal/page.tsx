@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -26,9 +27,6 @@ const page = {
   keywords:
     'approximate symbol, approximately equal symbol, approximately symbol, approx symbol, almost equal to symbol, approximately equal sign, approximate sign, latex approximately equal, latex approx, ≈ symbol, how to type approximately equal symbol, approximately equal alt code, approx symbol mac, approximately equal html, asymp, u+2248, approx vs tilde, \\approx, \\sim, \\simeq, \\cong, not approximately equal, \\not\\approx, \\thickapprox, \\approxeq, \\lesssim',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -74,7 +72,7 @@ export default async function ApproximatelyEqualPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['approximately-equal']}
         faq={faq}
       />
       <div className="container">
