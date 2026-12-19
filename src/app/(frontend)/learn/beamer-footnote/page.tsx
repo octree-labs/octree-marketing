@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -26,9 +27,6 @@ const page = {
   keywords:
     'beamer footnote, footnote in beamer, footnote beamer, latex beamer footnote, beamer footnote without number, beamer footnote size, beamer footnote citation, beamer cite footnote, beamer footnote not showing, beamer footnote title page, beamer footnote columns, footnote frame beamer, beamer footnote pause, beamer footnote onslide, beamer footcite, beamer reset footnote counter, beamer footnote rule',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-10-23'
 
 const faq: FaqItem[] = [
   {
@@ -74,7 +72,7 @@ export default async function BeamerFootnotePage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['beamer-footnote']}
         faq={faq}
       />
       <div className="container">

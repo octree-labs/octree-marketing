@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -23,9 +24,6 @@ const page = {
   description: 'Beamer LaTeX tutorial: a minimal deck, frames, themes and color themes, \\pause and \\only overlays, columns, blocks, title page, handouts, notes and errors.',
   keywords: 'beamer, beamer latex, latex beamer, latex frame, latex frames, beamer frame, beamer presentation, latex presentation, latex slides, beamer themes, beamer color themes, usetheme madrid, beamer pause, beamer only, beamer onslide, beamer overlays, beamer columns, beamer block, beamer title page, beamer handout, beamer notes, beamer allowframebreaks, beamer fragile, beamer verbatim, beamer tutorial',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-12-10'
 
 const faq: FaqItem[] = [
   {
@@ -71,7 +69,7 @@ export default async function LearnBeamerPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['beamer']}
         datePublished="2026-11-09"
         faq={faq}
       />

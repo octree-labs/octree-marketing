@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Fractions in LaTeX: \\frac, \\dfrac and \\tfrac sizes, nested and continued fractions, \\binom, fractions without a line, \\sfrac in text, and common errors.',
   keywords: 'latex fraction, fraction latex, latex frac, frac latex, how to write fractions in latex, latex dfrac, latex tfrac, dfrac vs frac, latex binomial, latex binom, binomial coefficient latex, latex choose, latex n choose k, latex fraction without line, latex genfrac, latex atop, latex nested fractions, latex continued fraction, latex cfrac, latex fraction in text, latex sfrac, xfrac, nicefrac, latex slanted fraction, latex one half, textonehalf, latex big fraction, latex partial derivative fraction, latex fraction size',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -67,7 +65,7 @@ export default async function LearnFractionsBinomialsPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['fractions-binomials']}
         faq={faq}
       />
       <div className="container">

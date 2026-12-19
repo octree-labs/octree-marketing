@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -22,8 +23,6 @@ const page = {
   keywords:
     'latex superscript, latex subscript, textsuperscript, textsubscript, exponent grouping, prescript, squared and cubed units, double superscript error',
 }
-
-const LAST_UPDATED = '2026-12-04'
 
 const faq: FaqItem[] = [
   {
@@ -60,7 +59,7 @@ export default function LearnPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-02-24"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['subscripts-superscripts']}
         faq={faq}
       />
       <div className="container">

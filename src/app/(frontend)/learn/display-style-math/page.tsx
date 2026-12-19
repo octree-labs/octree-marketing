@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Display style in LaTeX: inline vs display math, $$ vs \\[ \\] vs equation, \\displaystyle and \\textstyle, \\limits for inline sums and the common mistakes.',
   keywords: 'latex displaystyle, displaystyle latex, displaystyle, latex textstyle, latex scriptstyle, scriptscriptstyle, latex display math, latex inline math, inline vs display math latex, latex $$ vs \\[, double dollar latex, latex equation vs \\[, latex display mode, latex sum limits inline, latex limits, latex nolimits, latex sum below, latex integral limits inline, latex big fraction inline, latex math styles, latex everymath displaystyle, mathchoice, latex math mode size',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -67,7 +65,7 @@ export default async function LearnDisplayStyleMathPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['display-style-math']}
         faq={faq}
       />
       <div className="container">

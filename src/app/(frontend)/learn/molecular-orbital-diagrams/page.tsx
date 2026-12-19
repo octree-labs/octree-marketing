@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -26,9 +27,6 @@ const page = {
   keywords:
     'molecular orbital diagrams, molecular orbital diagram, molecular diagram, mo diagram, molecular orbital diagram latex, modiagram, molecular orbital diagram latex, o2 molecular orbital diagram, n2 molecular orbital diagram, h2 molecular orbital diagram, co molecular orbital diagram, modiagram package, bond order, bonding antibonding orbitals, tikz mo diagram, chemfig lewis structure, mhchem, latex chemistry',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -74,7 +72,7 @@ export default async function MolecularOrbitalDiagramsPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['molecular-orbital-diagrams']}
         faq={faq}
       />
       <div className="container">

@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'How to cite a book in MLA 9: Works Cited pattern, examples for several authors, edited, translated, e-book and no-author books, in-text forms, and LaTeX.',
   keywords: 'mla book citation, how to cite a book in mla, mla citation book, mla works cited book, mla book citation example, mla edited book citation, mla chapter citation, mla translated book, mla ebook citation, mla book with two authors, mla et al works cited, mla 9th edition book citation, hanging indent mla, mla citation latex, biblatex mla, bibtex book mla, works cited latex',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-10-19'
 
 const faq: FaqItem[] = [
   {
@@ -62,7 +60,7 @@ export default async function MlaBookCitationPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['mla-book-citation']}
         faq={faq}
       />
       <div className="container">

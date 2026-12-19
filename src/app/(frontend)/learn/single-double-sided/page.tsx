@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Double-sided LaTeX documents: oneside vs twoside, inner and outer margins, binding offset, openright and \\cleardoublepage, alternating headers and theses.',
   keywords: 'latex twoside, twoside latex, latex oneside, oneside vs twoside, latex double sided, latex double-sided printing, latex single sided, latex openright, latex openany, cleardoublepage, latex blank page before chapter, latex remove blank pages, emptypage, latex binding offset, bindingoffset geometry, latex inner outer margin, latex mirror margins, latex alternating headers, fancyhdr LE RO, latex even odd pages, latex recto verso, latex thesis printing, latex book class twoside, latex report twoside, flushbottom raggedbottom, latex marginpar outer margin',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -67,7 +65,7 @@ export default async function LearnSingleDoubleSidedPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['single-double-sided']}
         faq={faq}
       />
       <div className="container">

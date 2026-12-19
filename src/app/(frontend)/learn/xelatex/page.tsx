@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -23,9 +24,6 @@ const page = {
   description: 'XeLaTeX vs pdfLaTeX vs LuaLaTeX, system fonts with fontspec and \\setmainfont, Unicode input, polyglossia for RTL languages, xeCJK and common errors.',
   keywords: 'xelatex, xelatex vs pdflatex, xelatex vs lualatex, pdflatex vs xelatex, xelatex fontspec, fontspec, setmainfont, xelatex times new roman, xelatex system fonts, xelatex unicode, xelatex polyglossia, xelatex arabic, xelatex hebrew, xelatex right to left, xecjk, xelatex chinese, xelatex japanese, unicode-math, latexmk xelatex, xelatex synctex, fontspec requires xetex or luatex, fontspec font cannot be found, xelatex missing character, xelatex inputenc',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -71,7 +69,7 @@ export default async function LearnXelatexPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['xelatex']}
         faq={faq}
       />
       <div className="container">

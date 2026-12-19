@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -23,9 +24,6 @@ const page = {
   description: 'Create LaTeX hyperlinks with hyperref, href and url. Handle URL characters, PDF bookmarks, moving arguments and clickable references.',
   keywords: 'links latex, latex links, link latex, latex link, how to add link in latex, latex hyperlink, hyperref latex, latex url, latex link, latex href, latex clickable link, latex hyperlink color, latex remove link box, latex link to section, latex email link, hidelinks, colorlinks, hypersetup, latex autoref, latex nameref, latex break long url',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-12-01'
 
 const faq: FaqItem[] = [
   {
@@ -57,7 +55,7 @@ export default async function LaTeXHyperlinksPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-10-17"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['hyperlinks']}
         faq={faq}
       />
       <div className="container">

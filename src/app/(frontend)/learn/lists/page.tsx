@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -22,9 +23,6 @@ const page = {
   keywords:
     "bullet points in latex, latex bullet points, latex list, latex itemize, latex enumerate, latex numbered list, latex number list, numbered list latex, numbering latex, numbers in latex, latex enumerate start number, latex enumerate resume, latex nested numbering, latex setcounter enumi, latex description list, latex enumerate letters, enumerate with letters latex, latex lettered list, latex custom bullets, latex nested list, enumitem latex, latex list spacing, latex inline list, latex bullet symbol, latex checkmark bullet, latex change bullet style, latex resume list numbering, latex beamer itemize, something's wrong perhaps a missing item, too deeply nested latex, latex itemize enumerate description, latex star bullet, latex list indentation, latex leftmargin, latex multicolumn list",
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-12-07'
 
 const faq: FaqItem[] = [
   {
@@ -86,7 +84,7 @@ export default async function LaTeXListsPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-11-09"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['lists']}
         faq={faq}
       />
       <div className="container">

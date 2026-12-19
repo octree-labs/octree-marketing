@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 import Link from 'next/link'
 import React from 'react'
@@ -117,7 +118,7 @@ export default async function LearnPage() {
         title={page.title}
         description={page.description}
         datePublished={LAST_UPDATED}
-        dateModified="2026-12-01"
+        dateModified={learnModified['best-ai-latex-editors']}
         faq={faq}
       />
       <div className="container">

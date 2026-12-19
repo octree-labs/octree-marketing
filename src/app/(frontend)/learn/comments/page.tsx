@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -20,7 +21,6 @@ const page = {
     'latex comments, latex multiline comment, latex block comment, latex comment out, latex percent sign',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs('LaTeX Comments', page.slug))
-const LAST_UPDATED = '2026-11-16'
 const faq: FaqItem[] = [
   {
     question: 'How do I comment out multiple lines in LaTeX?',
@@ -121,7 +121,7 @@ export default async function LaTeXCommentsPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-10-17"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['comments']}
         faq={faq}
       />
       <div className="container">

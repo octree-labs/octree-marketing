@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -26,9 +27,6 @@ const page = {
   keywords:
     'log latex, logarithm latex, logarithms in latex, latex log base, latex log2, latex log, latex ln, latex exp, logarithms in latex, latex argmax, latex argmin, latex floor, latex ceiling, latex absolute value, absolute value bars latex, latex norm, latex sin cos, latex limit, latex function notation, DeclareMathOperator, operatorname, DeclarePairedDelimiter, lvert rvert, lfloor rfloor, latex piecewise function, latex mapsto',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -74,7 +72,7 @@ export default async function LaTeXMathFunctionsPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['math-functions']}
         faq={faq}
       />
       <div className="container">

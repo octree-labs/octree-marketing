@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 import Link from 'next/link'
@@ -19,7 +20,6 @@ const page = {
     'latex two columns, latex twocolumn, latex multicol, latex multicolumn, latex columnbreak',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
-const LAST_UPDATED = '2026-11-22'
 const faq: FaqItem[] = [
   {
     question: 'How do I make a LaTeX document two columns?',
@@ -119,7 +119,7 @@ export default async function LearnGuidePage() {
         title={page.title}
         description={page.description}
         datePublished="2026-11-09"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['multiple-columns']}
         faq={faq}
       />
       <div className="container">

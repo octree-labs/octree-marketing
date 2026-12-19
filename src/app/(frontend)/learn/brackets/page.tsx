@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 import Link from 'next/link'
@@ -19,7 +20,6 @@ const page = {
     'latex brackets, latex curly braces, latex angle brackets, latex left right, latex parentheses',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
-const LAST_UPDATED = '2026-11-28'
 const faq: FaqItem[] = [
   {
     question: 'How do I write curly brackets in LaTeX?',
@@ -121,7 +121,7 @@ export default async function LearnGuidePage() {
         title={page.title}
         description={page.description}
         datePublished="2026-10-18"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['brackets']}
         faq={faq}
       />
       <div className="container">

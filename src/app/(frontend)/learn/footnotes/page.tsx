@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -22,9 +23,6 @@ const page = {
   description: 'Add LaTeX footnotes and table notes. Keep mark/text pairs together, understand minipage counters, and check PDF link destinations.',
   keywords: 'latex footnote, footnote in latex, latex footnote table, footnote in table latex, latex footnote symbol, latex footnote without number, footnote size latex, latex footnotemark, latex footnotetext, threeparttable, footmisc, latex thanks footnote',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-12-01'
 
 const faq: FaqItem[] = [
   {
@@ -61,7 +59,7 @@ export default async function LaTeXFootnotesPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-10-17"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['footnotes']}
         faq={faq}
       />
       <div className="container">

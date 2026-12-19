@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 import Link from 'next/link'
@@ -18,7 +19,6 @@ const page = {
   keywords: 'latex underbrace, latex underbrace with text, latex overbrace, latex brace label',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
-const LAST_UPDATED = '2026-11-22'
 const faq: FaqItem[] = [
   {
     question: 'How do I add text below an underbrace?',
@@ -118,7 +118,7 @@ export default async function LearnGuidePage() {
         title={page.title}
         description={page.description}
         datePublished="2026-11-09"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['underbrace-overbrace']}
         faq={faq}
       />
       <div className="container">

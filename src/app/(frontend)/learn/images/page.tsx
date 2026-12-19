@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Figures in LaTeX: \\includegraphics with width and scale, the figure environment, [htbp] and [H] placement, captions, \\label and \\ref, wrapfig and errors.',
   keywords: 'figures in latex, figure in latex, latex figure, latex includegraphics, includegraphics, latex image, latex insert image, figures reference, figure ref, latex figure ref, latex ref figure, latex autoref, latex caption, latex figure placement, latex figure htbp, latex figure H, latex float, latex centering figure, latex figure width, graphicspath, wrapfig, wrapfigure, list of figures, too many unprocessed floats, latex file not found image',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function LearnImagesPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['images']}
         faq={faq}
       />
       <div className="container">

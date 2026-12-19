@@ -1,3 +1,4 @@
+import { errorReferenceModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import Link from 'next/link'
@@ -21,9 +22,6 @@ import { learnMetadata } from '@/utilities/learnMetadata'
 export const dynamic = 'force-static'
 export const dynamicParams = false
 export const revalidate = 3600
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 type Args = {
   params: Promise<{ slug: string }>
@@ -64,7 +62,7 @@ export default async function LatexErrorPage({ params }: Args) {
         slug={`errors/${entry.slug}`}
         title={entry.title}
         description={stripCodeMarkup(entry.description)}
-        dateModified={LAST_UPDATED}
+        dateModified={errorReferenceModified}
         faq={faq}
       />
       <div className="container">

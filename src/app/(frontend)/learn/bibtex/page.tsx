@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'BibTeX in LaTeX: write a .bib file, cite with \\cite, pick a \\bibliographystyle, compile in order, natbib vs biblatex, and citation errors.',
   keywords: 'bibtex, bibtex latex, latex bibtex, bibliography management with bibtex, bibtex bibliography, latex bibliography, bib file, .bib file, bibtex entry types, bibtex article, bibtex book, bibtex inproceedings, bibtex misc, bibtex website, latex cite, bibliographystyle, latex bibliography styles, plain unsrt alpha abbrv, ieeetr, natbib, citep citet, biblatex vs bibtex, natbib vs biblatex, biber, latex bibtex order, citation undefined latex, empty thebibliography, i found no bibdata command, bibtex capital letters, nocite, references latex',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-12-10'
 
 const faq: FaqItem[] = [
   {
@@ -67,7 +65,7 @@ export default async function LearnBibtexPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['bibtex']}
         datePublished="2026-11-09"
         faq={faq}
       />

@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -25,9 +26,6 @@ const page = {
     'The Greek alphabet: all 24 letters with uppercase and lowercase symbols, names, pronunciation and uses, plus beta, epsilon, theta and pi with Unicode.',
   keywords: 'greek alphabet, beta symbol, symbol of epsilon, epsilon symbol, theta symbol, lambda symbol, mu symbol, pi symbol, rho symbol, tau symbol, chi symbol, psi symbol, greek letter symbols, greek alphabet in order, greek letters, greek alphabet symbols, greek alphabet lowercase, greek alphabet uppercase, greek letters in order, how many letters in the greek alphabet, greek alphabet pronunciation, greek letters unicode, alpha beta gamma delta, last letter of greek alphabet',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -73,7 +71,7 @@ export default async function GreekAlphabetPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['greek-alphabet']}
         faq={faq}
       />
       <div className="container">

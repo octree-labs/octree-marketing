@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -23,9 +24,6 @@ const page = {
   description: 'Change LaTeX font size with class options, tiny to Huge and fontsize. Test paragraph grouping, baseline spacing and scalable fonts.',
   keywords: 'latex font size, font size latex, text size latex, latex text size, size latex font, latex font size commands, latex change font size, latex tiny, latex huge, latex large, latex small, latex normalsize, latex fontsize selectfont, fontsize latex, latex 12pt, latex 14pt, extsizes, extarticle, scrartcl fontsize, latex caption font size, latex footnote size, latex section font size, latex math font size, beamer font size, relsize, latex font shape not available',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-12-01'
 
 /** The ten size commands: point size and baseline skip at 10pt, 11pt and 12pt. */
 const sizes: { cmd: string; pt10: string; pt11: string; pt12: string; render: number }[] = [
@@ -71,7 +69,7 @@ export default async function LaTeXFontSizePage() {
         title={page.title}
         description={page.description}
         datePublished="2026-10-17"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['font-size']}
         faq={faq}
       />
       <div className="container">

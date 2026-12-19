@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -20,7 +21,6 @@ const page = {
     'latex quotation marks, quotes in latex, latex double quotes, latex single quotes, latex block quote, csquotes, enquote, quotation',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
-const LAST_UPDATED = '2026-11-19'
 const faq: FaqItem[] = [
   {
     question: 'How do I type double quotation marks in LaTeX?',
@@ -119,7 +119,7 @@ export default async function LearnPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-10-17"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['quotes']}
         faq={faq}
       />
       <div className="container">

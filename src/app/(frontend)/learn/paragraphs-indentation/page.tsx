@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 import Link from 'next/link'
@@ -19,7 +20,6 @@ const page = {
     'latex noindent, latex indentation, latex parindent, latex parskip, latex hanging indent',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
-const LAST_UPDATED = '2026-11-22'
 const faq: FaqItem[] = [
   {
     question: 'How do I remove indentation from one paragraph?',
@@ -119,7 +119,7 @@ export default async function LearnGuidePage() {
         title={page.title}
         description={page.description}
         datePublished="2026-11-09"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['paragraphs-indentation']}
         faq={faq}
       />
       <div className="container">

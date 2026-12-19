@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Line break commands in LaTeX compared: \\\\ vs \\newline vs \\linebreak, \\par, \\vspace and \\bigskip, \\hspace and \\hfill, \\newpage vs \\clearpage, and the errors.',
   keywords: 'latex line break, latex new line, new line latex, line break latex, latex newline, latex \\\\, latex linebreak, newline vs linebreak, latex blank line, latex empty line, latex vspace, latex hspace, latex hfill, latex vfill, latex paragraph break, latex new paragraph, latex par, latex bigskip, latex medskip, latex horizontal line in text, latex hrulefill, there\'s no line here to end, latex underfull hbox, latex non-breaking space, latex space between words, latex new page, latex pagebreak, latex clearpage',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -67,7 +65,7 @@ export default async function LearnLineBreaksBlankSpacesPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['line-breaks-blank-spaces']}
         faq={faq}
       />
       <div className="container">

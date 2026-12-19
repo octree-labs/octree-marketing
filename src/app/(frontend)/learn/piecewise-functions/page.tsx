@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -23,9 +24,6 @@ const page = {
   description: 'Write piecewise functions in LaTeX with \\begin{cases} (amsmath): \\text{if} conditions, dcases for full-size fractions, right braces, numbering and fixes.',
   keywords: 'piecewise functions latex, piecewise function latex, latex piecewise function, latex piecewise, cases latex, latex cases, begin cases, latex cases environment, dcases, mathtools dcases, rcases, latex right brace cases, latex if otherwise, piecewise defined function latex, numcases, latex absolute value piecewise, latex left brace multiple lines, missing right inserted',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-28'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function LearnPiecewiseFunctionsPage() {
         title={page.title}
         description={page.description}
         datePublished="2026-11-09"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['piecewise-functions']}
         faq={faq}
       />
       <div className="container">

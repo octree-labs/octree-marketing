@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Derivative rules with LaTeX source: power, product, quotient and chain, a table of trig derivatives, the six inverse trig derivatives and worked examples.',
   keywords: 'derivative rules, trig derivatives, inverse trig derivatives, derivative of arcsin, derivative of arccos, derivative of arctan, derivative of arcsec, derivative of arccsc, derivative of arccot, power rule, product rule, quotient rule, chain rule, derivative of sin, derivative of cos, derivative of tan, derivative of sec, derivative of ln x, derivative of e^x, derivative of a^x, derivative table, differentiation rules, derivative latex, frac d dx latex, physics package dv',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-10-19'
 
 const faq: FaqItem[] = [
   {
@@ -62,7 +60,7 @@ export default async function DerivativeRulesPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['derivative-rules']}
         faq={faq}
       />
       <div className="container">

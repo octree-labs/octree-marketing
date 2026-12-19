@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 import Link from 'next/link'
@@ -19,7 +20,6 @@ const page = {
     'latex bibliography, bibliography examples, latex references example, annotated bibliography latex, reference list example',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
-const LAST_UPDATED = '2026-11-25'
 const faq: FaqItem[] = [
   {
     question: 'What is the simplest LaTeX bibliography example?',
@@ -109,7 +109,7 @@ export default async function LearnGuidePage() {
         title={page.title}
         description={page.description}
         datePublished="2026-10-20"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['bibliography-examples']}
         faq={faq}
       />
       <div className="container">

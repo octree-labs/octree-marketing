@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'Align text in LaTeX: \\centering vs center, flushleft and flushright, \\raggedright, ragged2e, alignment in table cells, left-aligned equations and fixes.',
   keywords: 'latex align text, latex center text, center text latex, latex centering, centering latex, latex center, latex flushleft, latex flushright, latex align left, latex align right, latex right align text, latex raggedright, latex raggedleft, ragged2e, latex justify text, latex justify, latex justifying, latex center table, latex center figure, latex center image, latex align table cell, latex center column, latex center vertically, latex align equation left, fleqn, latex center environment, centering vs center',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function LearnTextAlignmentPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['text-alignment']}
         faq={faq}
       />
       <div className="container">

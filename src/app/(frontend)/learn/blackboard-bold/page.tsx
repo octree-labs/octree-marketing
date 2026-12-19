@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -25,9 +26,6 @@ const page = {
   keywords:
     'latex blackboard bold, blackboard bold latex, blackboard bold in latex, double struck latex, latex number sets, undefined control sequence mathbb, mathbb, mathbb latex, latex real numbers symbol, latex natural numbers, latex integers symbol, latex rational numbers, latex complex numbers symbol, double struck latex, mathbb lowercase, mathbb 1, indicator function latex, mathds, bbm latex, bbold, unicode-math symbb, amssymb mathbb, mathbb allowed only in math mode',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -73,7 +71,7 @@ export default async function BlackboardBoldPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['blackboard-bold']}
         faq={faq}
       />
       <div className="container">

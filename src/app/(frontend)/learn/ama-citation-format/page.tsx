@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'AMA citation format: superscript in-text citations, numbered reference list rules, journal, book and website examples, and AMA citations in LaTeX.',
   keywords: 'ama citation, ama citation format, ama citation example, ama reference format, ama citation latex, ama style, ama in-text citation, ama reference list, ama manual of style 11th edition, ama journal article citation, ama book citation, ama website citation, superscript citations, biblatex ama, vancouver bst natbib, jama citation style, ama vs apa, ama vs vancouver',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-10-19'
 
 const faq: FaqItem[] = [
   {
@@ -62,7 +60,7 @@ export default async function AmaCitationFormatPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['ama-citation-format']}
         faq={faq}
       />
       <div className="container">

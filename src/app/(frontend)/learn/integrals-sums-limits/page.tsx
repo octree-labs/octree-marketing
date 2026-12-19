@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
 import Link from 'next/link'
@@ -19,7 +20,6 @@ const page = {
     'latex sum, latex integral, latex limits, latex summation, latex substack, latex partial derivative',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
-const LAST_UPDATED = '2026-11-28'
 const faq: FaqItem[] = [
   {
     question: 'How do I write the sum symbol in LaTeX?',
@@ -122,7 +122,7 @@ export default async function LearnGuidePage() {
         title={page.title}
         description={page.description}
         datePublished="2026-02-24"
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['integrals-sums-limits']}
         faq={faq}
       />
       <div className="container">

@@ -1,3 +1,4 @@
+import { learnModified } from '@/data/learn-modified'
 import type { Metadata } from 'next/types'
 
 import { learnMetadata, type FaqItem } from '@/utilities/learnMetadata'
@@ -24,9 +25,6 @@ const page = {
   description: 'How to draw in LaTeX with TikZ: rectangles, circles, lines, a number line with ticks, nodes and arrows, flowcharts, \\tikzset vs \\tikzstyle and errors.',
   keywords: 'tikz, tikz latex, latex tikz, how to draw in latex, draw in latex, diagrams in latex, latex diagrams, rectangle latex, latex rectangle, tikz rectangle, tikz circle, tikz line, number line latex, latex number line, tikz number line, tikzstyle latex, tikzstyle, tikzset, tikz style, tikz nodes, tikz arrows, arrows.meta, tikz positioning, tikz libraries, tikz flowchart, tikz tree, tikz tutorial, tikz examples, learn tikz, latex graphics',
 }
-
-/** Last content update, used for dateModified in the article schema. */
-const LAST_UPDATED = '2026-11-09'
 
 const faq: FaqItem[] = [
   {
@@ -72,7 +70,7 @@ export default async function LearnTikzPage() {
         slug={page.slug}
         title={page.title}
         description={page.description}
-        dateModified={LAST_UPDATED}
+        dateModified={learnModified['tikz']}
         faq={faq}
       />
       <div className="container">
