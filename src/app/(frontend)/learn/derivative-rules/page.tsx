@@ -21,9 +21,9 @@ const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs)
 const page = {
   slug: 'derivative-rules',
   title: 'Derivative Rules: Power, Product, Quotient, Chain, Trig and Inverse Trig Derivatives',
-  seoTitle: 'Derivative Rules: Trig, Inverse Trig + LaTeX',
-  description: 'Derivative rules with LaTeX source: power, product, quotient and chain, a table of trig derivatives, the six inverse trig derivatives and worked examples.',
-  keywords: 'derivative rules, trig derivatives, inverse trig derivatives, derivative of arcsin, derivative of arccos, derivative of arctan, derivative of arcsec, derivative of arccsc, derivative of arccot, power rule, product rule, quotient rule, chain rule, derivative of sin, derivative of cos, derivative of tan, derivative of sec, derivative of ln x, derivative of e^x, derivative of a^x, derivative table, differentiation rules, derivative latex, frac d dx latex, physics package dv',
+  seoTitle: 'Derivative Rules: Trig Derivatives, Inverse Trig + LaTeX',
+  description: 'Derivative rules with LaTeX source: power, product, quotient and chain, trig derivatives, inverse trig derivatives, and writing a derivative in LaTeX.',
+  keywords: 'derivative rules, derivation rules, trig derivatives, trig derivative rules, derivative trig rules, trig differentiation rules, latex derivative, derivative in latex, derivative latex, how to write derivative in latex, partial derivative latex, inverse trig derivatives, derivative of arcsin, derivative of arccos, derivative of arctan, derivative of arcsec, derivative of arccsc, derivative of arccot, power rule, product rule, quotient rule, chain rule, derivative of sin, derivative of cos, derivative of tan, derivative of sec, derivative of ln x, derivative of e^x, derivative of a^x, derivative table, differentiation rules, derivative latex, frac d dx latex, physics package dv',
 }
 
 const faq: FaqItem[] = [
@@ -43,7 +43,7 @@ const faq: FaqItem[] = [
       'arcsin x → 1/√(1 − x²), arccos x → −1/√(1 − x²), arctan x → 1/(1 + x²), arccot x → −1/(1 + x²), arcsec x → 1/(|x|√(x² − 1)), and arccsc x → −1/(|x|√(x² − 1)). Each co-function is the negative of its partner because arcsin x + arccos x = π/2 (and likewise for the other pairs), so the pair\'s derivatives must sum to zero. The arcsin and arccos ones need |x| < 1, and the arcsec and arccsc ones need |x| > 1.',
   },
   {
-    question: 'How do I write d/dx in LaTeX?',
+    question: 'How do I write a derivative (d/dx) in LaTeX?',
     answer:
       'In math mode, \\frac{d}{dx} gives the Leibniz operator; \\frac{df}{dx} or \\frac{d}{dx} f(x) applies it to a function, and \\frac{d^2 f}{dx^2} is the second derivative. Use \\dfrac for full-size fractions in running text, \\partial for partial derivatives, f\'(x) for Lagrange notation and \\dot{x} for Newton notation. The optional physics package shortens all of this to \\dv{f}{x} and \\pdv{f}{x}.',
   },
@@ -86,12 +86,14 @@ export default async function DerivativeRulesPage() {
           </p>
           <p>
             Nobody evaluates that limit more than a few times in a calculus course. Instead you learn
-            a handful of <strong>derivative rules</strong> that say how differentiation interacts with
-            sums, products, quotients and composition, plus a short table of derivatives of the
-            elementary functions, and every other derivative is assembled from those. This page is
-            that reference: the seven core rules, a table of common and trig derivatives, the six
-            inverse trig derivatives, two worked examples, and the LaTeX source for every formula so
-            you can paste it into your own notes.
+            a handful of <strong>derivative rules</strong> (also called derivation rules or
+            differentiation rules) that say how differentiation interacts with sums, products,
+            quotients and composition, plus a short table of derivatives of the elementary
+            functions, and every other derivative is assembled from those. This page is that
+            reference: the seven core rules, a table of common derivatives, the six trig
+            derivatives, the six inverse trig derivatives, two worked examples, how to write a
+            derivative in LaTeX, and the LaTeX source for every formula so you can paste it into
+            your own notes.
           </p>
 
           {/* ───────────────────────────── Core Rules ───────────────────────────── */}
@@ -198,12 +200,11 @@ export default async function DerivativeRulesPage() {
 \\end{align*}`}</code></pre>
 
           {/* ───────────────────────────── Common Derivatives ───────────────────────────── */}
-          <h2>Table of Common Derivatives and Trig Derivatives</h2>
+          <h2>Table of Common Derivatives</h2>
           <p>
             The rules above tell you how to take things apart; this table tells you what to do with
-            the pieces. Powers, exponentials and logarithms come first, then the six trig
-            derivatives and the two hyperbolic ones. Trig arguments are in radians; the derivatives
-            of sin and cos pick up a factor of &pi;/180 in degrees.
+            the pieces: powers, exponentials, logarithms and the two hyperbolic functions. The six
+            trig derivatives have their own table in the next section.
           </p>
           <table>
             <thead>
@@ -219,14 +220,38 @@ export default async function DerivativeRulesPage() {
               <tr><td><em>a</em><sup><em>x</em></sup> (<em>a</em> &gt; 0)</td><td><em>a</em><sup><em>x</em></sup> ln <em>a</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; a^x = a^x \ln a</code></td></tr>
               <tr><td>ln <em>x</em> (<em>x</em> &gt; 0)</td><td>1 / <em>x</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; \ln x = \frac&#123;1&#125;&#123;x&#125;</code></td></tr>
               <tr><td>log<sub><em>a</em></sub> <em>x</em> (<em>x</em> &gt; 0)</td><td>1 / (<em>x</em> ln <em>a</em>)</td><td><code>\frac&#123;d&#125;&#123;dx&#125; \log_a x = \frac&#123;1&#125;&#123;x \ln a&#125;</code></td></tr>
+              <tr><td>sinh <em>x</em></td><td>cosh <em>x</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; \sinh x = \cosh x</code></td></tr>
+              <tr><td>cosh <em>x</em></td><td>sinh <em>x</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; \cosh x = \sinh x</code></td></tr>
+            </tbody>
+          </table>
+          <p>
+            <em>e</em><sup><em>x</em></sup> is the only exponential that is its own derivative; the
+            ln <em>a</em> in the <em>a</em><sup><em>x</em></sup> row is what you get from writing{' '}
+            <em>a</em><sup><em>x</em></sup> = <em>e</em><sup><em>x</em> ln <em>a</em></sup> and applying the chain rule.
+            Unlike the trig functions below, sinh and cosh swap without any sign change.
+          </p>
+
+          {/* ───────────────────────────── Trig Derivatives ───────────────────────────── */}
+          <h2>Trig Derivatives</h2>
+          <p>
+            The six trig derivatives, with <em>x</em> in radians (in degrees each one picks up a
+            factor of &pi;/180):
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><em>f</em>(<em>x</em>)</th>
+                <th scope="col"><em>f</em>&prime;(<em>x</em>)</th>
+                <th scope="col">LaTeX</th>
+              </tr>
+            </thead>
+            <tbody>
               <tr><td>sin <em>x</em></td><td>cos <em>x</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; \sin x = \cos x</code></td></tr>
               <tr><td>cos <em>x</em></td><td>&minus;sin <em>x</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; \cos x = -\sin x</code></td></tr>
               <tr><td>tan <em>x</em></td><td>sec<sup>2</sup> <em>x</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; \tan x = \sec^2 x</code></td></tr>
               <tr><td>cot <em>x</em></td><td>&minus;csc<sup>2</sup> <em>x</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; \cot x = -\csc^2 x</code></td></tr>
               <tr><td>sec <em>x</em></td><td>sec <em>x</em> tan <em>x</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; \sec x = \sec x \tan x</code></td></tr>
               <tr><td>csc <em>x</em></td><td>&minus;csc <em>x</em> cot <em>x</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; \csc x = -\csc x \cot x</code></td></tr>
-              <tr><td>sinh <em>x</em></td><td>cosh <em>x</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; \sinh x = \cosh x</code></td></tr>
-              <tr><td>cosh <em>x</em></td><td>sinh <em>x</em></td><td><code>\frac&#123;d&#125;&#123;dx&#125; \cosh x = \sinh x</code></td></tr>
             </tbody>
           </table>
           <p>
@@ -240,11 +265,9 @@ export default async function DerivativeRulesPage() {
           </p>
           <p>
             using sin<sup>2</sup> <em>x</em> + cos<sup>2</sup> <em>x</em> = 1 in the numerator. The
-            same computation on 1/cos <em>x</em> gives sec <em>x</em> tan <em>x</em>. Note also that{' '}
-            <em>e</em><sup><em>x</em></sup> is the only exponential that is its own derivative; the
-            ln <em>a</em> in the <em>a</em><sup><em>x</em></sup> row is what you get from writing{' '}
-            <em>a</em><sup><em>x</em></sup> = <em>e</em><sup><em>x</em> ln <em>a</em></sup> and applying the chain rule.
-            Unlike the trig functions, sinh and cosh swap without any sign change.
+            same computation on 1/cos <em>x</em> gives sec <em>x</em> tan <em>x</em>. With the chain
+            rule, d/d<em>x</em> sin(<em>u</em>) = cos(<em>u</em>) <em>u</em>&prime;, so
+            d/d<em>x</em> sin(3<em>x</em>) = 3 cos(3<em>x</em>) and d/d<em>x</em> cos(<em>x</em><sup>2</sup>) = &minus;2<em>x</em> sin(<em>x</em><sup>2</sup>).
           </p>
 
           {/* ───────────────────────────── Inverse Trig ───────────────────────────── */}
@@ -369,10 +392,27 @@ export default async function DerivativeRulesPage() {
           </p>
 
           {/* ───────────────────────────── LaTeX ───────────────────────────── */}
-          <h2>Typesetting Derivatives in LaTeX</h2>
+          <h2>Derivative in LaTeX: \frac&#123;d&#125;&#123;dx&#125;, \partial, f&apos;(x), \dot&#123;x&#125; and \mathrm&#123;d&#125;</h2>
           <p>
-            Every derivative formula on this page is plain <code>amsmath</code>. The pieces you need:
+            A derivative in LaTeX is written in math mode with an ordinary fraction:{' '}
+            <code>\frac&#123;dy&#125;&#123;dx&#125;</code> prints d<em>y</em>/d<em>x</em>. Every
+            derivative formula on this page is plain <code>amsmath</code>, and this document shows
+            each notation once:
           </p>
+          <pre><code>{`\\documentclass{article}
+\\usepackage{amsmath}
+\\newcommand{\\dd}{\\mathrm{d}}   % upright d, if your journal wants it
+\\begin{document}
+\\[
+  \\frac{dy}{dx}, \\quad \\frac{d}{dx} f(x), \\quad \\frac{d^2 y}{dx^2}, \\quad
+  \\frac{\\dd y}{\\dd x}, \\quad
+  \\frac{\\partial f}{\\partial x}, \\quad \\frac{\\partial^2 f}{\\partial x\\,\\partial y}, \\quad
+  f'(x), \\quad f''(x), \\quad f^{(n)}(x), \\quad \\dot{x}, \\quad \\ddot{x}
+\\]
+Inline: $\\frac{dy}{dx}$ is small, $\\dfrac{dy}{dx}$ is full size, and
+$\\left.\\frac{dy}{dx}\\right|_{x=0}$ evaluates it at a point.
+\\end{document}`}</code></pre>
+          <p>The pieces, one by one:</p>
           <ul>
             <li>
               <code>\frac&#123;d&#125;&#123;dx&#125;</code> is the Leibniz operator. Put the function
@@ -527,7 +567,7 @@ Product and chain rule, $f(x) = x^2 \\sin(3x)$:
             (and likewise for the other pairs), so the pair&apos;s derivatives must sum to zero. The
             arcsin and arccos ones need |<em>x</em>| &lt; 1, and the arcsec and arccsc ones need |<em>x</em>| &gt; 1.
           </p>
-          <h3>How do I write d/d<em>x</em> in LaTeX?</h3>
+          <h3>How do I write a derivative (d/d<em>x</em>) in LaTeX?</h3>
           <p>
             In math mode, <code>\frac&#123;d&#125;&#123;dx&#125;</code> gives the Leibniz operator;{' '}
             <code>\frac&#123;df&#125;&#123;dx&#125;</code> or <code>\frac&#123;d&#125;&#123;dx&#125; f(x)</code>{' '}

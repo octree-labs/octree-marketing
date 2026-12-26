@@ -15,18 +15,23 @@ import { LearnSchema } from '@/components/Learn/schema'
 export const dynamic = 'force-static'
 export const revalidate = 3600
 
-const breadcrumbs = getLearnBreadcrumbs('Fractions and Binomials', 'fractions-binomials')
+const breadcrumbs = getLearnBreadcrumbs('LaTeX Fraction', 'fractions-binomials')
 const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs)
 
 const page = {
   slug: 'fractions-binomials',
-  title: 'Fractions and Binomials in LaTeX: \\frac, \\dfrac, \\tfrac and \\binom',
-  seoTitle: 'Fractions in LaTeX: \\frac, \\dfrac, \\tfrac, \\binom',
-  description: 'Fractions in LaTeX: \\frac, \\dfrac and \\tfrac sizes, nested and continued fractions, \\binom, fractions without a line, \\sfrac in text, and common errors.',
-  keywords: 'latex fraction, fraction latex, latex frac, frac latex, how to write fractions in latex, latex dfrac, latex tfrac, dfrac vs frac, latex binomial, latex binom, binomial coefficient latex, latex choose, latex n choose k, latex fraction without line, latex genfrac, latex atop, latex nested fractions, latex continued fraction, latex cfrac, latex fraction in text, latex sfrac, xfrac, nicefrac, latex slanted fraction, latex one half, textonehalf, latex big fraction, latex partial derivative fraction, latex fraction size',
+  title: 'LaTeX Fraction: \\frac, \\dfrac, \\tfrac and \\binom (Fractions and Binomials)',
+  seoTitle: 'LaTeX Fraction: \\frac, \\dfrac, \\tfrac and \\binom',
+  description: 'How to write a fraction in LaTeX: \\frac{a}{b}, dfrac vs frac vs tfrac, inline vs display size, fractions in exponents, nested fractions, \\binom and \\sfrac.',
+  keywords: 'latex fraction, fraction latex, fraction in latex, fractions in latex, latex frac, frac latex, how to write a fraction in latex, how to write fractions in latex, latex fraction syntax, latex dfrac, dfrac latex, latex tfrac, tfrac latex, tfrac, \\tfrac, dfrac vs frac, latex fraction in exponent, latex inline fraction, latex binomial, latex binom, binomial coefficient latex, latex choose, latex n choose k, latex fraction without line, latex genfrac, latex atop, latex nested fractions, latex continued fraction, latex cfrac, latex fraction in text, latex sfrac, xfrac, nicefrac, latex slanted fraction, latex one half, textonehalf, latex big fraction, latex partial derivative fraction, latex fraction size',
 }
 
 const faq: FaqItem[] = [
+  {
+    question: 'How do you write a fraction in LaTeX?',
+    answer:
+      'Write \\frac{numerator}{denominator} in math mode: $\\frac{1}{2}$ gives ½. Inline it is set small; inside \\[ ... \\] it is full size. Load amsmath for \\dfrac{a}{b} (always full size) and \\tfrac{a}{b} (always small), and use \\sfrac{1}{2} from the xfrac package or a plain 1/2 in ordinary text, where \\frac is an error.',
+  },
   {
     question: 'What is the difference between \\frac, \\dfrac and \\tfrac?',
     answer:
@@ -79,7 +84,7 @@ export default async function LearnFractionsBinomialsPage() {
         </div>
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
-          <h1>Fractions and Binomials in LaTeX: \frac, \dfrac, \tfrac and \binom</h1>
+          <h1>LaTeX Fraction: \frac, \dfrac, \tfrac and \binom (Fractions and Binomials)</h1>
 
           <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40 break-words">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
@@ -114,12 +119,14 @@ Inline: $\\frac{1}{2}$ and $\\binom{n}{k}$.
 \\end{document}`}</code></pre>
           </div>
           <p className="lead">
-            A fraction in LaTeX is <code>{`\\frac{numerator}{denominator}`}</code>, and that covers
-            most of what you will write. The questions start when the fraction looks wrong: too
-            small in a sentence, too big in a line of text, cramped when nested, or needed without
-            a line at all. This guide covers the three fraction sizes, nested and continued
-            fractions, binomial coefficients, <code>\genfrac</code> for custom fractions, and
-            fractions in ordinary text, with a table of mistakes at the end. For worked formulas
+            A LaTeX fraction is written <code>{`\\frac{numerator}{denominator}`}</code> in math
+            mode, and that one command covers most of what you will write. The questions start when
+            the fraction looks wrong: too small in a sentence, too big in a line of text, cramped
+            when nested, tiny in an exponent, or needed without a line at all. This guide covers
+            the fraction syntax, inline versus display size, dfrac vs frac vs tfrac, fractions in
+            exponents and subscripts, nested and continued fractions, binomial coefficients,{' '}
+            <code>\genfrac</code> for custom fractions, and fractions in ordinary text, with a
+            table of mistakes at the end. For worked formulas
             (quadratic formula, derivatives, partial fractions), see the{' '}
             <Link href="/blog/fractions-latex-mathematical-notation-guide">fractions in LaTeX post
             on the blog</Link>. Every example compiles with pdfLaTeX.
@@ -153,12 +160,69 @@ The ratio $\\frac{a}{b}$ sits in the line of text.
             anything you share.
           </p>
 
+          <h3>Inline vs display fractions</h3>
+          <p>
+            The same <code>\frac</code> is set two ways. Between <code>$...$</code> in a sentence
+            it is an inline fraction: numerator and denominator are reduced to script size so the
+            line spacing does not change. Inside <code>{`\\[ ... \\]`}</code>, <code>equation</code>{' '}
+            or <code>align</code> it is a display fraction at full size. Compare the two in the
+            output of this document:
+          </p>
+          <pre><code>{`\\documentclass{article}
+\\usepackage{amsmath}
+\\begin{document}
+
+Inline, the fraction $\\frac{x+1}{x-1}$ is small and the line stays even.
+
+In display it is full size:
+\\[
+  \\frac{x+1}{x-1}
+\\]
+
+To get the display size inline write $\\dfrac{x+1}{x-1}$ (taller line),
+and to get the inline size in a display use \\tfrac:
+\\[
+  y = \\tfrac{1}{2} x^2 + \\frac{1}{2}
+\\]
+
+\\end{document}`}</code></pre>
+          <p>
+            For a short ratio in running text, <code>$a/b$</code> or <code>$(x+1)/(x-1)$</code>{' '}
+            is often cleaner than any stacked fraction.
+          </p>
+
+          <h3>Fractions in exponents and subscripts</h3>
+          <p>
+            A fraction inside <code>^{`{...}`}</code> or <code>_{`{...}`}</code> drops to script
+            style, so <code>{`e^{\\frac{1}{2}x}`}</code> is legible but small, and in an inline
+            formula it becomes scriptscript size. Three options, in order of preference: write
+            the exponent with a slash, <code>{`e^{x/2}`}</code>; use <code>\tfrac</code>, which
+            keeps the text-style size in a display; or use <code>\dfrac</code> only in a display
+            where the oversized exponent is intended. The same applies to subscripts such as{' '}
+            <code>{`a_{n/2}`}</code>:
+          </p>
+          <pre><code>{`\\documentclass{article}
+\\usepackage{amsmath}
+\\begin{document}
+
+Inline: $e^{\\frac{1}{2}x}$ versus $e^{x/2}$, and $x^{\\frac{1}{2}} = \\sqrt{x}$.
+\\[
+  e^{-\\frac{x^2}{2\\sigma^2}} \\qquad
+  e^{-x^2/(2\\sigma^2)} \\qquad
+  a_{\\frac{n}{2}} = a_{n/2} \\qquad
+  2^{\\tfrac{1}{3}}
+\\]
+
+\\end{document}`}</code></pre>
+
           {/* ── sizes ── */}
-          <h2>\frac vs \dfrac vs \tfrac</h2>
+          <h2>\frac vs \dfrac vs \tfrac (dfrac vs frac)</h2>
           <p>
             In a displayed equation, <code>\frac</code> sets both parts at full size. Inline, it
             shrinks them so the line spacing stays even. The <code>amsmath</code> commands{' '}
-            <code>\dfrac</code> and <code>\tfrac</code> fix the size whatever the context:
+            <code>\dfrac</code> and <code>\tfrac</code> fix the size whatever the context: the
+            difference between dfrac and frac is only that <code>\dfrac</code> is always the
+            display size, while <code>\frac</code> adapts to its surroundings.
           </p>
           <pre><code>{`\\documentclass{article}
 \\usepackage{amsmath}
@@ -356,6 +420,15 @@ Ready-made symbols: \\textonehalf, \\textonequarter, \\textthreequarters.
 
           {/* ── FAQ ── */}
           <h2>Frequently Asked Questions</h2>
+          <h3>How do you write a fraction in LaTeX?</h3>
+          <p>
+            Write <code>{`\\frac{numerator}{denominator}`}</code> in math mode:{' '}
+            <code>{`$\\frac{1}{2}$`}</code> gives &frac12;. Inline it is set small; inside{' '}
+            <code>{`\\[ ... \\]`}</code> it is full size. Load <code>amsmath</code> for{' '}
+            <code>{`\\dfrac{a}{b}`}</code> (always full size) and <code>{`\\tfrac{a}{b}`}</code>{' '}
+            (always small), and use <code>{`\\sfrac{1}{2}`}</code> from the xfrac package or a
+            plain <code>1/2</code> in ordinary text, where <code>\frac</code> is an error.
+          </p>
           <h3>What is the difference between \frac, \dfrac and \tfrac?</h3>
           <p>
             <code>\frac</code> picks its size from the surroundings: small in inline math, full
