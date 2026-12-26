@@ -147,7 +147,7 @@ export default async function LearnGuidePage() {
               'Use \\multicolumn{2}{c}{Heading} to merge two adjacent cells in a LaTeX table. The arguments are the number of columns, the replacement alignment, and the cell content. Start with tabular for the grid; add a table environment when you need a floating caption and reference. Merging table cells is different from making a two-column document.'
             }
           </p>
-          <p className="text-sm text-muted-foreground">Updated November 25, 2026</p>
+          <p className="text-sm text-muted-foreground">Updated December 25, 2026</p>
           {sections.map(({ id, title, paragraphs, code }) => (
             <section key={title} id={id}>
               <h2>{title}</h2>
@@ -195,6 +195,9 @@ export default async function LearnGuidePage() {
             </li>
             <li>
               <Link href="/learn/footnotes">Footnotes and table notes</Link>
+            </li>
+            <li>
+              <Link href="/learn/images">\includegraphics and figures: the other float, with [htbp] placement</Link>
             </li>
           </ul>
           <p>

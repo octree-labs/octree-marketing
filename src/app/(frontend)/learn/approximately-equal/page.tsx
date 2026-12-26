@@ -616,6 +616,7 @@ amssymb variants.
             <li><Link href="/blog/congruent-symbol-meaning-how-to-type">The Congruent Symbol ≅</Link> – The lookalike that means something else</li>
             <li><Link href="/learn/mathematical-expressions">Mathematical Expressions in LaTeX</Link> – Inline and display math, where <code>\approx</code> lives</li>
             <li><Link href="/learn/greek-letters-math-symbols">Greek Letters &amp; Math Symbols</Link> – π, σ, μ and the rest of the relation symbols</li>
+            <li><Link href="/learn/latex-symbols">LaTeX Symbols: the complete list</Link> – <code>\approx</code>, <code>\sim</code>, <code>\cong</code> and every other LaTeX math symbol in one table</li>
           </ul>
 
           {/* ───────────────────────────── Free LaTeX Tools ───────────────────────────── */}

@@ -138,7 +138,7 @@ export default async function LearnGuidePage() {
               'Write \\sum_{i=1}^{n} a_i for a sum, \\int_a^b f(x)\\,\\mathrm{d}x for a definite integral, and \\lim_{x\\to0} f(x) for a limit, all inside math mode. Use \\sum, not the Greek letter \\Sigma. Display math normally stacks sum bounds, while integral bounds normally stay beside the sign.'
             }
           </p>
-          <p className="text-sm text-muted-foreground">Updated November 28, 2026</p>
+          <p className="text-sm text-muted-foreground">Updated December 25, 2026</p>
           <p>
             For the symbol&apos;s meaning rather than LaTeX syntax, see the{' '}
             <Link href="/blog/sigma-symbol-meaning-uses-how-to-type">Sigma symbol guide</Link>.
@@ -177,6 +177,9 @@ export default async function LearnGuidePage() {
             </li>
           </ul>
           <ul>
+            <li>
+              <Link href="/learn/laplace-transform-table">Laplace transform table: the integral transform and its inverse pairs</Link>
+            </li>
             <li>
               <Link href="/learn/mathematical-expressions">Inline and display math</Link>
             </li>

@@ -85,7 +85,7 @@ export default async function LearnSubfiguresPage() {
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
           <h1>Subfigures in LaTeX: Side-by-Side Figures with subcaption</h1>
-          <p className="text-sm text-muted-foreground">Published November 9, 2026 · Updated November 28, 2026</p>
+          <p className="text-sm text-muted-foreground">Published November 9, 2026 · Updated December 25, 2026</p>
 
           <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40 break-words">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
@@ -570,7 +570,7 @@ See Figure~\\ref{fig:left} and Figure~\\ref{fig:right}.
           <ul>
             <li><Link href="/learn/tables">Tables in LaTeX</Link> &ndash; Floats, captions and placement for tables</li>
             <li><Link href="/learn/tikz">TikZ in LaTeX</Link> &ndash; Draw the diagrams that go into your panels</li>
-            <li><Link href="/learn/images">Images in LaTeX</Link> &ndash; Image dimensions, graphics and figure placement</li>
+            <li><Link href="/learn/images">\includegraphics in LaTeX: Insert Images and Figures</Link> &ndash; Image formats, sizing options, [htbp] placement and placeholder figures</li>
             <li><Link href="/learn/hyperlinks">Hyperlinks in LaTeX</Link> &ndash; Clickable references with hyperref</li>
           </ul>
 
