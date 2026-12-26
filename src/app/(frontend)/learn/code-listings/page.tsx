@@ -15,15 +15,15 @@ import { LearnSchema } from '@/components/Learn/schema'
 export const dynamic = 'force-static'
 export const revalidate = 3600
 
-const breadcrumbs = getLearnBreadcrumbs('Code Listings in LaTeX', 'code-listings')
+const breadcrumbs = getLearnBreadcrumbs('lstlisting and Code Listings in LaTeX', 'code-listings')
 const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs)
 
 const page = {
   slug: 'code-listings',
-  title: 'Code Listings in LaTeX: listings, minted and verbatim',
-  seoTitle: 'Code Listings in LaTeX: listings, minted, verbatim',
-  description: 'Show code in LaTeX with listings, minted or verbatim. Test file imports, highlighting and line numbers; diagnose minted versions without blindly enabling shell escape.',
-  keywords: 'coding in latex, latex listing, listing latex, latex lstlisting, lstlisting python, latex code block, latex code listing, latex source code, latex lstset, lstinputlisting, latex minted, minted shell-escape, latex verbatim, latex verb, lstinline, latex syntax highlighting, latex code style, latex python code, listings package, couldn\'t load requested language, listings utf8, listings extendedchars',
+  title: 'lstlisting in LaTeX: Code Listings with listings, minted and verbatim',
+  seoTitle: 'lstlisting: Code Listings in LaTeX (listings, minted)',
+  description: 'lstlisting in LaTeX: code listings with the listings package, every supported language, a Python example, \\lstinline inline code, minted and verbatim.',
+  keywords: 'lstlisting, lstlisting latex, latex lstlisting, lstlisting languages, lstlisting python, latex listing, latex listings, listings latex, listing latex, listing in latex, latex code listing, code listing latex, code listing, code in latex, latex code, latex code block, latex inline code, latex code inline, inline code latex, coding in latex, latex source code, latex lstset, lstinputlisting, latex minted, minted shell-escape, latex verbatim, latex verb, lstinline, latex texttt, latex syntax highlighting, latex code style, latex python code, listings package, couldn\'t load requested language, listings utf8, listings extendedchars',
 }
 
 const faq: FaqItem[] = [
@@ -48,14 +48,19 @@ const faq: FaqItem[] = [
       'Check the minted version in the log first. minted 2 uses pygmentize and generally needs unrestricted shell escape; minted 3 uses latexminted and can work with restricted shell escape on current TeX Live. Check the matching helper and compiler policy. For untrusted documents or a locked-down service, use listings rather than enabling unrestricted execution.',
   },
   {
-    question: 'Which languages does the listings package support?',
+    question: 'Which languages does lstlisting support?',
     answer:
-      'Around a hundred, including Python, Java, C, C++, Matlab, R, SQL, HTML, XML, bash, Fortran, Haskell and TeX. Language names are case-insensitive, and some take a dialect in brackets, such as [Sharp]C for C#. JavaScript, Rust, Go, Kotlin and Swift are not built in; define them with \\lstdefinelanguage or use minted.',
+      'The listings package ships definitions for about a hundred languages, including Python, C, C++, C# ([Sharp]C), Java, R, Matlab, Octave, bash, sh, SQL, HTML, XML, XSLT, PHP, Perl, Ruby, Lua, Go, Swift, Scala, Haskell, Lisp, Prolog, Fortran, Pascal, Delphi, Ada, Cobol, Assembler, Verilog, VHDL, Gnuplot, Mathematica, make and TeX ([LaTeX]TeX). Language names are case-insensitive, and some take a dialect in brackets. JavaScript, TypeScript, Rust, Kotlin, JSON and YAML are not built in; define them with \\lstdefinelanguage or use minted.',
   },
   {
     question: 'How do I write inline code in LaTeX?',
     answer:
-      'Use \\verb|code| for plain monospaced text; the delimiter can be any character that does not appear in the code. With the listings package, \\lstinline|code| also applies the current language highlighting, and minted offers \\mintinline{python}|code|. \\verb cannot be used inside the argument of another command such as \\section or \\footnote; use \\texttt with escaped special characters there.',
+      'Three ways: \\texttt{name} prints monospaced text with no package but needs _ % & # $ escaped (\\_ \\%); \\verb|x_1 & $y$| prints any characters exactly as typed; and \\lstinline|print("hi")| from the listings package does the same with syntax highlighting (minted has \\mintinline{python}|...|). The delimiter after \\verb or \\lstinline can be any character that does not appear in the code. \\verb and \\lstinline cannot be used inside the argument of another command such as \\section, \\footnote or \\caption; use \\texttt there.',
+  },
+  {
+    question: 'How do I write an underscore in \\texttt?',
+    answer:
+      'Escape it as \\_, for example \\texttt{my\\_var}; the same goes for \\%, \\&, \\# and \\$. A bare underscore in text gives “Missing $ inserted”. To avoid escaping altogether, use \\verb|my_var| or \\lstinline|my_var|, which print every character as typed (but not inside \\section or \\footnote).',
   },
 ]
 
@@ -85,7 +90,7 @@ export default async function LearnCodeListingsPage() {
         </div>
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
-          <h1>Code Listings in LaTeX: listings, minted and verbatim</h1>
+          <h1>lstlisting in LaTeX: Code Listings with listings, minted and verbatim</h1>
 
           <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40 break-words">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
@@ -133,14 +138,16 @@ Inline: \\lstinline|square(3)| or \\verb|square(3)|.
 \\end{document}`}</code></pre>
           </div>
           <p className="lead">
-            Coding in LaTeX usually means showing code, not writing it: a program in a thesis
-            appendix, a snippet in a paper, a command in a tutorial. LaTeX has three tools for
-            this. The <code>listings</code> package highlights code with no outside help and
-            works on every compiler; <code>minted</code> gives better highlighting through the
-            Python library Pygments; and the built-in <code>verbatim</code> environment prints
-            code exactly as typed with no colors at all. This guide covers all three, how to
-            style a listing, include code from a file, add captions and line numbers, and fix
-            the errors each one produces.
+            <code>lstlisting</code> is the environment from the <code>listings</code> package that
+            typesets a code block in LaTeX: a program in a thesis appendix, a snippet in a paper,
+            a command in a tutorial. It highlights about a hundred languages with no outside
+            help and works on every compiler. The two alternatives are <code>minted</code>, which
+            gives better highlighting through the Python library Pygments, and the built-in{' '}
+            <code>verbatim</code> environment, which prints code exactly as typed with no colors
+            at all. This guide covers all three, the languages <code>lstlisting</code> supports, a
+            Python setup, inline code with <code>\lstinline</code>, <code>\verb</code> and{' '}
+            <code>\texttt</code>, styling, code from a file, captions and line numbers, and the
+            errors each tool produces.
           </p>
 
           {/* ── Comparison ── */}
@@ -197,7 +204,14 @@ print(area(2))
 \\end{document}`}</code></pre>
           <p>
             Without a style, keywords are only set in bold. The language names are
-            case-insensitive; some need a dialect in square brackets. The most used ones:
+            case-insensitive; some need a dialect in square brackets.
+          </p>
+
+          <h3>Languages supported by lstlisting</h3>
+          <p>
+            The listings package ships keyword tables for about a hundred languages (the list is
+            section 2.4 of the package manual, <code>texdoc listings</code>). The ones most people
+            need, with the exact option to write:
           </p>
           <div className="overflow-x-auto">
             <table>
@@ -209,19 +223,98 @@ print(area(2))
               </thead>
               <tbody>
                 <tr><td>Python</td><td><code>language=Python</code></td></tr>
-                <tr><td>C / C++</td><td><code>language=C</code>, <code>language=C++</code></td></tr>
-                <tr><td>C#</td><td><code>{`language={[Sharp]C}`}</code></td></tr>
+                <tr><td>C / C++</td><td><code>language=C</code>, <code>language=C++</code> (dialects <code>[ANSI]C</code>, <code>[11]C++</code>)</td></tr>
+                <tr><td>C#, Objective-C</td><td><code>{`language={[Sharp]C}`}</code>, <code>{`language={[Objective]C}`}</code></td></tr>
                 <tr><td>Java</td><td><code>language=Java</code></td></tr>
-                <tr><td>MATLAB</td><td><code>language=Matlab</code></td></tr>
-                <tr><td>R</td><td><code>language=R</code></td></tr>
+                <tr><td>Go, Swift, Scala</td><td><code>language=Go</code>, <code>language=Swift</code>, <code>language=Scala</code></td></tr>
+                <tr><td>R, S, SAS</td><td><code>language=R</code>, <code>language=S</code>, <code>language=SAS</code></td></tr>
+                <tr><td>MATLAB, Octave, Scilab</td><td><code>language=Matlab</code>, <code>language=Octave</code>, <code>language=Scilab</code></td></tr>
+                <tr><td>Shell</td><td><code>language=bash</code>, <code>language=sh</code>, <code>language=csh</code>, <code>language=ksh</code></td></tr>
                 <tr><td>SQL</td><td><code>language=SQL</code></td></tr>
-                <tr><td>Shell</td><td><code>language=bash</code></td></tr>
-                <tr><td>HTML / XML</td><td><code>language=HTML</code>, <code>language=XML</code></td></tr>
-                <tr><td>LaTeX</td><td><code>{`language={[LaTeX]TeX}`}</code></td></tr>
-                <tr><td>JavaScript, Rust, Go, Swift</td><td>Not built in: use <code>\lstdefinelanguage</code> or minted</td></tr>
+                <tr><td>HTML, XML, XSLT</td><td><code>language=HTML</code>, <code>language=XML</code>, <code>language=XSLT</code></td></tr>
+                <tr><td>PHP, Perl, Ruby, Lua, Tcl</td><td><code>language=PHP</code>, <code>language=Perl</code>, <code>language=Ruby</code>, <code>language=Lua</code>, <code>language=tcl</code></td></tr>
+                <tr><td>Haskell, Lisp, ML, Caml, Erlang, Prolog</td><td><code>language=Haskell</code>, <code>language=Lisp</code>, <code>language=ML</code>, <code>language=Caml</code>, <code>language=erlang</code>, <code>language=Prolog</code></td></tr>
+                <tr><td>Fortran, Pascal, Delphi, Ada, Cobol, Basic</td><td><code>language=Fortran</code> (<code>[90]Fortran</code>), <code>language=Pascal</code>, <code>language=Delphi</code>, <code>language=Ada</code>, <code>language=Cobol</code>, <code>{`language={[Visual]Basic}`}</code></td></tr>
+                <tr><td>Assembler, Verilog, VHDL, LLVM</td><td><code>{`language={[x86masm]Assembler}`}</code>, <code>language=Verilog</code>, <code>language=VHDL</code>, <code>language=LLVM</code></td></tr>
+                <tr><td>make, CMake, Gnuplot, Mathematica, PostScript</td><td><code>language=make</code>, <code>language=CMake</code>, <code>language=Gnuplot</code>, <code>language=Mathematica</code>, <code>language=PostScript</code></td></tr>
+                <tr><td>LaTeX / TeX</td><td><code>{`language={[LaTeX]TeX}`}</code>, <code>{`language={[plain]TeX}`}</code></td></tr>
+                <tr><td>JavaScript, TypeScript, Rust, Kotlin, JSON, YAML</td><td>Not built in: define them with <code>\lstdefinelanguage</code> (below) or use minted</td></tr>
               </tbody>
             </table>
           </div>
+          <p>
+            Also built in: ABAP, Algol, Awk, Clean, Eiffel, Elan, Euphoria, GAP, IDL, Inform,
+            Logo, Mercury, MetaPost, Miranda, Mizar, Modula-2, MuPAD, NASTRAN, Oberon-2, OCL, Oz,
+            PL/I, POV, Promela, PSTricks, Reduce, Rexx, RSL, Simula, SPARQL, VBScript and VRML.
+            A missing language is a few lines of work:
+          </p>
+          <pre><code>{`\\documentclass{article}
+\\usepackage{listings}
+\\usepackage{xcolor}
+\\lstdefinelanguage{JavaScript}{
+  keywords={const, let, var, function, return, if, else, for, while, class, new, import, export, async, await},
+  keywordstyle=\\color{blue}\\bfseries,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\\color{gray}\\itshape,
+  string=[b]',
+  morestring=[b]",
+  morestring=[b]\`,
+  stringstyle=\\color{purple},
+  sensitive=true
+}
+
+\\begin{document}
+\\begin{lstlisting}[language=JavaScript]
+// fetch and log
+const data = await fetch('/api').then(r => r.json());
+console.log(\`got \${data.length} items\`);
+\\end{lstlisting}
+\\end{document}`}</code></pre>
+
+          <h3>lstlisting for Python</h3>
+          <p>
+            <code>language=Python</code> highlights the keywords and built-in functions; the
+            dialect <code>{`language={[3]Python}`}</code> adds <code>None</code>,{' '}
+            <code>True</code>, <code>False</code>, <code>async</code>, <code>await</code> and{' '}
+            <code>match</code>, and drops <code>print</code> and <code>exec</code>. A few more
+            options make Python look right: <code>showstringspaces=false</code> removes the
+            &#9251; marks in strings, <code>morekeywords</code> adds names such as{' '}
+            <code>self</code>, and <code>tabsize=4</code> matches the usual indentation.
+            Triple-quoted docstrings are recognised as strings:
+          </p>
+          <pre><code>{`\\documentclass{article}
+\\usepackage{listings}
+\\usepackage{xcolor}
+\\lstset{
+  language={[3]Python},
+  basicstyle=\\ttfamily\\small,
+  keywordstyle=\\color{blue}\\bfseries,
+  morekeywords={self},
+  commentstyle=\\color{gray}\\itshape,
+  stringstyle=\\color{purple},
+  showstringspaces=false,
+  numbers=left, numberstyle=\\tiny\\color{gray},
+  tabsize=4, breaklines=true, frame=single
+}
+
+\\begin{document}
+\\begin{lstlisting}[caption={A Python class}]
+class Stack:
+    """A last-in, first-out container."""
+
+    def __init__(self):
+        self.items = []
+
+    def push(self, item):
+        self.items.append(item)   # O(1)
+
+    def pop(self):
+        if not self.items:
+            return None
+        return self.items.pop()
+\\end{lstlisting}
+\\end{document}`}</code></pre>
 
           <h3>Captions, labels and a list of listings</h3>
           <p>
@@ -405,33 +498,77 @@ latexminted --version`}</code></pre>
           </p>
 
           {/* ── verbatim ── */}
-          <h2>verbatim and Inline Code with \verb</h2>
+          <h2>The verbatim Environment</h2>
           <p>
             The <code>verbatim</code> environment needs no package: it prints its contents in a
-            monospaced font with every character as typed. <code>\verb</code> does the same
-            inline; the character right after <code>\verb</code> is the delimiter, so pick one
-            that does not appear in the code. With listings loaded, <code>\lstinline</code>{' '}
-            works the same way but applies the current language style.
+            monospaced font with every character as typed, including <code>$</code>,{' '}
+            <code>%</code>, <code>&amp;</code> and braces. It has no highlighting, no line numbers
+            and does not wrap long lines; the <code>fancyvrb</code> package adds frames, line
+            numbers and font sizes to it with the <code>Verbatim</code> environment, and{' '}
+            <code>\verbatiminput&#123;file&#125;</code> from the <code>verbatim</code> package
+            prints a file.
           </p>
           <pre><code>{`\\documentclass{article}
-\\usepackage{listings}
-\\lstset{basicstyle=\\ttfamily, language=Python}
-
 \\begin{document}
 \\begin{verbatim}
 $ python3 script.py --input data.csv
   100% done, {42} rows, total = $1,024
 \\end{verbatim}
+\\end{document}`}</code></pre>
 
-Run \\verb|pip install numpy| first, or \\verb+x|y+ when the code has a bar.
-The call \\lstinline|len(items)| is highlighted as Python.
-Plain monospace without verbatim: \\texttt{x\\_max = 10\\%}.
+          {/* ── Inline code ── */}
+          <h2>Inline Code in LaTeX: \lstinline, \verb and \texttt</h2>
+          <p>
+            Code inside a sentence, such as a variable name or a short command, has three
+            options. <code>\texttt</code> is plain monospaced text and works everywhere, but the
+            special characters must be escaped (<code>\_</code>, <code>\%</code>,{' '}
+            <code>\&amp;</code>, <code>\#</code>, <code>\$</code>). <code>\verb</code> prints
+            anything exactly as typed; the character right after <code>\verb</code> is the
+            delimiter, so pick one that does not appear in the code. <code>\lstinline</code> from
+            listings works like <code>\verb</code> but applies the current language style, so
+            inline code matches the code blocks.
+          </p>
+          <div className="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>Package</th>
+                  <th>Special characters</th>
+                  <th>Highlighting</th>
+                  <th>Inside \section, \footnote, \caption</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>{`\\texttt{...}`}</code></td><td>none</td><td>Must be escaped (<code>\_ \% \&amp;</code>)</td><td>No</td><td>Yes</td></tr>
+                <tr><td><code>{`\\verb|...|`}</code></td><td>none</td><td>Printed as typed</td><td>No</td><td>No</td></tr>
+                <tr><td><code>{`\\lstinline|...|`}</code></td><td>listings</td><td>Printed as typed</td><td>Yes</td><td>No</td></tr>
+                <tr><td><code>{`\\mintinline{lang}|...|`}</code></td><td>minted</td><td>Printed as typed</td><td>Yes (Pygments)</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre><code>{`\\documentclass{article}
+\\usepackage{listings}
+\\lstset{basicstyle=\\ttfamily, language=Python}
+
+\\begin{document}
+Call \\texttt{np.mean()} on the array and store it in \\texttt{x\\_mean}.
+
+Print characters exactly: \\verb|x_1 & $y$ % 100|, or \\verb+a|b+ when the
+code contains a bar.
+
+Highlighted inline code: \\lstinline|print("hello")| and \\lstinline|len(items)|.
+
+\\section{Using \\texttt{my\\_module}}   % \\verb would fail here
 \\end{document}`}</code></pre>
           <p>
-            <code>verbatim</code> does not wrap long lines; the <code>fancyvrb</code> package
-            adds frames, line numbers and font sizes to it with the <code>Verbatim</code>{' '}
-            environment. Neither <code>\verb</code> nor any verbatim environment can go inside
-            the argument of another command; see the errors below.
+            Neither <code>\verb</code> nor <code>\lstinline</code> can go inside the argument of
+            another command, because LaTeX has already read that argument before the verbatim
+            mechanism can change how characters are interpreted. In a section title, footnote
+            or caption use <code>\texttt</code>, or save the text first with{' '}
+            <code>\SaveVerb</code> from <code>fancyvrb</code>. Underscores in file and variable
+            names are the usual trap: <code>{`\\texttt{my_var}`}</code> gives &ldquo;Missing $
+            inserted&rdquo;, <code>{`\\texttt{my\\_var}`}</code> works.
           </p>
 
           {/* ── Errors ── */}
@@ -458,7 +595,7 @@ Plain monospace without verbatim: \\texttt{x\\_max = 10\\%}.
                 </tr>
                 <tr>
                   <td><em>Package Listings Error: Couldn&apos;t load requested language</em></td>
-                  <td>The language is not built in (e.g. JavaScript, Rust, Go) or is misspelled, or a dialect is missing</td>
+                  <td>The language is not built in (e.g. JavaScript, Rust, Kotlin) or is misspelled, or a dialect is missing</td>
                   <td>Check the name, add the dialect (<code>{`{[Sharp]C}`}</code>), or define it with <code>\lstdefinelanguage</code></td>
                 </tr>
                 <tr>
@@ -541,29 +678,43 @@ nombre = "José Núñez"   # señal, über, schön
           <p>
             {faq[3].answer}
           </p>
-          <h3>Which languages does the listings package support?</h3>
+          <h3>Which languages does lstlisting support?</h3>
           <p>
-            Around a hundred, including Python, Java, C, C++, Matlab, R, SQL, HTML, XML, bash,
-            Fortran, Haskell and TeX. Language names are case-insensitive, and some take a dialect
-            in brackets, such as <code>[Sharp]C</code> for C#. JavaScript, Rust, Go, Kotlin and
-            Swift are not built in; define them with <code>\lstdefinelanguage</code> or use
-            minted.
+            The listings package ships definitions for about a hundred languages, including
+            Python, C, C++, C# (<code>[Sharp]C</code>), Java, R, Matlab, Octave, bash, sh, SQL,
+            HTML, XML, XSLT, PHP, Perl, Ruby, Lua, Go, Swift, Scala, Haskell, Lisp, Prolog,
+            Fortran, Pascal, Delphi, Ada, Cobol, Assembler, Verilog, VHDL, Gnuplot, Mathematica,
+            make and TeX (<code>[LaTeX]TeX</code>). Language names are case-insensitive, and some
+            take a dialect in brackets. JavaScript, TypeScript, Rust, Kotlin, JSON and YAML are
+            not built in; define them with <code>\lstdefinelanguage</code> or use minted.
           </p>
           <h3>How do I write inline code in LaTeX?</h3>
           <p>
-            Use <code>{`\\verb|code|`}</code> for plain monospaced text; the delimiter can be any
-            character that does not appear in the code. With the listings package,{' '}
-            <code>{`\\lstinline|code|`}</code> also applies the current language highlighting, and
-            minted offers <code>{`\\mintinline{python}|code|`}</code>. \verb cannot be used inside
-            the argument of another command such as <code>\section</code> or{' '}
-            <code>\footnote</code>; use <code>\texttt</code> with escaped special characters there.
+            Three ways: <code>{`\\texttt{name}`}</code> prints monospaced text with no package but
+            needs <code>_ % &amp; # $</code> escaped (<code>\_ \%</code>);{' '}
+            <code>{`\\verb|x_1 & $y$|`}</code> prints any characters exactly as typed; and{' '}
+            <code>{`\\lstinline|print("hi")|`}</code> from the listings package does the same with
+            syntax highlighting (minted has <code>{`\\mintinline{python}|...|`}</code>). The
+            delimiter after <code>\verb</code> or <code>\lstinline</code> can be any character
+            that does not appear in the code. <code>\verb</code> and <code>\lstinline</code>{' '}
+            cannot be used inside the argument of another command such as <code>\section</code>,{' '}
+            <code>\footnote</code> or <code>\caption</code>; use <code>\texttt</code> there.
+          </p>
+          <h3>How do I write an underscore in \texttt?</h3>
+          <p>
+            Escape it as <code>\_</code>, for example <code>{`\\texttt{my\\_var}`}</code>; the same
+            goes for <code>\%</code>, <code>\&amp;</code>, <code>\#</code> and <code>\$</code>. A
+            bare underscore in text gives &ldquo;Missing $ inserted&rdquo;. To avoid escaping
+            altogether, use <code>{`\\verb|my_var|`}</code> or <code>{`\\lstinline|my_var|`}</code>,
+            which print every character as typed (but not inside <code>\section</code> or{' '}
+            <code>\footnote</code>).
           </p>
 
           {/* ── Next Steps ── */}
           <h2>Next Steps</h2>
           <ul>
-            <li><Link href="/blog/latex-code-listings-programming-display">Code Listings in LaTeX (blog)</Link> &ndash; More examples of displaying programs in documents</li>
             <li><Link href="/learn/algorithms">Algorithms in LaTeX</Link> &ndash; Pseudocode with algorithm2e and algpseudocode</li>
+            <li><Link href="/learn/beamer">Beamer Tutorial</Link> &ndash; Code on slides needs a <code>[fragile]</code> frame</li>
             <li><Link href="/learn/colors">Colors in LaTeX</Link> &ndash; Defining the colors used in a code style</li>
             <li><Link href="/learn/special-characters">Special Characters</Link> &ndash; Escaping %, $, _ and &amp; outside code</li>
             <li><Link href="/learn/framebox">Boxes and Frames</Link> &ndash; Frames around text and code</li>

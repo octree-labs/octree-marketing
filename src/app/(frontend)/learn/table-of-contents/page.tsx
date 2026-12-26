@@ -538,7 +538,7 @@ The main text starts here.
             <code>{`\\addcontentsline{toc}{section}{\\listfigurename}`}</code> directly before{' '}
             <code>\listoffigures</code> (use <code>chapter</code> as the level in report and book,
             after a <code>\cleardoublepage</code> so the page number is right). See the{' '}
-            <Link href="/blog/insert-images-latex-complete-guide">guide to figures and images</Link>{' '}
+            <Link href="/learn/images">guide to figures and images</Link>{' '}
             and the <Link href="/learn/tables">tables guide</Link> for the floats themselves.
           </p>
           <h2>Split files, includeonly, and duplicate entries</h2>
@@ -689,7 +689,7 @@ The second chapter.
             </React.Fragment>
           ))}
 
-          <p className="text-sm text-muted-foreground">Updated December 7, 2026</p>
+          <p className="text-sm text-muted-foreground">Updated December 25, 2026</p>
           <h2>Primary references</h2>
           <p>
             See the{' '}
