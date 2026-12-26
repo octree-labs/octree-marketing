@@ -15,15 +15,15 @@ import { LearnSchema } from '@/components/Learn/schema'
 export const dynamic = 'force-static'
 export const revalidate = 3600
 
-const breadcrumbs = getLearnBreadcrumbs('APA Title Page', 'apa-title-page')
+const breadcrumbs = getLearnBreadcrumbs('APA Title Page (Cover Page)', 'apa-title-page')
 const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs)
 
 const page = {
   slug: 'apa-title-page',
-  title: 'APA Title Page Format (7th Edition): Student and Professional Examples',
-  seoTitle: 'APA Title Page Format (7th Edition) + Examples',
-  description: 'How to format an APA 7 title page: exact elements and order for student and professional papers, fonts, margins, spacing, running head rules, two full examples, and complete LaTeX (apa7), Word, and Google Docs instructions.',
-  keywords: 'apa title page format, apa format title page, apa title page example, apa 7 title page, apa cover page, apa title page latex, apa 7th edition title page, apa student title page, apa professional title page, apa running head, apa7 latex class, apa title page word, apa title page google docs',
+  title: 'APA Title Page (Cover Page) Format, 7th Edition: Student and Professional Examples',
+  seoTitle: 'APA Title Page (Cover Page) Format: 7th Edition',
+  description: 'APA cover page = APA title page. APA 7 format: elements for student and professional papers, fonts, spacing, running head, examples and apa7 LaTeX.',
+  keywords: 'apa cover page, apa cover page format, apa front page, apa intro page format, apa title page format, apa format title page, apa title page example, apa 7 title page, apa title page latex, apa 7th edition title page, apa student title page, apa professional title page, apa running head, apa7 latex class, apa title page word, apa title page google docs',
 }
 
 const faq: FaqItem[] = [
@@ -84,15 +84,29 @@ export default async function ApaTitlePagePage() {
         </div>
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
-          <h1>APA Title Page Format (7th Edition): Student and Professional Examples</h1>
+          <h1>APA Title Page (Cover Page) Format, 7th Edition: Student and Professional Examples</h1>
           <p className="lead">
-            The title page (sometimes called the cover page) is the first page of every APA
-            paper. The 7th edition of the <em>Publication Manual</em> defines two versions: a{' '}
+            The APA title page, which students usually call the APA cover page or front page, is
+            the first page of every APA paper. The 7th edition of the <em>Publication Manual</em> defines two versions: a{' '}
             <strong>student</strong> title page for coursework and a{' '}
             <strong>professional</strong> title page for manuscripts submitted for
             publication. This guide lists the exact elements and order for each, the
             formatting rules, two full worked examples, and how to build the page in LaTeX,
             Word, or Google Docs.
+          </p>
+
+          {/* ───────────────────────────── Cover page vs title page ───────────────────────────── */}
+          <h2>APA Cover Page vs Title Page: Same Thing</h2>
+          <p>
+            An APA cover page and an APA title page are the same page. The{' '}
+            <em>Publication Manual</em> only ever uses the term <strong>title page</strong>;
+            &ldquo;cover page&rdquo; and &ldquo;front page&rdquo; are the everyday names for it,
+            and &ldquo;intro page&rdquo; usually means the same thing in assignment instructions.
+            There is no separate cover sheet in APA style: the page that carries the title, your
+            name, the affiliation and the course or author note <em>is</em> the cover page, it is
+            numbered page 1, and the abstract or the first page of text follows it directly. So
+            when an instructor asks for an &ldquo;APA cover page&rdquo;, format a title page as
+            described below and nothing more.
           </p>
 
           {/* ───────────────────────────── Student vs Professional ───────────────────────────── */}

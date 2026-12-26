@@ -2716,6 +2716,129 @@ l.19 \ifnum\fig<60 \repeat`,
       },
     ],
   },
+  {
+    slug: 'missing-endcsname-inserted',
+    message: 'Missing \\endcsname inserted.',
+    shortName: 'Missing \\endcsname inserted',
+    title: 'LaTeX error: Missing \\endcsname inserted',
+    description:
+      'Fix "Missing \\endcsname inserted" in LaTeX: a command inside an environment name, a \\label or \\ref key, or a \\newtheorem name, and how to find it.',
+    keywords:
+      'missing endcsname inserted, latex missing \\endcsname inserted, missing \\endcsname inserted, endcsname latex error, missing endcsname inserted begin, missing endcsname inserted ref, missing endcsname inserted label',
+    severity: 'error',
+    group: 'commands',
+    summary: 'A command (a backslash token) where LaTeX expected a plain name: inside «\\begin{...}», a «\\ref» key or a theorem name.',
+    quickAnswer:
+      'LaTeX builds many internal names with «\\csname ... \\endcsname», which may only contain characters and commands that expand to characters. When an unexpandable command such as «\\centering», «\\textbf», «\\alpha» or «\\\\» turns up in there, TeX stops with «Missing \\endcsname inserted». The usual places are the argument of «\\begin» or «\\end» («\\begin{\\centering}» instead of «\\begin{center}»), a «\\label», «\\ref» or «\\cite» key that contains a command, and «\\newtheorem{\\lemma}{Lemma}» with a backslash in the name. Replace the command with the plain name.',
+    log: r`! Missing \endcsname inserted.
+<to be read again> 
+                   \let 
+l.4 \begin{\centering}`,
+    causes: [
+      'A command instead of an environment name: «\\begin{\\centering}» or «\\begin{\\itemize}» (the environment is «center», «itemize»; «\\centering» is a declaration you write inside an environment).',
+      'A command inside a label or key: «\\label{eq:\\alpha}», «\\ref{fig:\\name}», «\\cite{\\key}», or a «\\\\» that slipped into a label. Keys must be plain text, and the error appears at the «\\ref», not at the «\\label».',
+      'A backslash in a name that should be plain: «\\newtheorem{\\lemma}{Lemma}», «\\newenvironment{\\myenv}{...}{...}», «\\newcounter{\\mycount}».',
+      'In your own macros, a robust or unexpandable command inside «\\csname ... \\endcsname», for example «\\csname \\protect\\name \\endcsname», or a «\\csname» with no «\\endcsname» at all.',
+    ],
+    fix: [
+      'Read the line after «l.» in the log: it shows the «\\begin», «\\ref» or definition that contains the command. Remove the backslash («\\newtheorem{lemma}{Lemma}») or use the plain environment name («\\begin{center}»). If you meant to centre text, put «\\centering» inside the environment or use «center».',
+      'Keep labels and citation keys to letters, digits and «: - _ .». If a label must be built from a variable, use something that expands to characters, such as «\\thesection» or a «\\def»ed string, never a formatting command.',
+    ],
+    broken: r`\documentclass{article}
+\begin{document}
+Centred text follows.
+\begin{\centering}
+  This text should be centred.
+\end{\centering}
+\end{document}`,
+    fixed: r`\documentclass{article}
+\begin{document}
+Centred text follows.
+\begin{center}
+  This text should be centred.
+\end{center}
+\end{document}`,
+    expect: 'Missing \\endcsname inserted',
+    engine: 'pdflatex',
+    related: ['undefined-control-sequence', 'environment-undefined', 'begin-ended-by-end'],
+    faq: [
+      {
+        question: 'Why does \\begin{\\centering} give Missing \\endcsname inserted?',
+        answer:
+          'Because «\\begin» looks up the environment with «\\csname centering\\endcsname» and «\\centering» is a command, not text. The environment is called «center»; «\\centering» is the declaration you use inside a figure or table. Write «\\begin{center} ... \\end{center}».',
+      },
+      {
+        question: 'Why does the error point at \\ref and not at \\label?',
+        answer:
+          '«\\label» only writes the key to the «.aux» file; «\\ref» is what looks the key up with «\\csname r@key\\endcsname». A command inside the key therefore fails at the reference. Rename the label to plain text in both places.',
+      },
+      {
+        question: 'Can I have accented letters in a label or environment name?',
+        answer:
+          'In current LaTeX (2019 and later) UTF-8 letters in «\\label» and «\\ref» keys work, but older installations and some packages still choke on them with this error or “Missing \\endcsname”. Plain ASCII keys avoid the problem everywhere.',
+      },
+    ],
+  },
+  {
+    slug: 'missing-delimiter-inserted',
+    message: 'Missing delimiter (. inserted).',
+    shortName: 'Missing delimiter (. inserted)',
+    title: 'LaTeX error: Missing delimiter (. inserted)',
+    description:
+      'Fix "Missing delimiter (. inserted)" in LaTeX: \\left, \\right or \\bigl followed by something that is not a delimiter, usually a brace without its backslash.',
+    keywords:
+      'missing delimiter (. inserted), latex missing delimiter, missing delimiter inserted latex, left missing delimiter, right missing delimiter, latex left brace error, missing delimiter bigl',
+    severity: 'error',
+    group: 'math',
+    summary: '«\\left», «\\right» or «\\bigl»/«\\bigr» followed by something that is not a delimiter, usually «{» instead of «\\{».',
+    quickAnswer:
+      'After «\\left», «\\right», «\\middle» or one of the «\\bigl … \\Biggr» commands, TeX expects a delimiter: a parenthesis, bracket, «\\{», «\\}», «|», «\\|», «\\langle», «\\rangle», «\\lfloor», «\\lceil» and friends, or a «.» for an invisible one. If what follows is anything else, most often a curly brace typed without its backslash («\\left{»), a command such as «\\frac», or a letter, TeX inserts the empty delimiter «.» and reports «Missing delimiter (. inserted)». Write «\\left\\{ ... \\right\\}» with the backslashes, and give every «\\left» and «\\right» a real delimiter.',
+    log: r`! Missing delimiter (. inserted).
+<to be read again> 
+                   {
+l.4   \left{ \frac{a}{b} \right}`,
+    causes: [
+      'A brace without a backslash: «\\left{» or «\\right}». Bare braces group code; the printed braces are «\\{» and «\\}».',
+      'A command or expression right after «\\left»: «\\left\\frac{a}{b}», «\\left x». The delimiter must come first, then the content.',
+      'A size command without a delimiter: «\\bigl{», «\\Bigr\\frac», or «\\big» followed by a space and a letter.',
+      'A missing delimiter after «\\right» at the end of a line, for example «\\right \\\\» in an «align» environment.',
+    ],
+    fix: [
+      'Find the «\\left», «\\right» or «\\big…» on the line printed after «l.» and make sure the very next token is a delimiter. For braces that should print, write «\\{» and «\\}». For a one-sided bracket use «\\left.» or «\\right.», which is the invisible delimiter TeX just inserted for you.',
+      'If the content starts with a fraction, the delimiter still comes first: «\\left( \\frac{a}{b} \\right)». The follow-up errors in the same run («Extra \\right», «Missing } inserted») disappear once the delimiter is fixed.',
+    ],
+    broken: r`\documentclass{article}
+\begin{document}
+\[
+  \left{ \frac{a}{b} \right}
+\]
+\end{document}`,
+    fixed: r`\documentclass{article}
+\begin{document}
+\[
+  \left\{ \frac{a}{b} \right\}
+\]
+\end{document}`,
+    expect: 'Missing delimiter (. inserted)',
+    related: ['missing-right-inserted', 'missing-dollar-inserted', 'extra-brace-or-forgotten-dollar'],
+    faq: [
+      {
+        question: 'Which delimiters can follow \\left and \\right?',
+        answer:
+          '«( ) [ ] \\{ \\} | \\| / \\backslash \\langle \\rangle \\lfloor \\rfloor \\lceil \\rceil \\uparrow \\downarrow \\updownarrow» and their double-arrow forms, plus «.» for an invisible delimiter. With amsmath, «\\lvert \\rvert \\lVert \\rVert» are the preferred forms of the bars.',
+      },
+      {
+        question: 'How do I write a set with curly braces in math?',
+        answer:
+          'Escape them: «\\{ x \\in A : x > 0 \\}», or «\\left\\{ ... \\right\\}» when the content is tall. Bare «{ }» are invisible grouping braces and never print.',
+      },
+      {
+        question: 'Why do I also get Extra \\right or Missing } inserted?',
+        answer:
+          'They are consequences of the first error: the «{» that TeX refused as a delimiter then opens a group, and the matching «\\right» ends up inside it. Fix the «\\left{» and the other messages go away.',
+      },
+    ],
+  },
 ]
 
 export const getLatexError = (slug: string): LatexErrorEntry | undefined =>

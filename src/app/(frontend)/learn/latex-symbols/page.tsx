@@ -21,10 +21,10 @@ const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs)
 
 const page = {
   slug: 'latex-symbols',
-  title: 'LaTeX Symbols: The Complete List (Math, Greek, Arrows, Sets, Logic)',
-  seoTitle: 'LaTeX Symbols: Complete List (Math, Greek, Arrows)',
-  description: 'Every common LaTeX symbol with its command and package: math operators, Greek letters, relations (\\approx), logic, sets, arrows, brackets, \\# and \\sum.',
-  keywords: 'latex symbols, symbols in latex, latex symbol, symbol latex, latex math symbols, math symbols latex, latex mathematical symbols, greek symbols math, greek symbols in math, latex greek symbols, latex approximately symbol, latex about symbol, latex approx, latex and symbol, latex land, latex wedge, latex # symbol, latex hash symbol, latex sum symbol, latex sum with limits, latex integral symbol, latex arrow symbols, latex set symbols, latex logic symbols, latex relation symbols, latex brackets, latex special characters, amssymb symbols, latex symbol list',
+  title: 'LaTeX Symbols: The Complete List of LaTeX Math Symbols (Greek, Arrows, Sets, Logic)',
+  seoTitle: 'LaTeX Symbols: Complete List of LaTeX Math Symbols',
+  description: 'LaTeX symbols and their commands: the 20 most used LaTeX math symbols, Greek letters, relations, logic, sets, arrows (\\to), ohm (\\Omega), \\times and \\sum.',
+  keywords: 'latex symbols, symbols in latex, latex symbol, symbol latex, latex math symbols, math symbols latex, latex mathematical symbols, mathematical symbols latex, symbols latex, greek symbols math, greek symbols in math, latex greek symbols, latex approximately symbol, latex about symbol, latex approx, latex and symbol, and symbol latex, latex land, latex wedge, ohm in latex, latex ohm symbol, tends to in latex, latex tends to, ex symbol latex, latex times symbol, latex x symbol, latex # symbol, latex hash symbol, latex sum symbol, latex sum with limits, latex integral symbol, latex arrow symbols, latex set symbols, latex logic symbols, latex relation symbols, latex brackets, latex special characters, amssymb symbols, latex symbol list',
 }
 
 const TOOLS = 'https://tools.useoctree.com/symbols'
@@ -59,6 +59,21 @@ const faq: FaqItem[] = [
     question: 'How do I write the sum symbol with limits in LaTeX?',
     answer:
       'Write \\sum_{i=1}^{n} a_i in math mode. In a display (\\[ ... \\]) the limits go above and below the ∑; inline ($...$) they go to the side to keep the line height small. Force them above and below inline with \\sum\\limits_{i=1}^{n} or \\displaystyle, and to the side in a display with \\sum\\nolimits.',
+  },
+  {
+    question: 'How do I write ohm in LaTeX?',
+    answer:
+      'The ohm symbol Ω is the capital Greek omega: $\\Omega$ in math mode, so a resistance is $R = 50\\,\\Omega$. For units in text, load siunitx and write \\qty{50}{\\ohm} (or \\SI{50}{\\ohm} in siunitx v2), which handles the spacing; \\unit{\\ohm} prints the unit alone. \\textohm from textcomp and \\ohm from gensymb print Ω in text mode without siunitx.',
+  },
+  {
+    question: 'How do I write “tends to” in LaTeX?',
+    answer:
+      'Use \\to, which prints the arrow → in math mode: $x \\to \\infty$ or $\\lim_{n \\to \\infty} a_n = L$. \\to is the same as \\rightarrow; \\longrightarrow gives a longer arrow and \\xrightarrow{n \\to \\infty} from amsmath puts the condition above the arrow. For one-sided limits write $x \\to 0^+$, and for monotone convergence $a_n \\nearrow L$ or $a_n \\searrow L$.',
+  },
+  {
+    question: 'What is the x (times) symbol in LaTeX?',
+    answer:
+      'The multiplication sign × is \\times in math mode: $3 \\times 4$, a $2 \\times 2$ matrix or $\\mathbf{a} \\times \\mathbf{b}$ for a cross product. It needs no package. Do not type the letter x: it prints as an italic variable and is spaced as one. For a multiplication dot use \\cdot ($a \\cdot b$), and for an asterisk in math use \\ast.',
   },
 ]
 
@@ -257,6 +272,44 @@ const bigOpRows: SymbolRow[] = [
   { glyph: '⋁', cmd: String.raw`\bigvee`, pkg: '', meaning: 'Big OR', tool: 'summation/big-vee' },
 ]
 
+/** The 20 LaTeX math symbols people look up most often, for the quick table at the top. */
+const topRows: SymbolRow[] = [
+  { glyph: '±', cmd: String.raw`\pm`, pkg: '', meaning: 'Plus or minus', tool: 'math/plus-minus' },
+  { glyph: '×', cmd: String.raw`\times`, pkg: '', meaning: 'Times, multiplication (the “x” symbol)', tool: 'math/multiplication' },
+  { glyph: '⋅', cmd: String.raw`\cdot`, pkg: '', meaning: 'Multiplication dot', tool: 'math/dot-product' },
+  { glyph: '÷', cmd: String.raw`\div`, pkg: '', meaning: 'Division', tool: 'math/division' },
+  { glyph: 'a⁄b', cmd: String.raw`\frac{a}{b}`, pkg: '', meaning: 'Fraction', tool: 'math/fraction' },
+  { glyph: '√x', cmd: String.raw`\sqrt{x}`, pkg: '', meaning: 'Square root', tool: 'math/square-root' },
+  { glyph: '≤', cmd: String.raw`\leq`, pkg: '', meaning: 'Less than or equal to', tool: 'math/less-than-or-equal' },
+  { glyph: '≥', cmd: String.raw`\geq`, pkg: '', meaning: 'Greater than or equal to', tool: 'math/greater-than-or-equal' },
+  { glyph: '≠', cmd: String.raw`\neq`, pkg: '', meaning: 'Not equal to', tool: 'math/not-equal' },
+  { glyph: '≈', cmd: String.raw`\approx`, pkg: '', meaning: 'Approximately equal to', tool: 'math/approximately-equal' },
+  { glyph: '∞', cmd: String.raw`\infty`, pkg: '', meaning: 'Infinity', tool: 'math/infinity' },
+  { glyph: '→', cmd: String.raw`\to`, pkg: '', meaning: 'Tends to, maps to (same as \\rightarrow)', tool: 'arrows/right-arrow' },
+  { glyph: '⇒', cmd: String.raw`\Rightarrow`, pkg: '', meaning: 'Implies', tool: 'arrows/right-arrow-double' },
+  { glyph: '∑', cmd: String.raw`\sum_{i=1}^{n}`, pkg: '', meaning: 'Sum with limits', tool: 'math/summation' },
+  { glyph: '∫', cmd: String.raw`\int_{a}^{b}`, pkg: '', meaning: 'Integral', tool: 'math/integral' },
+  { glyph: '∂', cmd: String.raw`\partial`, pkg: '', meaning: 'Partial derivative', tool: 'math/partial-derivative' },
+  { glyph: '∈', cmd: String.raw`\in`, pkg: '', meaning: 'Element of', tool: 'math/element-of' },
+  { glyph: '∀', cmd: String.raw`\forall`, pkg: '', meaning: 'For all', tool: 'math/for-all' },
+  { glyph: 'α', cmd: String.raw`\alpha`, pkg: '', meaning: 'Greek alpha (\\beta, \\gamma, \\pi, \\theta likewise)', tool: 'greek/alpha' },
+  { glyph: 'Ω', cmd: String.raw`\Omega`, pkg: '', meaning: 'Capital omega, the ohm symbol', tool: 'greek/omega-upper' },
+]
+
+/** Symbols that are searched for by name rather than by category. */
+const searchedRows: SymbolRow[] = [
+  { glyph: 'Ω', cmd: String.raw`\Omega`, pkg: '', meaning: 'Ohm in math mode: $50\\,\\Omega$', tool: 'greek/omega-upper' },
+  { glyph: '50 Ω', cmd: String.raw`\qty{50}{\ohm}`, pkg: 'siunitx', meaning: 'Ohm as a unit with correct spacing (\\SI{50}{\\ohm} in siunitx v2)' },
+  { glyph: 'Ω', cmd: String.raw`\textohm`, pkg: 'textcomp', meaning: 'Ohm in text mode (also \\ohm from gensymb)' },
+  { glyph: '→', cmd: String.raw`\to`, pkg: '', meaning: 'Tends to: $x \\to \\infty$ (same as \\rightarrow)', tool: 'arrows/right-arrow' },
+  { glyph: '⟶', cmd: String.raw`\longrightarrow`, pkg: '', meaning: 'Long tends-to arrow', tool: 'arrows/long-right-arrow' },
+  { glyph: '→ⁿ', cmd: String.raw`\xrightarrow{n \to \infty}`, pkg: 'amsmath', meaning: 'Tends to, with the condition above the arrow' },
+  { glyph: '↗ ↘', cmd: String.raw`\nearrow \searrow`, pkg: '', meaning: 'Increases to, decreases to (monotone limits)', tool: 'arrows/northeast-arrow' },
+  { glyph: '×', cmd: String.raw`\times`, pkg: '', meaning: 'The “x” (times) symbol: $3 \\times 4$, $2 \\times 2$ matrix', tool: 'math/multiplication' },
+  { glyph: '∧', cmd: String.raw`\land`, pkg: '', meaning: 'Logical and (same as \\wedge)', tool: 'logic/logical-and' },
+  { glyph: '&', cmd: String.raw`\&`, pkg: '', meaning: 'The ampersand character in text' },
+]
+
 const ExtLink: React.FC<{ href: string; children: React.ReactNode; className?: string; title?: string }> = ({
   href,
   children,
@@ -327,7 +380,7 @@ export default async function LearnLatexSymbolsPage() {
         </div>
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
-          <h1>LaTeX Symbols: The Complete List (Math, Greek, Arrows, Sets, Logic)</h1>
+          <h1>LaTeX Symbols: The Complete List of LaTeX Math Symbols (Greek, Arrows, Sets, Logic)</h1>
 
           <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
@@ -375,13 +428,31 @@ Text mode: 50\\% off, R\\&D, item \\#3, a\\_b.
             source="www:learn:latex-symbols:symbols-top"
           />
           <p className="lead">
-            LaTeX has a command for every symbol you are likely to need, from ± and ≈ to ∀, ⇒ and
-            ∑. This page is the complete list of the common ones, grouped the way you look for
-            them: math operators, Greek symbols, relations, logic and sets, arrows, brackets,
-            special characters in text and the big operators. Each table gives the symbol, the
-            command, the package (if any) and what it usually means; click a symbol to open its
-            own page with variants and copy-ready code. Every snippet compiles as shown.
+            LaTeX symbols are backslash commands: <code>\pm</code> prints ±, <code>\approx</code>{' '}
+            prints ≈ and <code>\sum</code> prints ∑. This page is the complete list of the common
+            LaTeX math symbols and text symbols, grouped the way you look for them: the 20 most
+            used commands first, then math operators, Greek symbols, relations, logic and sets,
+            arrows, brackets, special characters in text and the big operators. Each table gives
+            the symbol, the command, the package (if any) and what it usually means; click a
+            symbol to open its own page with variants and copy-ready code. Every snippet compiles
+            as shown.
           </p>
+
+          {/* ── Quick table ── */}
+          <h2>LaTeX Math Symbols: The 20 Most Used Commands</h2>
+          <p>
+            If you only need one symbol, it is probably in this table. All twenty are built into
+            LaTeX and work in math mode (<code>$...$</code>) without any package. The sections
+            below give the full lists by category.
+          </p>
+          <SymbolTable rows={topRows} />
+          <pre><code>{`\\documentclass{article}
+\\begin{document}
+$a \\pm b$, $3 \\times 4$, $a \\cdot b$, $a \\div b$, $\\frac{1}{2}$, $\\sqrt{2}$,
+$x \\leq y$, $x \\geq y$, $x \\neq y$, $\\pi \\approx 3.14$, $\\infty$,
+$x \\to \\infty$, $p \\Rightarrow q$, $\\sum_{i=1}^{n} i$, $\\int_{a}^{b} f(x)\\,dx$,
+$\\partial f / \\partial x$, $x \\in A$, $\\forall x$, $\\alpha$, $R = 50\\,\\Omega$
+\\end{document}`}</code></pre>
 
           {/* ── Math mode vs text mode ── */}
           <h2>Math Mode vs Text Mode</h2>
@@ -592,6 +663,36 @@ $x \\notin \\emptyset$, therefore $\\therefore$ and because $\\because$.
 \\]
 \\end{document}`}</code></pre>
 
+          {/* ── Searched by name ── */}
+          <h2>Ohm, Tends To, Times and And: Symbols Searched by Name</h2>
+          <p>
+            Some symbols are looked up by what they are called rather than by category. Ohm in
+            LaTeX is the capital omega, <code>\Omega</code>, written in math mode with a thin space
+            before it: <code>{`$R = 50\\,\\Omega$`}</code>. If the document uses{' '}
+            <code>siunitx</code> for units, <code>{`\\qty{50}{\\ohm}`}</code> handles the spacing
+            and the font for you (<code>{`\\SI{50}{\\ohm}`}</code> in siunitx v2, which still
+            works in v3). &ldquo;Tends to&rdquo; is the arrow <code>\to</code>, as in{' '}
+            <code>{`x \\to \\infty`}</code>; it is identical to <code>\rightarrow</code>. The
+            &ldquo;ex&rdquo; symbol of multiplication is <code>\times</code> (×), never the letter
+            x, which prints as an italic variable. The and symbol is <code>\land</code> (∧) for
+            logical and, or <code>\&amp;</code> for the ampersand character in text.
+          </p>
+          <SymbolTable rows={searchedRows} />
+          <pre><code>{`\\documentclass{article}
+\\usepackage{amsmath}
+\\usepackage{siunitx}
+\\begin{document}
+Ohm: $R = 50\\,\\Omega$, in text \\qty{50}{\\ohm}, impedance $Z = 4.7\\,\\mathrm{k}\\Omega$.
+
+Tends to: $f(x) \\to 0$ as $x \\to \\infty$, \\quad
+$\\lim_{n \\to \\infty} \\frac{1}{n} = 0$, \\quad
+$a_n \\xrightarrow{n \\to \\infty} L$, \\quad $x \\to 0^{+}$.
+
+Times: $3 \\times 4 = 12$, a $2 \\times 2$ matrix, $\\mathbf{a} \\times \\mathbf{b}$.
+
+And: $p \\land q$ in logic, Smith \\& Sons in text.
+\\end{document}`}</code></pre>
+
           {/* ── Brackets ── */}
           <h2>Brackets and Delimiters</h2>
           <p>
@@ -795,6 +896,34 @@ Math mode: an angle of $90^\\circ$ and $\\theta = 45^{\\circ}$.
             and below inline with <code>{`\\sum\\limits_{i=1}^{n}`}</code> or{' '}
             <code>\displaystyle</code>, and to the side in a display with{' '}
             <code>\sum\nolimits</code>.
+          </p>
+          <h3>How do I write ohm in LaTeX?</h3>
+          <p>
+            The ohm symbol Ω is the capital Greek omega: <code>$\Omega$</code> in math mode, so a
+            resistance is <code>{`$R = 50\\,\\Omega$`}</code>. For units in text, load siunitx and
+            write <code>{`\\qty{50}{\\ohm}`}</code> (or <code>{`\\SI{50}{\\ohm}`}</code> in
+            siunitx v2), which handles the spacing; <code>{`\\unit{\\ohm}`}</code> prints the unit
+            alone. <code>\textohm</code> from textcomp and <code>\ohm</code> from gensymb print Ω
+            in text mode without siunitx.
+          </p>
+          <h3>How do I write &ldquo;tends to&rdquo; in LaTeX?</h3>
+          <p>
+            Use <code>\to</code>, which prints the arrow → in math mode:{' '}
+            <code>{`$x \\to \\infty$`}</code> or <code>{`$\\lim_{n \\to \\infty} a_n = L$`}</code>.{' '}
+            <code>\to</code> is the same as <code>\rightarrow</code>; <code>\longrightarrow</code>{' '}
+            gives a longer arrow and <code>{`\\xrightarrow{n \\to \\infty}`}</code> from amsmath
+            puts the condition above the arrow. For one-sided limits write{' '}
+            <code>{`$x \\to 0^+$`}</code>, and for monotone convergence{' '}
+            <code>{`$a_n \\nearrow L$`}</code> or <code>{`$a_n \\searrow L$`}</code>.
+          </p>
+          <h3>What is the x (times) symbol in LaTeX?</h3>
+          <p>
+            The multiplication sign × is <code>\times</code> in math mode:{' '}
+            <code>{`$3 \\times 4$`}</code>, a <code>{`$2 \\times 2$`}</code> matrix or{' '}
+            <code>{`$\\mathbf{a} \\times \\mathbf{b}$`}</code> for a cross product. It needs no
+            package. Do not type the letter x: it prints as an italic variable and is spaced as
+            one. For a multiplication dot use <code>\cdot</code> (<code>{`$a \\cdot b$`}</code>),
+            and for an asterisk in math use <code>\ast</code>.
           </p>
 
           {/* ── Next Steps ── */}

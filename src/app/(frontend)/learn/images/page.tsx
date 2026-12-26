@@ -15,22 +15,37 @@ import { LearnSchema } from '@/components/Learn/schema'
 export const dynamic = 'force-static'
 export const revalidate = 3600
 
-const breadcrumbs = getLearnBreadcrumbs('Figures in LaTeX', 'images')
+const breadcrumbs = getLearnBreadcrumbs('\\includegraphics in LaTeX', 'images')
 const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs)
 
 const page = {
   slug: 'images',
-  title: 'Figures in LaTeX: \\includegraphics, Captions and References',
-  seoTitle: 'Figures in LaTeX: \\includegraphics, Captions, \\ref',
-  description: 'Figures in LaTeX: \\includegraphics with width and scale, the figure environment, [htbp] and [H] placement, captions, \\label and \\ref, wrapfig and errors.',
-  keywords: 'figures in latex, figure in latex, latex figure, latex includegraphics, includegraphics, latex image, latex insert image, figures reference, figure ref, latex figure ref, latex ref figure, latex autoref, latex caption, latex figure placement, latex figure htbp, latex figure H, latex float, latex centering figure, latex figure width, graphicspath, wrapfig, wrapfigure, list of figures, too many unprocessed floats, latex file not found image',
+  title: '\\includegraphics in LaTeX: Insert Images and Figures',
+  seoTitle: '\\includegraphics in LaTeX: Insert Images and Figures',
+  description: '\\includegraphics in LaTeX: insert PNG, JPG or PDF images, the figure environment, what [htbp] means, captions, \\label, \\ref and placeholder figures.',
+  keywords: 'includegraphics, latex includegraphics, includegraphics latex, includegraphics options, latex insert image, insert image latex, insert image in latex, images in latex, latex images, latex insert png, latex include png, insert figure latex, figures in latex, figure in latex, latex figure, latex figures, latex placeholder figure, latex figure placeholder, latex placeholder image, placeholder figure latex, what does htbp mean in latex, latex htbp, latex includegraphics caption, latex image, figures reference, figure ref, latex figure ref, latex ref figure, latex autoref, latex caption, latex figure placement, latex figure H, latex float, latex centering figure, latex figure width, graphicspath, wrapfig, wrapfigure, list of figures, too many unprocessed floats, latex file not found image',
 }
 
 const faq: FaqItem[] = [
   {
     question: 'How do I insert an image in LaTeX?',
     answer:
-      'Load \\usepackage{graphicx} in the preamble and write \\includegraphics[width=0.8\\textwidth]{plot} where the image should go. The file extension can be left out; pdfLaTeX accepts PDF, PNG and JPG. For a numbered figure with a caption, put it inside \\begin{figure} … \\end{figure} with \\centering, \\caption{...} and \\label{fig:plot}.',
+      'Load \\usepackage{graphicx} in the preamble, put the PNG, JPG or PDF file next to the main .tex file (or in a folder named in \\graphicspath) and write \\includegraphics[width=0.8\\textwidth]{plot} where the image should go. The file extension can be left out. For a numbered figure with a caption, put it inside \\begin{figure} … \\end{figure} with \\centering, \\caption{...} and \\label{fig:plot}.',
+  },
+  {
+    question: 'Which image formats does \\includegraphics support?',
+    answer:
+      'With pdfLaTeX, XeLaTeX and LuaLaTeX: PDF, PNG and JPG directly, and EPS through an automatic conversion to PDF (epstopdf, which current TeX Live runs under its default restricted shell escape). Plain latex with dvips takes EPS only. SVG, TIFF, BMP and GIF are not supported: export them to PDF (for drawings and plots) or PNG (for screenshots and photos) first. Use PDF for vector graphics so they stay sharp at any zoom, and PNG or JPG at 300 dpi or more for raster images.',
+  },
+  {
+    question: 'What does [htbp] mean in LaTeX?',
+    answer:
+      '[htbp] is the placement specifier of a figure or table float. The letters are the positions LaTeX may use: h for here (at the point in the text), t for the top of a page, b for the bottom of a page and p for a separate page of floats. Their order in the brackets does not matter; LaTeX always tries here, then top, then bottom, then a float page. Adding ! ([!htbp]) relaxes the limits on how much of a page floats may take, and [H] from the float package means exactly here, no floating.',
+  },
+  {
+    question: 'How do I make a placeholder figure in LaTeX?',
+    answer:
+      'Use the example images that ship with every TeX distribution: \\includegraphics[width=0.6\\textwidth]{example-image} (also example-image-a, -b, -c, example-image-golden and example-image-16x9) from the mwe package. For a plain box, \\rule{0.6\\textwidth}{4cm} draws a filled rectangle of that size, and \\fbox{\\rule{0pt}{4cm}\\rule{0.6\\textwidth}{0pt}} draws an empty frame. \\usepackage[draft]{graphicx} replaces every real image with a frame showing the file name, which also speeds up compiling.',
   },
   {
     question: 'How do I reference a figure in LaTeX?',
@@ -84,7 +99,7 @@ export default async function LearnImagesPage() {
         </div>
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
-          <h1>Figures in LaTeX: \includegraphics, Captions and References</h1>
+          <h1>\includegraphics in LaTeX: Insert Images and Figures</h1>
 
           <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40 break-words">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
@@ -128,13 +143,15 @@ Figure~\\ref{fig:sample} shows a sample image.
 \\end{document}`}</code></pre>
           </div>
           <p className="lead">
-            A figure in LaTeX has two parts: the image itself, inserted with{' '}
-            <code>\includegraphics</code> from the <code>graphicx</code> package, and the{' '}
-            <code>figure</code> environment around it, which adds a numbered caption and lets
-            LaTeX place it where it fits on the page. This guide covers both, how to size and
-            position images, how to label and reference figures, wrapping text around a figure,
-            the list of figures, and the errors that come up most: missing files, too many
-            unprocessed floats and figures that drift away from their text.
+            <code>\includegraphics</code> is the LaTeX command that inserts an image. It comes
+            from the <code>graphicx</code> package, takes the file name (PNG, JPG or PDF) and
+            options such as <code>width</code>, and is usually wrapped in a <code>figure</code>{' '}
+            environment, which adds a numbered caption and lets LaTeX place the figure where it
+            fits on the page. This guide covers inserting an image step by step, every{' '}
+            <code>\includegraphics</code> option, what <code>[htbp]</code> means, captions and
+            references, placeholder figures, text wrapped around a figure, the list of figures,
+            and the errors that come up most: missing files, too many unprocessed floats and
+            figures that drift away from their text.
           </p>
           <p>
             The examples use <code>example-image-a</code>, a placeholder that ships with every
@@ -142,8 +159,94 @@ Figure~\\ref{fig:sample} shows a sample image.
             it with your own file name, such as <code>figures/plot</code>.
           </p>
 
+          {/* ── Insert an image ── */}
+          <h2>Insert an Image in LaTeX (PNG, JPG, PDF)</h2>
+          <p>Inserting an image takes four steps:</p>
+          <ol>
+            <li>
+              <strong>Add the file.</strong> Put the PNG, JPG or PDF in the same folder as the
+              main <code>.tex</code> file, or in a subfolder such as <code>figures/</code>. Use
+              only letters, digits, hyphens and underscores in the name: <code>plot-v2.png</code>,
+              not <code>my plot.v2.png</code>.
+            </li>
+            <li>
+              <strong>Load graphicx.</strong> <code>{`\\usepackage{graphicx}`}</code> in the
+              preamble. If images live in subfolders, add{' '}
+              <code>{`\\graphicspath{{figures/}{images/}}`}</code>: each folder in its own braces,
+              with the trailing slash.
+            </li>
+            <li>
+              <strong>Insert it.</strong> <code>{`\\includegraphics[width=0.8\\textwidth]{plot}`}</code>.
+              Leave the extension off and LaTeX picks the best format it finds, so{' '}
+              <code>plot</code> matches <code>plot.pdf</code> or <code>plot.png</code>. Paths are
+              relative to the main file, not to a chapter file included with <code>\input</code>.
+            </li>
+            <li>
+              <strong>Caption and reference it.</strong> Wrap the command in{' '}
+              <code>figure</code> with <code>\centering</code>, <code>{`\\caption{...}`}</code> and{' '}
+              <code>{`\\label{fig:plot}`}</code>, then write <code>{`Figure~\\ref{fig:plot}`}</code>{' '}
+              in the text.
+            </li>
+          </ol>
+          <pre><code>{`\\documentclass{article}
+\\usepackage{graphicx}
+\\graphicspath{{figures/}}   % optional: where to look for image files
+
+\\begin{document}
+As Figure~\\ref{fig:plot} shows, the method converges quickly.
+
+\\begin{figure}[htbp]
+  \\centering
+  % replace example-image-a with your file, e.g. plot (for figures/plot.png)
+  \\includegraphics[width=0.8\\textwidth]{example-image-a}
+  \\caption{Convergence of the method.}
+  \\label{fig:plot}
+\\end{figure}
+\\end{document}`}</code></pre>
+          <h3>Which image formats does LaTeX support?</h3>
+          <div className="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Engine</th>
+                  <th>Formats read directly</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>pdfLaTeX</td>
+                  <td>PDF, PNG, JPG</td>
+                  <td>EPS is converted to PDF automatically by current TeX Live (epstopdf)</td>
+                </tr>
+                <tr>
+                  <td>XeLaTeX, LuaLaTeX</td>
+                  <td>PDF, PNG, JPG</td>
+                  <td>Same as pdfLaTeX; EPS conversion as above</td>
+                </tr>
+                <tr>
+                  <td>latex + dvips</td>
+                  <td>EPS only</td>
+                  <td>Convert PNG and JPG to EPS, or switch to pdfLaTeX</td>
+                </tr>
+                <tr>
+                  <td>Any</td>
+                  <td>SVG, TIFF, BMP, GIF: not supported</td>
+                  <td>Export to PDF (drawings, plots) or PNG (photos, screenshots); the <code>svg</code> package needs Inkscape and shell escape</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Prefer PDF for plots and diagrams: it is a vector format and stays sharp at any zoom.
+            Use PNG for screenshots and JPG for photos, at 300 dpi or more for print. Give
+            figures a consistent width (<code>0.8\textwidth</code> for single figures, say) and
+            reference every figure in the text, since a float may not land next to the paragraph
+            that discusses it.
+          </p>
+
           {/* ── includegraphics ── */}
-          <h2>LaTeX \includegraphics: Inserting an Image</h2>
+          <h2>LaTeX \includegraphics Options</h2>
           <p>
             <code>{`\\includegraphics{file}`}</code> places an image at its natural size, like a
             large letter in the line. The optional argument sizes and transforms it:
@@ -182,11 +285,11 @@ Figure~\\ref{fig:sample} shows a sample image.
 \\includegraphics[trim=2cm 1cm 2cm 1cm, clip, width=0.5\\textwidth]{example-image-c}
 \\end{document}`}</code></pre>
           <p>
-            Leave out the file extension and LaTeX picks the best format available. pdfLaTeX,
-            XeLaTeX and LuaLaTeX read PDF, PNG and JPG; EPS files are converted to PDF
-            automatically by current distributions. SVG is not supported directly: export it to
-            PDF, or use the <code>svg</code> package with Inkscape installed. Prefer PDF for
-            plots and diagrams so they stay sharp at any zoom, and PNG or JPG for photos.
+            <code>width</code> and <code>height</code> given together distort the image unless{' '}
+            <code>keepaspectratio</code> is added. <code>trim</code> takes four lengths in the
+            order left, bottom, right, top and only takes effect with <code>clip</code>. Options
+            that apply to every image can be set once with{' '}
+            <code>{`\\setkeys{Gin}{width=0.8\\textwidth}`}</code> in the preamble.
           </p>
 
           {/* ── figure env ── */}
@@ -245,10 +348,19 @@ The response in Figure~\\ref{fig:response} settles after a few trials.
               </tbody>
             </table>
           </div>
+          <h3>What does [htbp] mean?</h3>
           <p>
-            The default is <code>tbp</code>. <code>[htbp]</code> is the usual safe choice;
-            a lone <code>[h]</code> is risky, because if the figure does not fit right there it
-            waits, and every later float waits behind it.
+            <code>[htbp]</code> means the figure may go <strong>h</strong>ere, at the{' '}
+            <strong>t</strong>op of a page, at the <strong>b</strong>ottom of a page, or on a
+            separate <strong>p</strong>age of floats. It is a set of permissions, not a ranking:{' '}
+            <code>[bthp]</code> behaves exactly like <code>[htbp]</code>, because LaTeX always
+            tries the positions in the fixed order here, top, bottom, page. The default when you
+            give no specifier is <code>tbp</code>, so an unadorned <code>figure</code> never
+            stays &ldquo;here&rdquo;. <code>[htbp]</code> is the usual safe choice; a lone{' '}
+            <code>[h]</code> is risky, because if the figure does not fit right there it waits,
+            and every later float waits behind it. <code>[!htbp]</code> adds an exclamation mark
+            that lets a float take more of the page than the normal limits allow, and{' '}
+            <code>[H]</code> (capital, from the <code>float</code> package) switches floating off.
           </p>
           <pre><code>{`\\documentclass{article}
 \\usepackage{graphicx}
@@ -333,7 +445,9 @@ As Figure~\\ref{fig:error} on page~\\pageref{fig:error} shows, the error drops.
             For two images in one figure, put each in a <code>minipage</code> with its own
             caption. For panels labeled (a), (b) under a shared caption, use{' '}
             <code>subcaption</code>; the <Link href="/learn/subfigures">subfigures guide</Link>{' '}
-            covers it in detail.
+            covers it in detail. If the two images share one caption and need no sub-labels, two{' '}
+            <code>{`\\includegraphics[width=0.48\\linewidth]`}</code> commands with{' '}
+            <code>\hfill</code> between them inside one <code>figure</code> are enough.
           </p>
           <pre><code>{`\\documentclass{article}
 \\usepackage{graphicx}
@@ -375,6 +489,52 @@ As Figure~\\ref{fig:error} on page~\\pageref{fig:error} shows, the error drops.
 \\end{wrapfigure}
 \\lipsum[1-2]
 \\end{document}`}</code></pre>
+
+          {/* ── Placeholder ── */}
+          <h2>Placeholder Figure in LaTeX</h2>
+          <p>
+            While the real image is not ready, a placeholder figure keeps the layout, caption and
+            reference working. There are three ways to make one. The <code>mwe</code> package,
+            installed with every TeX distribution, ships ready-made images that{' '}
+            <code>\includegraphics</code> finds without any path: <code>example-image</code>{' '}
+            (4:3, labelled &ldquo;Image&rdquo;), <code>example-image-a</code>,{' '}
+            <code>example-image-b</code> and <code>example-image-c</code> (labelled A, B, C),{' '}
+            <code>example-image-golden</code> (golden ratio), <code>example-image-16x9</code>{' '}
+            and <code>example-grid-100x100pt</code>. <code>\rule</code> draws a filled box of any
+            width and height with no package at all. And <code>{`\\usepackage[draft]{graphicx}`}</code>{' '}
+            turns every real image into a frame printed with its file name, which is also the
+            quickest way to speed up compiling a figure-heavy document.
+          </p>
+          <pre><code>{`\\documentclass{article}
+\\usepackage{graphicx}   % add [draft] to show frames instead of images
+
+\\begin{document}
+\\begin{figure}[htbp]
+  \\centering
+  \\includegraphics[width=0.6\\textwidth]{example-image}   % mwe placeholder
+  \\caption{Placeholder from the mwe package.}
+  \\label{fig:placeholder-mwe}
+\\end{figure}
+
+\\begin{figure}[htbp]
+  \\centering
+  \\rule{0.6\\textwidth}{4cm}                               % filled black box
+  \\caption{Placeholder drawn with \\textbackslash rule.}
+  \\label{fig:placeholder-rule}
+\\end{figure}
+
+\\begin{figure}[htbp]
+  \\centering
+  \\fbox{\\rule{0pt}{4cm}\\rule{0.6\\textwidth}{0pt}}        % empty frame of that size
+  \\caption{An empty framed placeholder.}
+  \\label{fig:placeholder-frame}
+\\end{figure}
+\\end{document}`}</code></pre>
+          <p>
+            Use the same <code>width</code> for the placeholder as for the final image so the
+            page breaks do not change when you swap it in. A single{' '}
+            <code>{`\\includegraphics[draft]{file}`}</code> also works for one image at a time.
+          </p>
 
           {/* ── Errors ── */}
           <h2>Common Errors and Fixes</h2>
@@ -438,21 +598,54 @@ As Figure~\\ref{fig:error} on page~\\pageref{fig:error} shows, the error drops.
           </div>
           <p>
             Paths with spaces or extra dots in the file name (<code>my plot.v2.png</code>) also
-            cause trouble on some setups; rename files to letters, digits, hyphens and
-            underscores. For a full walkthrough of image formats and folder layouts, see the{' '}
-            <Link href="/blog/insert-images-latex-complete-guide">guide to inserting images in LaTeX</Link>.
+            cause trouble on some setups (LaTeX 2019 and newer accepts spaces, older
+            installations and some tools do not); rename files to letters, digits, hyphens and
+            underscores. Servers are case-sensitive, so <code>Figure.PNG</code> is not{' '}
+            <code>figure.png</code>.
           </p>
 
           {/* ── FAQ ── */}
           <h2>Frequently Asked Questions</h2>
           <h3>How do I insert an image in LaTeX?</h3>
           <p>
-            Load <code>{`\\usepackage{graphicx}`}</code> in the preamble and write{' '}
+            Load <code>{`\\usepackage{graphicx}`}</code> in the preamble, put the PNG, JPG or PDF
+            file next to the main <code>.tex</code> file (or in a folder named in{' '}
+            <code>\graphicspath</code>) and write{' '}
             <code>{`\\includegraphics[width=0.8\\textwidth]{plot}`}</code> where the image should
-            go. The file extension can be left out; pdfLaTeX accepts PDF, PNG and JPG. For a
-            numbered figure with a caption, put it inside <code>{`\\begin{figure}`}</code> &hellip;{' '}
-            <code>{`\\end{figure}`}</code> with <code>\centering</code>,{' '}
-            <code>{`\\caption{...}`}</code> and <code>{`\\label{fig:plot}`}</code>.
+            go. The file extension can be left out. For a numbered figure with a caption, put it
+            inside <code>{`\\begin{figure}`}</code> &hellip; <code>{`\\end{figure}`}</code> with{' '}
+            <code>\centering</code>, <code>{`\\caption{...}`}</code> and{' '}
+            <code>{`\\label{fig:plot}`}</code>.
+          </p>
+          <h3>Which image formats does \includegraphics support?</h3>
+          <p>
+            With pdfLaTeX, XeLaTeX and LuaLaTeX: PDF, PNG and JPG directly, and EPS through an
+            automatic conversion to PDF (epstopdf, which current TeX Live runs under its default
+            restricted shell escape). Plain latex with dvips takes EPS only. SVG, TIFF, BMP and
+            GIF are not supported: export them to PDF (for drawings and plots) or PNG (for
+            screenshots and photos) first. Use PDF for vector graphics so they stay sharp at any
+            zoom, and PNG or JPG at 300 dpi or more for raster images.
+          </p>
+          <h3>What does [htbp] mean in LaTeX?</h3>
+          <p>
+            <code>[htbp]</code> is the placement specifier of a figure or table float. The letters
+            are the positions LaTeX may use: <code>h</code> for here (at the point in the text),{' '}
+            <code>t</code> for the top of a page, <code>b</code> for the bottom of a page and{' '}
+            <code>p</code> for a separate page of floats. Their order in the brackets does not
+            matter; LaTeX always tries here, then top, then bottom, then a float page. Adding{' '}
+            <code>!</code> (<code>[!htbp]</code>) relaxes the limits on how much of a page floats
+            may take, and <code>[H]</code> from the float package means exactly here, no floating.
+          </p>
+          <h3>How do I make a placeholder figure in LaTeX?</h3>
+          <p>
+            Use the example images that ship with every TeX distribution:{' '}
+            <code>{`\\includegraphics[width=0.6\\textwidth]{example-image}`}</code> (also{' '}
+            <code>example-image-a</code>, <code>-b</code>, <code>-c</code>,{' '}
+            <code>example-image-golden</code> and <code>example-image-16x9</code>) from the mwe
+            package. For a plain box, <code>{`\\rule{0.6\\textwidth}{4cm}`}</code> draws a filled
+            rectangle of that size, and <code>{`\\fbox{\\rule{0pt}{4cm}\\rule{0.6\\textwidth}{0pt}}`}</code>{' '}
+            draws an empty frame. <code>{`\\usepackage[draft]{graphicx}`}</code> replaces every
+            real image with a frame showing the file name, which also speeds up compiling.
           </p>
           <h3>How do I reference a figure in LaTeX?</h3>
           <p>
@@ -499,7 +692,6 @@ As Figure~\\ref{fig:error} on page~\\pageref{fig:error} shows, the error drops.
           <h2>Next Steps</h2>
           <ul>
             <li><Link href="/learn/subfigures">Subfigures</Link> &ndash; Panels (a), (b) with subcaption</li>
-            <li><Link href="/blog/insert-images-latex-complete-guide">Insert Images in LaTeX (blog)</Link> &ndash; Formats, folders and troubleshooting</li>
             <li><Link href="/learn/tables">Tables</Link> &ndash; The other common float, with captions above</li>
             <li><Link href="/learn/tikz">TikZ</Link> &ndash; Draw diagrams directly in LaTeX</li>
             <li><Link href="/learn/pgfplots">PGFPlots</Link> &ndash; Plots from data, without exporting images</li>

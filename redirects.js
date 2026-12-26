@@ -34,6 +34,13 @@ const redirects = async () => {
     { source: '/blog/octree-vs-overleaf', destination: '/learn/octree-vs-overleaf', permanent: true },
     { source: '/blog/overleaf-vs-octree-latex-editor-speed-comparison-2025', destination: '/learn/octree-vs-overleaf', permanent: true },
     { source: '/blog/top-ai-latex-tools-compared-pricing-speed-accuracy', destination: '/learn/best-ai-latex-editors', permanent: true },
+    // Blog posts that duplicated a /learn guide and split its rankings; their
+    // extra material was folded into the guide (2026-12).
+    { source: '/blog/insert-images-latex-complete-guide', destination: '/learn/images', permanent: true },
+    { source: '/blog/beamer-presentations-latex-slides-tutorial', destination: '/learn/beamer', permanent: true },
+    { source: '/blog/latex-code-listings-programming-display', destination: '/learn/code-listings', permanent: true },
+    // Folded into the templates guide (step-by-step section, common errors, FAQ) on 2026-12-25.
+    { source: '/blog/how-to-create-resume-in-latex-complete-guide', destination: '/blog/latex-resume-templates-professional-cv-guide', permanent: true },
   ]
 
   // The old Compile API page documented a raw compile host and an API key that

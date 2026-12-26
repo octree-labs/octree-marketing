@@ -12,19 +12,29 @@ export const revalidate = 3600
 
 const page = {
   slug: 'document-classes',
-  title: 'LaTeX Document Classes: article, report, book and Options',
-  seoTitle: 'LaTeX Document Classes: article, report, book',
+  title: '\\documentclass in LaTeX: Document Classes (article, report, book) and Options',
+  seoTitle: '\\documentclass: LaTeX Document Classes and Options',
   description:
-    'Choose a LaTeX document class, compare article, report and book, trace global options, and diagnose unused settings and package clashes with tested examples.',
+    '\\documentclass in LaTeX: every option (10pt, a4paper, twoside, twocolumn, draft, titlepage, fleqn, openright), article vs report vs book, and class errors.',
   keywords:
-    'latex document classes, documentclass, article report book, latex class options, twoside',
+    'latex documentclass, documentclass, documentclass latex, \\documentclass, latex document classes, latex document class, document class latex, document classes latex, latex documentclass options, documentclass latex options, latex class options, latex report vs article, latex article vs report, article report book, latex twoside, latex oneside, latex twocolumn, latex a4paper, latex 12pt, latex titlepage option, latex openright, latex fleqn, latex leqno, latex landscape option',
 }
 const breadcrumbSchema = generateBreadcrumbSchema(getLearnBreadcrumbs(page.title, page.slug))
 const faq: FaqItem[] = [
   {
-    question: 'What is the difference between article, report, and book?',
+    question: 'What does \\documentclass do in LaTeX?',
     answer:
-      'article uses sections without chapters. report adds chapters and normally a separate title page. book adds front, main, and back matter, defaults to two-sided layout, and normally starts chapters on right-hand pages.',
+      '\\documentclass[options]{class} is the first command of a LaTeX file. It loads the class file (article.cls, report.cls, book.cls, beamer.cls, …) that defines the sectioning commands, title layout, page style and numbering, and applies the options in the square brackets, such as 12pt, a4paper, twoside or twocolumn. Exactly one \\documentclass is allowed, and it must come before any \\usepackage.',
+  },
+  {
+    question: 'What are the \\documentclass options?',
+    answer:
+      'For the standard classes: 10pt, 11pt or 12pt for the font size; a4paper or letterpaper (also a5paper, b5paper, legalpaper, executivepaper) for the paper; oneside or twoside; onecolumn or twocolumn; landscape; draft or final; titlepage or notitlepage; fleqn for left-aligned equations; leqno for equation numbers on the left; and openright or openany for chapter openings in report and book. Options are separated by commas: \\documentclass[11pt,a4paper,twoside]{report}.',
+  },
+  {
+    question: 'What is the difference between article, report and book (report vs article)?',
+    answer:
+      'article uses sections without chapters, puts the title on the first text page and numbers figures 1, 2, 3. report adds \\chapter, gives the title and abstract their own pages and numbers figures per chapter (1.1, 1.2). book adds \\frontmatter, \\mainmatter and \\backmatter, has no abstract environment, defaults to two-sided layout and starts chapters on right-hand pages.',
   },
   {
     question: 'Can I use two document classes in one file?',
@@ -42,7 +52,40 @@ const faq: FaqItem[] = [
       'No. twoside changes the document layout for odd and even pages. Duplex printing is a separate printer setting. Inspect inner margins and chapter openings before printing and binding.',
   },
 ]
-const sections: { title: string; paragraphs: string[]; code?: string }[] = [
+type Table = { head: string[]; rows: string[][] }
+
+const optionRows: Table = {
+  head: ['Option', 'Default', 'Effect'],
+  rows: [
+    ['10pt, 11pt, 12pt', '10pt', 'Base font size; headings, footnotes and captions scale from it. Other sizes need extarticle/extreport or KOMA-Script.'],
+    ['a4paper, letterpaper', 'letterpaper', 'Paper size (also a5paper, b5paper, legalpaper, executivepaper). Margins are set separately, e.g. with geometry.'],
+    ['oneside, twoside', 'oneside (book: twoside)', 'twoside mirrors the margins on odd and even pages and allows different running headers; it does not switch the printer to duplex.'],
+    ['onecolumn, twocolumn', 'onecolumn', 'twocolumn sets the body text in two columns; figure* and table* span both.'],
+    ['landscape', 'portrait', 'Swaps the paper width and height.'],
+    ['draft, final', 'final', 'draft marks overfull lines with a black bar and makes graphicx print a frame instead of each image.'],
+    ['titlepage, notitlepage', 'notitlepage (report, book: titlepage)', 'titlepage puts \\maketitle (and the abstract) on a page of its own.'],
+    ['fleqn', 'centered', 'Displayed equations are set flush left, indented by \\mathindent, instead of centered.'],
+    ['leqno', 'right', 'Equation numbers on the left instead of the right.'],
+    ['openright, openany', 'book: openright; report: openany', 'Whether a \\chapter may start on any page or only on a right-hand (odd) page. Not used by article.'],
+  ],
+}
+
+const classRows: Table = {
+  head: ['', 'article', 'report', 'book'],
+  rows: [
+    ['Top level of the hierarchy', '\\section', '\\chapter', '\\chapter (and \\part)'],
+    ['Section numbers', '1, 1.1', '1.1, 1.1.1 (chapter first)', '1.1, 1.1.1 (chapter first)'],
+    ['Figure and equation numbers', '1, 2, 3', '1.1, 1.2 per chapter', '1.1, 1.2 per chapter'],
+    ['Title', 'On the first text page', 'Own title page', 'Own title page'],
+    ['abstract environment', 'Yes', 'Yes (own page)', 'No'],
+    ['Default sides', 'oneside', 'oneside', 'twoside'],
+    ['Chapter openings', '—', 'openany', 'openright'],
+    ['\\frontmatter, \\mainmatter, \\backmatter', 'No', 'No', 'Yes'],
+    ['Typical use', 'Papers, assignments, short reports', 'Theses, long reports', 'Books, monographs'],
+  ],
+}
+
+const sections: { title: string; paragraphs: string[]; code?: string; table?: Table }[] = [
   {
     title: 'What the document class controls',
     paragraphs: [
@@ -53,7 +96,8 @@ const sections: { title: string; paragraphs: string[]; code?: string }[] = [
     code: '\\documentclass[12pt,a4paper]{article}\n\\title{A Short Research Note}\n\\author{Ada Lovelace}\n\\date{}\n\\begin{document}\n\\maketitle\n\\begin{abstract}\nA brief summary of the research question and result.\n\\end{abstract}\n\\section{Introduction}\nAn article begins its main hierarchy with sections.\n\\subsection{Scope}\nThis example needs no additional packages.\n\\end{document}',
   },
   {
-    title: 'Compare article, report, book, and specialist classes',
+    title: 'article vs report vs book',
+    table: classRows,
     paragraphs: [
       'The standard article class has sections but no \\chapter command. Its title normally shares a page with the text, and it supplies an abstract environment. This makes it a useful starting point for assignments, short technical reports, and papers without a required publisher template. Its default layout is one-sided.',
       'The standard report class adds chapters and normally gives the title its own page. It also supplies an abstract environment. Chapters may begin on the next available page by default, rather than always on a right-hand page. Use it for structured reports or a thesis when your institution does not require a particular class.',
@@ -62,8 +106,10 @@ const sections: { title: string; paragraphs: string[]; code?: string }[] = [
     ],
   },
   {
-    title: 'Set font size, paper size, and columns deliberately',
+    title: '\\documentclass options: font size, paper, sides, columns and more',
+    table: optionRows,
     paragraphs: [
+      'The options go in the square brackets of \\documentclass, separated by commas, and the standard classes accept the ones in this table. Any option the class does not know is passed on to the packages (see the global options section below); if nothing uses it you get an Unused global option warning.',
       'The standard article, report, and book classes support 10pt, 11pt, and 12pt base font sizes, with 10pt the default. The option changes the base size and related dimensions, not every printed character to an identical size. Headings, footnotes, and captions still use their own size rules.',
       'Use a4paper or letterpaper to select the intended sheet size explicitly. The standard classes default to letterpaper, so a document intended for A4 should say so. Paper size and margins are separate decisions: the geometry package is a convenient way to request exact margins rather than changing internal lengths by hand.',
       'twocolumn requests two-column text in the standard classes. It affects line width, float behavior, and the space available for equations; it does not turn every object into a full-width object. Test a representative equation and table before committing to the layout. For publisher submissions, let the class handle columns rather than reproducing its appearance manually.',
@@ -146,13 +192,35 @@ export default async function LearnPage() {
           <h1>{page.title}</h1>
           <p className="lead">
             {
-              'Choose article for a paper without chapters, report for a longer document with chapters, and book for a book with front matter and two-sided layout. Put \\documentclass[12pt,a4paper]{article} at the top of the file. If a publisher or university supplies a template, use its class instead of choosing your own.'
+              '\\documentclass is the first line of every LaTeX file: it names the document class and, in square brackets, its options. Choose article for a paper without chapters, report for a longer document with chapters, and book for a book with front matter and two-sided layout, then add options such as 12pt, a4paper, twoside or twocolumn: \\documentclass[12pt,a4paper]{article}. If a publisher or university supplies a template, use its class instead of choosing your own.'
             }
           </p>
-          <p className="text-sm text-muted-foreground">Updated December 7, 2026</p>
-          {sections.map(({ title, paragraphs, code }) => (
+          <p className="text-sm text-muted-foreground">Updated December 25, 2026</p>
+          {sections.map(({ title, paragraphs, code, table }) => (
             <section key={title}>
               <h2>{title}</h2>
+              {table && (
+                <div className="overflow-x-auto">
+                  <table>
+                    <thead>
+                      <tr>
+                        {table.head.map((cell, i) => (
+                          <th key={i}>{cell}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {table.rows.map((row) => (
+                        <tr key={row[0]}>
+                          {row.map((cell, i) => (
+                            <td key={i}>{i === 0 && table !== classRows ? <code>{cell}</code> : cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               {paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

@@ -20,10 +20,10 @@ const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs)
 
 const page = {
   slug: 'laplace-transform-table',
-  title: 'Laplace Transform Table: Common Pairs, Properties and LaTeX Source',
-  seoTitle: 'Laplace Transform Table: Pairs, Properties + LaTeX',
-  description: 'Laplace transform table with 26 pairs and regions of convergence, all properties and theorems, inverse transforms by partial fractions, and LaTeX source.',
-  keywords: 'laplace transform table, laplace table, table of laplace transforms, laplace transform chart, laplace transform properties, inverse laplace transform table, laplace transform of sin, laplace transform of cos, laplace transform of e^at, laplace transform of t^n, laplace transform of unit step, laplace transform of delta function, laplace transform pairs, laplace transform latex, mathcal L latex',
+  title: 'Laplace Transform Table',
+  seoTitle: 'Laplace Transform Table (Table of Laplace Transforms)',
+  description: 'Laplace transform table: 26 pairs with regions of convergence, an inverse Laplace transform table, every property, worked examples and the LaTeX source.',
+  keywords: 'laplace transform table, laplace table, table of laplace transforms, laplace transformation table, laplace chart, laplace transform chart, laplace transform pairs, laplace pairs, laplace transform properties, inverse laplace transform table, inverse laplace table, laplace transform formula sheet, laplace transform of sin, laplace transform of cos, laplace transform of e^at, laplace transform of t^n, laplace transform of unit step, laplace transform of delta function, laplace transform pairs, laplace transform latex, mathcal L latex',
 }
 
 const faq: FaqItem[] = [
@@ -51,6 +51,11 @@ const faq: FaqItem[] = [
     question: 'Is this the one-sided or two-sided Laplace transform?',
     answer:
       'One-sided (unilateral), integrating from 0 to ∞. That is the transform used for initial value problems and in engineering courses, and the derivative rules with f(0) and f′(0) only make sense for it. The bilateral transform integrates from −∞ to ∞, is closer to the Fourier transform, and has different tables for functions that are nonzero for t < 0.',
+  },
+  {
+    question: 'How do I use an inverse Laplace transform table?',
+    answer:
+      'Factor the denominator of F(s), split it into partial fractions and match each term to a row of the inverse table by its shape: 1/(s − a) is e^(at), 1/(s − a)^n is t^(n−1) e^(at)/(n − 1)!, 1/(s² + ω²) is sin(ωt)/ω and s/(s² + ω²) is cos(ωt); complete the square to get the shifted forms ((s − a)² + ω²) for complex poles. Pull constants out by linearity, and handle a factor e^(−as) last by delaying the result and multiplying by the unit step u(t − a).',
   },
   {
     question: 'How do I write the Laplace transform symbol in LaTeX?',
@@ -84,51 +89,28 @@ export default async function LaplaceTransformTablePage() {
         </div>
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
-          <h1>Laplace Transform Table: Common Pairs, Properties and LaTeX Source</h1>
+          <h1>Laplace Transform Table</h1>
           <p className="lead">
-            The Laplace transform turns a function of time <em>f</em>(<em>t</em>) into a function
-            of a complex variable <em>F</em>(<em>s</em>), and in doing so turns derivatives into
-            multiplication by <em>s</em>. That is why it solves linear differential equations,
-            circuits and control systems by algebra. This page is the table you keep open while
-            doing that: 26 transform pairs with their regions of convergence, every property and
-            theorem, two worked inverse transforms, and the LaTeX source for the whole table so you
-            can paste it into your own notes.
-          </p>
-
-          {/* ───────────────────────────── Definition ───────────────────────────── */}
-          <h2>Definition and Region of Convergence</h2>
-          <p>
-            For a function <em>f</em>(<em>t</em>) defined for <em>t</em> &ge; 0, the (one-sided)
-            Laplace transform is
-          </p>
-          <p className="text-center text-xl">
-            <em>F</em>(<em>s</em>) = &#8466;&#123;<em>f</em>(<em>t</em>)&#125; = &int;<sub>0</sub><sup>&infin;</sup>{' '}
-            <em>e</em><sup>&minus;<em>st</em></sup> <em>f</em>(<em>t</em>) d<em>t</em>
-          </p>
-          <p>
-            The integral converges only when <em>s</em> is far enough to the right in the complex
-            plane: there is a real number <em>a</em>, the <strong>abscissa of convergence</strong>,
-            such that the integral exists for every <em>s</em> with Re <em>s</em> &gt; <em>a</em>{' '}
-            and (for most functions) diverges to its left. That half-plane is the{' '}
-            <strong>region of convergence</strong>, and it is the third column of the table below.
-            The transform is written &#8466;&#123;<em>f</em>&#125;, &#8466;[<em>f</em>] or simply{' '}
-            <em>F</em>(<em>s</em>); the inverse transform &#8466;<sup>&minus;1</sup>&#123;<em>F</em>&#125;
-            recovers <em>f</em>(<em>t</em>) for <em>t</em> &ge; 0.
-          </p>
-          <p>
-            Throughout the table, <em>n</em> is a non-negative integer, <em>a</em>, <em>b</em>{' '}
-            and &omega; are constants, <em>u</em>(<em>t</em> &minus; <em>a</em>) is the unit step
-            (Heaviside function, also written <em>H</em> or &theta;) that jumps from 0 to 1 at{' '}
-            <em>t</em> = <em>a</em>, and &delta; is the Dirac delta.
+            This Laplace table lists the 26 Laplace transform pairs you meet in differential
+            equations, circuits and control systems, each with its region of convergence, followed
+            by an inverse Laplace transform table arranged by the form of <em>F</em>(<em>s</em>),
+            every property and theorem, two worked inverse transforms by partial fractions, and
+            the LaTeX source for the whole table so you can paste it into your own notes. The
+            Laplace transform turns a function of time <em>f</em>(<em>t</em>) into a function of a
+            complex variable <em>F</em>(<em>s</em>) and turns derivatives into multiplication by{' '}
+            <em>s</em>; read the table of Laplace transforms left to right for a forward transform
+            and right to left for an inverse one.
           </p>
 
           {/* ───────────────────────────── Pairs Table ───────────────────────────── */}
-          <h2>Table of Laplace Transform Pairs</h2>
+          <h2>Table of Laplace Transforms (26 Pairs)</h2>
           <p>
             The pairs are grouped as they are usually taught: powers of <em>t</em>, exponentials,
             sines and cosines, damped and growing oscillations, then the step and impulse functions
-            that handle switching. Read it left to right for a forward transform and right to left
-            for an inverse one.
+            that handle switching. <em>n</em> is a non-negative integer, <em>a</em>, <em>b</em> and
+            &omega; are constants, <em>u</em>(<em>t</em> &minus; <em>a</em>) is the unit step
+            (Heaviside function) and &delta; is the Dirac delta; the last column is the region of
+            convergence, explained under the definition below.
           </p>
           <table>
             <thead>
@@ -176,6 +158,76 @@ export default async function LaplaceTransformTablePage() {
             rows 11 and 12 with &omega; = <em>ia</em>, which is why the sign in the denominator
             flips. Row 10 is the partial-fraction pair you meet most often when inverting a
             transform with two real poles.
+          </p>
+
+          {/* ───────────────────────────── Inverse Table ───────────────────────────── */}
+          <h2>Inverse Laplace Transform Table</h2>
+          <p>
+            When you are inverting, you start from the shape of <em>F</em>(<em>s</em>), so this
+            inverse Laplace transform table is the same information indexed by <em>F</em>. The
+            denominators are the ones that come out of partial fractions: a simple pole, a repeated
+            pole, an irreducible quadratic and a shifted quadratic. Constants in the numerator come
+            out by linearity, so match the denominator first and fix the constant afterwards.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><em>F</em>(<em>s</em>)</th>
+                <th scope="col"><em>f</em>(<em>t</em>) = &#8466;<sup>&minus;1</sup>&#123;<em>F</em>(<em>s</em>)&#125;, <em>t</em> &ge; 0</th>
+                <th scope="col">Shape</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1 / <em>s</em></td><td>1</td><td>Simple pole at 0</td></tr>
+              <tr><td>1 / <em>s</em><sup><em>n</em></sup> (<em>n</em> = 1, 2, …)</td><td><em>t</em><sup><em>n</em>&minus;1</sup> / (<em>n</em> &minus; 1)!</td><td>Repeated pole at 0</td></tr>
+              <tr><td>1 / (<em>s</em> &minus; <em>a</em>)</td><td><em>e</em><sup><em>at</em></sup></td><td>Simple pole at <em>a</em></td></tr>
+              <tr><td>1 / (<em>s</em> &minus; <em>a</em>)<sup><em>n</em></sup></td><td><em>t</em><sup><em>n</em>&minus;1</sup> <em>e</em><sup><em>at</em></sup> / (<em>n</em> &minus; 1)!</td><td>Repeated pole at <em>a</em></td></tr>
+              <tr><td>1 / (<em>s</em>(<em>s</em> &minus; <em>a</em>))</td><td>(<em>e</em><sup><em>at</em></sup> &minus; 1) / <em>a</em></td><td>Poles at 0 and <em>a</em></td></tr>
+              <tr><td>1 / ((<em>s</em> &minus; <em>a</em>)(<em>s</em> &minus; <em>b</em>))</td><td>(<em>e</em><sup><em>at</em></sup> &minus; <em>e</em><sup><em>bt</em></sup>) / (<em>a</em> &minus; <em>b</em>)</td><td>Two real poles</td></tr>
+              <tr><td><em>s</em> / ((<em>s</em> &minus; <em>a</em>)(<em>s</em> &minus; <em>b</em>))</td><td>(<em>a e</em><sup><em>at</em></sup> &minus; <em>b e</em><sup><em>bt</em></sup>) / (<em>a</em> &minus; <em>b</em>)</td><td>Two real poles, <em>s</em> on top</td></tr>
+              <tr><td>1 / (<em>s</em><sup>2</sup> + &omega;<sup>2</sup>)</td><td>sin(&omega;<em>t</em>) / &omega;</td><td>Imaginary poles ±<em>i</em>&omega;</td></tr>
+              <tr><td><em>s</em> / (<em>s</em><sup>2</sup> + &omega;<sup>2</sup>)</td><td>cos(&omega;<em>t</em>)</td><td>Imaginary poles, <em>s</em> on top</td></tr>
+              <tr><td>1 / (<em>s</em><sup>2</sup> &minus; <em>a</em><sup>2</sup>)</td><td>sinh(<em>at</em>) / <em>a</em></td><td>Real poles ±<em>a</em></td></tr>
+              <tr><td><em>s</em> / (<em>s</em><sup>2</sup> &minus; <em>a</em><sup>2</sup>)</td><td>cosh(<em>at</em>)</td><td>Real poles ±<em>a</em>, <em>s</em> on top</td></tr>
+              <tr><td>1 / ((<em>s</em> &minus; <em>a</em>)<sup>2</sup> + &omega;<sup>2</sup>)</td><td><em>e</em><sup><em>at</em></sup> sin(&omega;<em>t</em>) / &omega;</td><td>Complex poles <em>a</em> ± <em>i</em>&omega;</td></tr>
+              <tr><td>(<em>s</em> &minus; <em>a</em>) / ((<em>s</em> &minus; <em>a</em>)<sup>2</sup> + &omega;<sup>2</sup>)</td><td><em>e</em><sup><em>at</em></sup> cos(&omega;<em>t</em>)</td><td>Complex poles, shifted <em>s</em> on top</td></tr>
+              <tr><td>1 / (<em>s</em><sup>2</sup> + &omega;<sup>2</sup>)<sup>2</sup></td><td>(sin(&omega;<em>t</em>) &minus; &omega;<em>t</em> cos(&omega;<em>t</em>)) / (2&omega;<sup>3</sup>)</td><td>Repeated imaginary poles</td></tr>
+              <tr><td><em>s</em> / (<em>s</em><sup>2</sup> + &omega;<sup>2</sup>)<sup>2</sup></td><td><em>t</em> sin(&omega;<em>t</em>) / (2&omega;)</td><td>Repeated imaginary poles, <em>s</em> on top</td></tr>
+              <tr><td>1 / &radic;<em>s</em></td><td>1 / &radic;(&pi;<em>t</em>)</td><td>Branch point at 0</td></tr>
+              <tr><td>1 / <em>s</em><sup>3/2</sup></td><td>2 &radic;(<em>t</em> / &pi;)</td><td>Branch point at 0</td></tr>
+              <tr><td>1</td><td>&delta;(<em>t</em>)</td><td>Impulse</td></tr>
+              <tr><td><em>e</em><sup>&minus;<em>as</em></sup></td><td>&delta;(<em>t</em> &minus; <em>a</em>)</td><td>Delayed impulse</td></tr>
+              <tr><td><em>e</em><sup>&minus;<em>as</em></sup> / <em>s</em></td><td><em>u</em>(<em>t</em> &minus; <em>a</em>)</td><td>Delayed step</td></tr>
+              <tr><td><em>e</em><sup>&minus;<em>as</em></sup> <em>F</em>(<em>s</em>)</td><td><em>u</em>(<em>t</em> &minus; <em>a</em>) <em>f</em>(<em>t</em> &minus; <em>a</em>)</td><td>Any delayed function</td></tr>
+            </tbody>
+          </table>
+          <p>
+            A numerator that does not match any row is split: for a quadratic denominator write
+            the numerator as <em>A</em>(<em>s</em> &minus; <em>a</em>) + <em>B</em>&omega; so that
+            the cosine and sine rows apply directly, as in Example 2 below. A factor{' '}
+            <em>e</em><sup>&minus;<em>as</em></sup> is always handled last: invert the rest, then
+            delay by <em>a</em> and multiply by <em>u</em>(<em>t</em> &minus; <em>a</em>).
+          </p>
+
+          {/* ───────────────────────────── Definition ───────────────────────────── */}
+          <h2>Definition and Region of Convergence</h2>
+          <p>
+            For a function <em>f</em>(<em>t</em>) defined for <em>t</em> &ge; 0, the (one-sided)
+            Laplace transform is
+          </p>
+          <p className="text-center text-xl">
+            <em>F</em>(<em>s</em>) = &#8466;&#123;<em>f</em>(<em>t</em>)&#125; = &int;<sub>0</sub><sup>&infin;</sup>{' '}
+            <em>e</em><sup>&minus;<em>st</em></sup> <em>f</em>(<em>t</em>) d<em>t</em>
+          </p>
+          <p>
+            The integral converges only when <em>s</em> is far enough to the right in the complex
+            plane: there is a real number <em>a</em>, the <strong>abscissa of convergence</strong>,
+            such that the integral exists for every <em>s</em> with Re <em>s</em> &gt; <em>a</em>{' '}
+            and (for most functions) diverges to its left. That half-plane is the{' '}
+            <strong>region of convergence</strong>, and it is the last column of the table above.
+            The transform is written &#8466;&#123;<em>f</em>&#125;, &#8466;[<em>f</em>] or simply{' '}
+            <em>F</em>(<em>s</em>); the inverse transform &#8466;<sup>&minus;1</sup>&#123;<em>F</em>&#125;
+            recovers <em>f</em>(<em>t</em>) for <em>t</em> &ge; 0.
           </p>
 
           {/* ───────────────────────────── Properties Table ───────────────────────────── */}
@@ -581,6 +633,19 @@ convergence of $f$.
             integrates from &minus;&infin; to &infin;, is closer to the Fourier transform, and has
             different tables for functions that are nonzero for <em>t</em> &lt; 0.
           </p>
+          <h3>How do I use an inverse Laplace transform table?</h3>
+          <p>
+            Factor the denominator of <em>F</em>(<em>s</em>), split it into partial fractions and
+            match each term to a row of the inverse table by its shape: 1/(<em>s</em> &minus;{' '}
+            <em>a</em>) is <em>e</em><sup><em>at</em></sup>, 1/(<em>s</em> &minus; <em>a</em>)<sup><em>n</em></sup>{' '}
+            is <em>t</em><sup><em>n</em>&minus;1</sup> <em>e</em><sup><em>at</em></sup>/(<em>n</em> &minus; 1)!,
+            1/(<em>s</em><sup>2</sup> + &omega;<sup>2</sup>) is sin(&omega;<em>t</em>)/&omega; and{' '}
+            <em>s</em>/(<em>s</em><sup>2</sup> + &omega;<sup>2</sup>) is cos(&omega;<em>t</em>); complete
+            the square to get the shifted forms ((<em>s</em> &minus; <em>a</em>)<sup>2</sup> + &omega;<sup>2</sup>)
+            for complex poles. Pull constants out by linearity, and handle a factor{' '}
+            <em>e</em><sup>&minus;<em>as</em></sup> last by delaying the result and multiplying by
+            the unit step <em>u</em>(<em>t</em> &minus; <em>a</em>).
+          </p>
           <h3>How do I write the Laplace transform symbol in LaTeX?</h3>
           <p>
             <code>\mathcal&#123;L&#125;</code> in math mode gives the calligraphic &#8466;;{' '}
@@ -600,6 +665,7 @@ convergence of $f$.
             <li><Link href="/learn/greek-alphabet">The Greek Alphabet</Link> – &omega;, &tau;, &sigma;, &gamma; and &delta; with their LaTeX commands</li>
             <li><Link href="/learn/equation-numbering">Equation Numbering and Referencing</Link> – Number the transform definition and cite it from the text</li>
             <li><Link href="/learn/math-functions">Math Functions in LaTeX</Link> – \sin, \cos, \ln, \operatorname and \DeclareMathOperator</li>
+            <li><Link href="/learn/derivative-rules">Derivative Rules</Link> – The derivatives the transform turns into multiplication by <em>s</em></li>
           </ul>
 
           {/* ───────────────────────────── Free LaTeX Tools ───────────────────────────── */}

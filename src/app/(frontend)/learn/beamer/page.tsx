@@ -15,14 +15,15 @@ import { LearnSchema } from '@/components/Learn/schema'
 export const dynamic = 'force-static'
 export const revalidate = 3600
 
-const breadcrumbs = getLearnBreadcrumbs('Beamer in LaTeX', 'beamer')
+const breadcrumbs = getLearnBreadcrumbs('Beamer Tutorial', 'beamer')
 const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs)
 
 const page = {
   slug: 'beamer',
-  title: 'Beamer in LaTeX: Presentations, Frames and Themes',
-  description: 'Beamer LaTeX tutorial: a minimal deck, frames, themes and color themes, \\pause and \\only overlays, columns, blocks, title page, handouts, notes and errors.',
-  keywords: 'beamer, beamer latex, latex beamer, latex frame, latex frames, beamer frame, beamer presentation, latex presentation, latex slides, beamer themes, beamer color themes, usetheme madrid, beamer pause, beamer only, beamer onslide, beamer overlays, beamer columns, beamer block, beamer title page, beamer handout, beamer notes, beamer allowframebreaks, beamer fragile, beamer verbatim, beamer tutorial',
+  title: 'Beamer Tutorial: LaTeX Presentations, Frames, Overlays and Themes',
+  seoTitle: 'Beamer Tutorial: LaTeX Presentations, Frames, Themes',
+  description: 'Beamer is the LaTeX class for presentations: frames, themes, \\only vs \\onslide overlays, the compress and aspectratio options, quotes and section slides.',
+  keywords: 'beamer, beamer latex, latex beamer, beamer tutorial, beamer presentation, beamer slides, beamer deck, latex slides, latex presentation, beamer class, latex frame, latex frames, beamer frame, beamer themes, beamer color themes, usetheme madrid, beamer pause, beamer only, latex beamer only, beamer onslide, beamer visible invisible, beamer overlays, beamer compress, beamer class options, beamer aspectratio, beamer quote, latex beamer quote, beamer section slide, latex beamer section slide, atbeginsection, beamer columns, beamer block, beamer title page, beamer handout, beamer notes, beamer allowframebreaks, allowframebreaks beamer, beamer fragile, beamer verbatim',
 }
 
 const faq: FaqItem[] = [
@@ -56,6 +57,31 @@ const faq: FaqItem[] = [
     answer:
       'Beamer reads the whole frame as an argument before typesetting it, and verbatim material cannot be read that way. Add the fragile option: \\begin{frame}[fragile]. Without it you get errors such as “Missing } inserted” or “File ended while scanning use of \\@xverbatim”. The \\end{frame} of a fragile frame must be on a line of its own.',
   },
+  {
+    question: 'What is the difference between \\only, \\onslide and \\visible in Beamer?',
+    answer:
+      '\\only<2>{...} typesets its content only on the given slides and takes no space on the others, so the layout reflows. \\onslide<2->{...}, \\uncover<2->{...} and \\visible<2->{...} always reserve the space and merely hide the content on the other slides, so nothing jumps; \\uncover additionally honours \\setbeamercovered{transparent}, \\visible does not. \\invisible<2>{...} is the complement of \\visible: present and taking space, but hidden on slide 2.',
+  },
+  {
+    question: 'What does the compress option do in Beamer?',
+    answer:
+      '\\documentclass[compress]{beamer} makes the navigation bars as small as possible: in themes whose headline shows one small circle per frame (Berlin, Frankfurt, Singapore, Darmstadt, Dresden), the circles of all subsections are placed on one line instead of one line per subsection, which saves a line of slide height. It has no visible effect on themes without such bars, like Madrid or default. Other useful class options are aspectratio=169 for 16:9 slides, t to align every frame at the top, handout to collapse overlays and 10pt or 12pt for the base font size (the default is 11pt).',
+  },
+  {
+    question: 'How do I put a quote in Beamer?',
+    answer:
+      'The standard quote and quotation environments work inside a frame and indent the text on both sides: \\begin{quote} The best way to predict the future is to invent it. \\end{quote}. Attribute it with a right-aligned line, \\hfill --- Alan Kay, or put the quotation in a block whose title is the source, \\begin{block}{Alan Kay, 1971} ... \\end{block}. For typographically correct quotation marks around a word or phrase, load csquotes and write \\enquote{like this}.',
+  },
+  {
+    question: 'How do I make a section slide in Beamer?',
+    answer:
+      'Add \\AtBeginSection[]{\\begin{frame}{Outline}\\tableofcontents[currentsection]\\end{frame}} to the preamble. Every \\section then inserts an outline frame with the current section highlighted and the others greyed out; [currentsection,hideothersubsections] keeps it short. For a plain divider instead, use \\begin{frame}\\centering\\Huge\\insertsection\\end{frame} as the body, or \\sectionpage, which typesets the section number and title with the section page template of the theme. Keep the empty []: it is the text for starred sections (\\section*), and leaving it out would give them an outline frame too.',
+  },
+  {
+    question: 'How do I make Beamer slides 16:9?',
+    answer:
+      'Use the class option \\documentclass[aspectratio=169]{beamer}. The slide is 16 cm by 9 cm instead of the default 12.8 cm by 9.6 cm (4:3), so the text width grows while fonts stay the same size. Other ratios are 1610, 149, 141, 54 and 32; 43 is the default.',
+  },
 ]
 
 export default async function LearnBeamerPage() {
@@ -84,7 +110,7 @@ export default async function LearnBeamerPage() {
         </div>
 
         <article className="prose prose-lg dark:prose-invert max-w-4xl mx-auto">
-          <h1>Beamer in LaTeX: Presentations, Frames and Themes</h1>
+          <h1>Beamer Tutorial: LaTeX Presentations, Frames, Overlays and Themes</h1>
 
           <div className="not-prose my-6 p-6 rounded-lg border bg-muted/40">
             <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Quick answer</p>
@@ -132,13 +158,15 @@ export default async function LearnBeamerPage() {
 \\end{document}`}</code></pre>
           </div>
           <p className="lead">
-            Beamer is the LaTeX class for slides. You write a presentation the same way you write
-            a paper, with the same math, citations and figures, and the result is a PDF that
-            opens full screen on any computer. This guide starts from a complete deck and covers
-            frames, the built-in themes and color themes, overlays with <code>\pause</code>,{' '}
-            <code>\only</code> and <code>\onslide</code>, columns, blocks and figures, the title
-            page and section navigation, handouts and speaker notes, and the errors that come up
-            most. Every snippet compiles as shown.
+            Beamer is the LaTeX class for presentations. You write a Beamer deck the same way you
+            write a paper, with the same math, citations and figures, and the result is a PDF of
+            slides that opens full screen on any computer. This Beamer tutorial starts from a
+            complete deck and covers frames, the built-in themes and color themes, the class
+            options (<code>aspectratio</code>, <code>compress</code>, <code>t</code>), overlays
+            with <code>\pause</code>, <code>\only</code>, <code>\onslide</code> and{' '}
+            <code>\visible</code>, columns, blocks, figures and quotes, the title page, section
+            slides with <code>\AtBeginSection</code>, handouts and speaker notes, and the errors
+            that come up most. Every snippet compiles as shown.
           </p>
 
           {/* ── Frames ── */}
@@ -268,10 +296,47 @@ export default async function LearnBeamerPage() {
   Normal text and \\alert{alerted text}.
 \\end{frame}
 \\end{document}`}</code></pre>
+
+          {/* ── Class options ── */}
+          <h2>Class Options: aspectratio, compress, [t] and handout</h2>
           <p>
-            The aspect ratio is a class option: <code>{`\\documentclass[aspectratio=169]{beamer}`}</code>{' '}
-            gives 16:9 slides (the default is 4:3); <code>1610</code>, <code>149</code> and{' '}
-            <code>43</code> are also available. For font sizes on slides see{' '}
+            Options that affect the whole deck go in the square brackets of{' '}
+            <code>\documentclass</code>. The ones that matter in practice:
+          </p>
+          <div className="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Option</th>
+                  <th>Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>aspectratio=169</code></td><td>16:9 slides (16 cm × 9 cm). The default <code>43</code> is 12.8 cm × 9.6 cm; <code>1610</code>, <code>149</code>, <code>141</code>, <code>54</code> and <code>32</code> also exist</td></tr>
+                <tr><td><code>compress</code></td><td>Makes the navigation bars as small as possible: in themes with one small circle per frame in the headline (Berlin, Frankfurt, Singapore, Darmstadt, Dresden), all subsections share one line instead of one line each. No effect on Madrid or default</td></tr>
+                <tr><td><code>t</code></td><td>Aligns the content of every frame at the top instead of vertically centering it; a single frame can override with <code>[c]</code> or <code>[b]</code></td></tr>
+                <tr><td><code>handout</code></td><td>Collapses overlays so each frame is one page, for printing (see Handouts and Notes below)</td></tr>
+                <tr><td><code>10pt</code>, <code>12pt</code></td><td>Base font size; the default is <code>11pt</code>, and <code>8pt</code>, <code>9pt</code>, <code>14pt</code>, <code>17pt</code>, <code>20pt</code> are available too</td></tr>
+                <tr><td><code>draft</code></td><td>Replaces headline, footline, sidebars and images with grey boxes for fast compiles</td></tr>
+                <tr><td><code>ignorenonframetext</code></td><td>Ignores text between frames instead of typesetting it (useful with <code>beamerarticle</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre><code>{`\\documentclass[aspectratio=169, compress, t, 10pt]{beamer}
+\\usetheme{Berlin}      % has frame circles in the headline, so compress matters
+\\begin{document}
+\\section{Setup}
+\\subsection{Data}
+\\begin{frame}{Top-aligned}
+  With the t option this text starts at the top of the frame.
+\\end{frame}
+\\subsection{Model}
+\\begin{frame}[c]{Centered}
+  This frame overrides the class option and is centered.
+\\end{frame}
+\\end{document}`}</code></pre>
+          <p>
+            Options are combined with commas, as above. For font sizes on individual slides see{' '}
             <Link href="/learn/font-size">LaTeX font size</Link>.
           </p>
 
@@ -338,6 +403,41 @@ export default async function LearnBeamerPage() {
             is shown greyed out instead of invisible, which helps the audience see where the
             frame is going.
           </p>
+          <h3>\only vs \onslide vs \visible and \invisible</h3>
+          <p>
+            These four are the ones people mix up. <code>\only</code> removes the content from the
+            other slides entirely, so whatever follows moves up; that is what you want when two
+            versions of a picture or a formula should occupy the same spot. <code>\onslide</code>,{' '}
+            <code>\uncover</code> and <code>\visible</code> keep the space and hide the content,
+            so the rest of the frame stays put while items appear. The difference between the
+            last two is <code>\setbeamercovered</code>: <code>\uncover</code> (and{' '}
+            <code>\onslide</code>) show hidden content transparently when that option is on,{' '}
+            <code>\visible</code> keeps it fully hidden. <code>\invisible</code> is the reverse of{' '}
+            <code>\visible</code>: shown everywhere except on the given slides.
+          </p>
+          <pre><code>{`\\documentclass{beamer}
+\\setbeamercovered{transparent}
+\\begin{document}
+\\begin{frame}{Four ways to hide}
+  \\only<1>{Slide 1 only; on slide 2 this line is gone and the rest moves up.}
+  \\only<2>{Slide 2 only, in the same place.}
+
+  \\onslide<2->{Appears on slide 2; before that, greyed out (transparent).}
+
+  \\visible<3->{Appears on slide 3; before that, fully hidden, space kept.}
+
+  \\invisible<2>{Shown on slides 1 and 3, hidden on slide 2.}
+
+  \\uncover<3>{Same as \\textbackslash onslide: greyed out except on slide 3.}
+\\end{frame}
+\\end{document}`}</code></pre>
+          <p>
+            The frame compiles to three slides. Overlay specifications also work on text
+            commands: <code>{`\\textbf<2>{bold on slide 2}`}</code>,{' '}
+            <code>{`\\textcolor<2>{red}{red on slide 2}`}</code> and{' '}
+            <code>{`\\begin{itemize}[<+-| alert@+>]`}</code>, which reveals the items one by one
+            and highlights the newest.
+          </p>
 
           {/* ── Columns, blocks, figures ── */}
           <h2>Columns, Blocks and Figures</h2>
@@ -402,6 +502,40 @@ export default async function LearnBeamerPage() {
             <Link href="/learn/tables">tables</Link> work as in any document.
           </p>
 
+          {/* ── Quotes ── */}
+          <h2>Quotes in Beamer</h2>
+          <p>
+            A quotation on a slide needs no Beamer-specific command. The standard{' '}
+            <code>quote</code> environment indents a short quotation on both sides,{' '}
+            <code>quotation</code> does the same with paragraph indents for longer passages, and
+            a <code>block</code> whose title is the source gives the quotation a colored box in
+            the theme&apos;s style. Attribute a quote with a right-aligned line, and for curly
+            quotation marks around a phrase load <code>csquotes</code> and use{' '}
+            <code>\enquote</code>, which picks the right marks for the document language.
+          </p>
+          <pre><code>{`\\documentclass{beamer}
+\\usetheme{Madrid}
+\\usepackage{csquotes}
+\\begin{document}
+\\begin{frame}{Quotes}
+  \\begin{quote}
+    The best way to predict the future is to invent it.
+    \\par\\hfill--- Alan Kay
+  \\end{quote}
+
+  \\begin{block}{Donald Knuth, 1974}
+    Premature optimization is the root of all evil.
+  \\end{block}
+
+  Knuth called it \\enquote{premature optimization}.
+\\end{frame}
+\\end{document}`}</code></pre>
+          <p>
+            For a quote that fills the slide, use a <code>[plain]</code> frame with{' '}
+            <code>\Large</code> or <code>\LARGE</code> and <code>\centering</code>; the{' '}
+            <code>epigraph</code> package also works in Beamer for short mottos.
+          </p>
+
           {/* ── Title page and sections ── */}
           <h2>Title Page and Sections</h2>
           <p>
@@ -455,6 +589,61 @@ export default async function LearnBeamerPage() {
             <Link href="/learn/beamer-footnote">Footnotes in Beamer</Link>. The{' '}
             <Link href="/learn/table-of-contents">table of contents guide</Link> covers outline
             styling in more depth.
+          </p>
+
+          {/* ── Section slides ── */}
+          <h2>Section Slides with \AtBeginSection</h2>
+          <p>
+            <code>\section</code> on its own produces no slide in Beamer; it only feeds the
+            outline and the navigation bars. To open every section with a slide, give{' '}
+            <code>\AtBeginSection</code> a frame, as the example above does. Three variants cover
+            most needs: an outline with the current section highlighted, a shorter outline that
+            hides the subsections of the other sections, and a plain divider that shows only the
+            section name. <code>\AtBeginSubsection</code> does the same at subsection level, and{' '}
+            <code>\sectionpage</code> typesets the section number and title with the theme&apos;s
+            section page template.
+          </p>
+          <pre><code>{`\\documentclass{beamer}
+\\usetheme{Madrid}
+
+% Variant 1: outline, current section highlighted, others greyed out
+% \\AtBeginSection[]{
+%   \\begin{frame}{Outline}
+%     \\tableofcontents[currentsection]
+%   \\end{frame}
+% }
+
+% Variant 2: shorter outline in a long talk
+% \\AtBeginSection[]{
+%   \\begin{frame}{Outline}
+%     \\tableofcontents[currentsection, hideothersubsections]
+%   \\end{frame}
+% }
+
+% Variant 3: plain divider slide
+\\AtBeginSection[]{
+  \\begin{frame}[plain]
+    \\centering
+    \\Huge\\insertsectionnumber. \\insertsection
+  \\end{frame}
+}
+
+\\begin{document}
+\\section{Background}
+\\begin{frame}{Background}
+  Content of the first section.
+\\end{frame}
+
+\\section{Method}
+\\begin{frame}{Method}
+  Content of the second section.
+\\end{frame}
+\\end{document}`}</code></pre>
+          <p>
+            Keep the empty <code>[]</code>: it is the text used for starred sections (
+            <code>\section*</code>), so leaving it out would give them a divider slide too. The
+            divider&apos;s frame number still counts; add <code>[noframenumbering]</code> next to{' '}
+            <code>[plain]</code> if the page numbers should skip it.
           </p>
 
           {/* ── Handouts and notes ── */}
@@ -593,8 +782,10 @@ Second reference group.
               </tbody>
             </table>
           </div>
+
           <p>
-            Code listings are the most common reason to need <code>[fragile]</code>:
+            <Link href="/learn/code-listings">Code listings with lstlisting</Link> are the most
+            common reason to need <code>[fragile]</code>:
           </p>
           <pre><code>{`\\documentclass{beamer}
 \\usepackage{listings}
@@ -646,12 +837,63 @@ def square(x):
             \@xverbatim&rdquo;. The <code>{`\\end{frame}`}</code> of a fragile frame must be on a
             line of its own.
           </p>
+          <h3>What is the difference between \only, \onslide and \visible in Beamer?</h3>
+          <p>
+            <code>{`\\only<2>{...}`}</code> typesets its content only on the given slides and takes
+            no space on the others, so the layout reflows. <code>{`\\onslide<2->{...}`}</code>,{' '}
+            <code>{`\\uncover<2->{...}`}</code> and <code>{`\\visible<2->{...}`}</code> always
+            reserve the space and merely hide the content on the other slides, so nothing jumps;{' '}
+            <code>\uncover</code> additionally honours{' '}
+            <code>{`\\setbeamercovered{transparent}`}</code>, <code>\visible</code> does not.{' '}
+            <code>{`\\invisible<2>{...}`}</code> is the complement of <code>\visible</code>:
+            present and taking space, but hidden on slide 2.
+          </p>
+          <h3>What does the compress option do in Beamer?</h3>
+          <p>
+            <code>{`\\documentclass[compress]{beamer}`}</code> makes the navigation bars as small
+            as possible: in themes whose headline shows one small circle per frame (Berlin,
+            Frankfurt, Singapore, Darmstadt, Dresden), the circles of all subsections are placed
+            on one line instead of one line per subsection, which saves a line of slide height.
+            It has no visible effect on themes without such bars, like Madrid or default. Other
+            useful class options are <code>aspectratio=169</code> for 16:9 slides, <code>t</code>{' '}
+            to align every frame at the top, <code>handout</code> to collapse overlays and{' '}
+            <code>10pt</code> or <code>12pt</code> for the base font size (the default is 11pt).
+          </p>
+          <h3>How do I put a quote in Beamer?</h3>
+          <p>
+            The standard <code>quote</code> and <code>quotation</code> environments work inside a
+            frame and indent the text on both sides. Attribute it with a right-aligned line,{' '}
+            <code>\hfill --- Alan Kay</code>, or put the quotation in a block whose title is the
+            source, <code>{`\\begin{block}{Alan Kay, 1971} ... \\end{block}`}</code>. For
+            typographically correct quotation marks around a word or phrase, load csquotes and
+            write <code>{`\\enquote{like this}`}</code>.
+          </p>
+          <h3>How do I make a section slide in Beamer?</h3>
+          <p>
+            Add{' '}
+            <code>{`\\AtBeginSection[]{\\begin{frame}{Outline}\\tableofcontents[currentsection]\\end{frame}}`}</code>{' '}
+            to the preamble. Every <code>\section</code> then inserts an outline frame with the
+            current section highlighted and the others greyed out;{' '}
+            <code>[currentsection,hideothersubsections]</code> keeps it short. For a plain
+            divider instead, use{' '}
+            <code>{`\\begin{frame}\\centering\\Huge\\insertsection\\end{frame}`}</code> as the body,
+            or <code>\sectionpage</code>. Keep the empty <code>[]</code>: it is the text for
+            starred sections.
+          </p>
+          <h3>How do I make Beamer slides 16:9?</h3>
+          <p>
+            Use the class option <code>{`\\documentclass[aspectratio=169]{beamer}`}</code>. The
+            slide is 16 cm by 9 cm instead of the default 12.8 cm by 9.6 cm (4:3), so the text
+            width grows while fonts stay the same size. Other ratios are <code>1610</code>,{' '}
+            <code>149</code>, <code>141</code>, <code>54</code> and <code>32</code>;{' '}
+            <code>43</code> is the default.
+          </p>
 
           {/* ── Next Steps ── */}
           <h2>Next Steps</h2>
           <ul>
             <li><Link href="/learn/beamer-footnote">Footnotes in Beamer</Link> &ndash; Footnotes in columns, without numbers and on the title page</li>
-            <li><Link href="/blog/beamer-presentations-latex-slides-tutorial">Beamer Tutorial (blog)</Link> &ndash; Building a complete talk from outline to handout</li>
+            <li><Link href="/learn/title-page">Title Page in LaTeX</Link> &ndash; \maketitle and custom title pages for papers and reports</li>
             <li><Link href="/learn/tikz">TikZ in LaTeX</Link> &ndash; Diagrams that build up with overlays</li>
             <li><Link href="/learn/font-size">LaTeX Font Size</Link> &ndash; Class options and size commands for slides</li>
             <li><Link href="/learn/spacing">Spacing in LaTeX</Link> &ndash; Vertical space, line spacing and spacing in math</li>

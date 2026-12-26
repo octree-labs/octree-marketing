@@ -21,7 +21,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'errors',
     title: 'LaTeX Errors and Warnings',
-    description: 'What 40 common LaTeX error messages mean and how to fix them: Undefined control sequence, Missing $ inserted, Missing \\right. inserted, Runaway argument, Overfull \\hbox and more.',
+    description: 'What 42 common LaTeX error messages mean and how to fix them: Undefined control sequence, Missing $ inserted, Missing \\right. inserted, Missing \\endcsname inserted, Runaway argument, Overfull \\hbox and more.',
     color: 'from-red-500/10 to-orange-600/5',
   },
   {
@@ -64,8 +64,8 @@ export const learnTopics: LearnTopic[] = [
   },
   {
     slug: 'document-classes',
-    title: 'LaTeX Document Classes: article, report, book and Options',
-    description: 'Choose article, report or book, trace global and package-local options, diagnose unused options and package clashes, and test a minimal class template.',
+    title: '\\documentclass in LaTeX: Document Classes and Options',
+    description: 'Every \\documentclass option (10pt, a4paper, twoside, twocolumn, draft, titlepage, fleqn, openright), article vs report vs book, global options and class errors.',
     color: 'from-blue-500/10 to-sky-600/5',
   },
   {
@@ -118,8 +118,8 @@ export const learnTopics: LearnTopic[] = [
   },
   {
     slug: 'latex-symbols',
-    title: 'LaTeX Symbols: The Complete List',
-    description: 'Every common LaTeX symbol with its command and package: math operators, Greek letters, relations, logic and set symbols, arrows, brackets, special characters and big operators.',
+    title: 'LaTeX Symbols: The Complete List of Math Symbols',
+    description: 'Every common LaTeX symbol with its command and package: the 20 most used math symbols, Greek letters, relations, logic and sets, arrows, ohm, tends to, brackets and big operators.',
     color: 'from-indigo-500/10 to-violet-600/5',
   },
   {
@@ -148,8 +148,8 @@ export const learnTopics: LearnTopic[] = [
   },
   {
     slug: 'fractions-binomials',
-    title: 'Fractions and Binomials in LaTeX: \\frac, \\dfrac, \\tfrac and \\binom',
-    description: 'Fractions in LaTeX: \\frac, \\dfrac and \\tfrac sizes, nested and continued fractions with \\cfrac, \\binom, \\genfrac fractions without a line, and \\sfrac in text.',
+    title: 'LaTeX Fraction: \\frac, \\dfrac, \\tfrac and \\binom',
+    description: 'How to write a fraction in LaTeX: \\frac, dfrac vs frac vs tfrac, inline vs display size, fractions in exponents, nested and continued fractions, \\binom and \\sfrac.',
     color: 'from-violet-500/10 to-fuchsia-600/5',
   },
   {
@@ -184,8 +184,8 @@ export const learnTopics: LearnTopic[] = [
   },
   {
     slug: 'images',
-    title: 'Figures in LaTeX: \\includegraphics, Captions and References',
-    description: 'Figures in LaTeX: \\includegraphics with width and scale, the figure environment, [htbp] and [H] placement, captions, \\label and \\ref, wrapfig and errors.',
+    title: '\\includegraphics in LaTeX: Insert Images and Figures',
+    description: '\\includegraphics in LaTeX: insert PNG, JPG and PDF images, every option, the figure environment, what [htbp] means, captions, \\label and \\ref, placeholder figures and errors.',
     color: 'from-emerald-500/10 to-green-600/5',
   },
   {
@@ -214,8 +214,8 @@ export const learnTopics: LearnTopic[] = [
   },
   {
     slug: 'apa-title-page',
-    title: 'APA Title Page Format',
-    description: 'APA 7 student and professional title pages: exact elements, formatting rules, worked examples, and the apa7 LaTeX class.',
+    title: 'APA Title Page (Cover Page) Format',
+    description: 'APA cover page = APA title page. APA 7 student and professional title pages: exact elements, formatting rules, worked examples, and the apa7 LaTeX class.',
     color: 'from-fuchsia-500/10 to-fuchsia-600/5',
   },
   {
@@ -310,8 +310,8 @@ export const learnTopics: LearnTopic[] = [
   },
   {
     slug: 'code-listings',
-    title: 'Code Listings in LaTeX: listings, minted and verbatim',
-    description: 'Show code with listings, minted or verbatim. Configure file imports and line numbers, distinguish minted helpers and versions, and diagnose shell-policy errors safely.',
+    title: 'lstlisting in LaTeX: Code Listings with listings, minted and verbatim',
+    description: 'lstlisting and the listings package: every supported language, a Python setup, inline code with \\lstinline, \\verb and \\texttt, minted, verbatim and the common errors.',
     color: 'from-slate-500/10 to-zinc-600/5',
   },
   {
@@ -328,8 +328,8 @@ export const learnTopics: LearnTopic[] = [
   },
   {
     slug: 'glossaries-acronyms',
-    title: 'Glossaries, Acronyms & Abbreviations',
-    description: 'Define LaTeX acronyms, expand first use, print abbreviation lists and build glossaries with or without makeglossaries. Diagnose missing entries and reset behavior.',
+    title: 'LaTeX Acronym Package, Glossaries and Abbreviations',
+    description: 'The acronym package (\\ac, \\acf, \\acs, \\acl, \\acresetall) vs glossaries vs glossaries-extra, abbreviation lists, first-use expansion and the makeglossaries build steps.',
     color: 'from-violet-500/10 to-purple-600/5',
   },
   {
@@ -347,7 +347,7 @@ export const learnTopics: LearnTopic[] = [
   {
     slug: 'laplace-transform-table',
     title: 'Laplace Transform Table',
-    description: '26 Laplace transform pairs with regions of convergence, every property and theorem, worked inverse transforms by partial fractions, and the LaTeX source for the table.',
+    description: 'Table of Laplace transforms: 26 pairs with regions of convergence, an inverse Laplace transform table, every property and theorem, worked examples and the LaTeX source.',
     color: 'from-indigo-500/10 to-blue-600/5',
   },
   {
@@ -418,8 +418,8 @@ export const learnTopics: LearnTopic[] = [
   },
   {
     slug: 'beamer',
-    title: 'Beamer Presentations',
-    description: 'Build Beamer slides with frames, themes, overlays, columns and notes. Test frame-to-page output and keep allowframebreaks separate from overlay reveals.',
+    title: 'Beamer Tutorial: LaTeX Presentations',
+    description: 'Beamer is the LaTeX class for presentations: frames, themes, class options (aspectratio, compress), \\only vs \\onslide overlays, quotes, section slides, handouts and notes.',
     color: 'from-sky-500/10 to-blue-600/5',
   },
   {

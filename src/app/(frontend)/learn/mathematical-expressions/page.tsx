@@ -1189,6 +1189,7 @@ As shown in Equation~\\ref{eq:einstein}, energy and mass are equivalent.`}</code
             <li><Link href="/learn/multiline-equations">Multiline Equations</Link> – align, split, multline and breaking long equations</li>
             <li><Link href="/learn/matrices">Matrices in LaTeX</Link> – all matrix environments, augmented matrices, and large matrices</li>
             <li><Link href="/learn/math-functions">Math Functions</Link> – \sin, \log, \exp and custom operators</li>
+            <li><Link href="/learn/latex-symbols">LaTeX Symbols: the complete list of math symbols</Link> – every operator, relation, arrow, set and logic symbol with its command and package</li>
             <li><Link href="/learn/greek-letters-math-symbols">Greek Letters and Math Symbols</Link> – complete reference for Greek letters, arrows, set notation, and more</li>
             <li><Link href="/learn/subscripts-superscripts">Subscripts and Superscripts in LaTeX</Link> – nested scripts, multi-character scripts, and combining sub/superscripts</li>
             <li><Link href="/learn/equation-numbering">Equation Numbering and Referencing</Link> – \label, \eqref, cleveref, custom tags, subequations and line breaks in long equations</li>
