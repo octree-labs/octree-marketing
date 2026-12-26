@@ -39,6 +39,8 @@ const redirects = async () => {
     { source: '/blog/insert-images-latex-complete-guide', destination: '/learn/images', permanent: true },
     { source: '/blog/beamer-presentations-latex-slides-tutorial', destination: '/learn/beamer', permanent: true },
     { source: '/blog/latex-code-listings-programming-display', destination: '/learn/code-listings', permanent: true },
+    // Folded into the templates guide (step-by-step section, common errors, FAQ) on 2026-12-25.
+    { source: '/blog/how-to-create-resume-in-latex-complete-guide', destination: '/blog/latex-resume-templates-professional-cv-guide', permanent: true },
   ]
 
   // The old Compile API page documented a raw compile host and an API key that
