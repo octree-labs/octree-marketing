@@ -232,7 +232,7 @@ print(area(2))
                 <tr><td>Shell</td><td><code>language=bash</code>, <code>language=sh</code>, <code>language=csh</code>, <code>language=ksh</code></td></tr>
                 <tr><td>SQL</td><td><code>language=SQL</code></td></tr>
                 <tr><td>HTML, XML, XSLT</td><td><code>language=HTML</code>, <code>language=XML</code>, <code>language=XSLT</code></td></tr>
-                <tr><td>PHP, Perl, Ruby, Lua, Tcl</td><td><code>language=PHP</code>, <code>language=Perl</code>, <code>language=Ruby</code>, <code>language=Lua</code>, <code>language=tcl</code></td></tr>
+                <tr><td>PHP, Perl, Ruby, Lua, Tcl</td><td><code>language=PHP</code>, <code>language=Perl</code>, <code>language=Ruby</code>, <code>language=&#123;[5.3]Lua&#125;</code> (Lua has no default dialect), <code>language=tcl</code></td></tr>
                 <tr><td>Haskell, Lisp, ML, Caml, Erlang, Prolog</td><td><code>language=Haskell</code>, <code>language=Lisp</code>, <code>language=ML</code>, <code>language=Caml</code>, <code>language=erlang</code>, <code>language=Prolog</code></td></tr>
                 <tr><td>Fortran, Pascal, Delphi, Ada, Cobol, Basic</td><td><code>language=Fortran</code> (<code>[90]Fortran</code>), <code>language=Pascal</code>, <code>language=Delphi</code>, <code>language=Ada</code>, <code>language=Cobol</code>, <code>{`language={[Visual]Basic}`}</code></td></tr>
                 <tr><td>Assembler, Verilog, VHDL, LLVM</td><td><code>{`language={[x86masm]Assembler}`}</code>, <code>language=Verilog</code>, <code>language=VHDL</code>, <code>language=LLVM</code></td></tr>
