@@ -120,6 +120,30 @@ export default async function MlaInTextCitationPage() {
             the source.
           </p>
 
+          <h3>How to quote in MLA</h3>
+          <p>
+            A direct quotation of up to four lines of prose goes inside double quotation marks in
+            your own sentence, and the parenthetical citation comes <strong>after the closing
+            quotation mark and before the period</strong>: the period that ends your sentence is
+            the only one. A quotation inside the quotation takes single marks. Mark words you leave
+            out with an ellipsis (<code>. . .</code>) and words you change or add with square
+            brackets, and keep the original spelling and punctuation otherwise. The same rules
+            apply when you quote an article, a web page or a book; only the content of the
+            parentheses changes (page number, paragraph number or nothing at all).
+          </p>
+          <blockquote>
+            <p>
+              Okafor warns that &quot;the page is a machine for attention&quot; (23), and later
+              that readers on screens &quot;must supply [the missing cues] from memory&quot;
+              (Okafor 24).
+            </p>
+          </blockquote>
+          <p>
+            Anything longer than four lines of prose, or three lines of verse, is set as a block
+            quote instead, with the citation after the final period; see{' '}
+            <strong>Block Quotes</strong> below.
+          </p>
+
           <h3>Why there is no comma</h3>
           <p>
             The comma is the first thing APA writers get wrong when they switch to MLA. MLA writes

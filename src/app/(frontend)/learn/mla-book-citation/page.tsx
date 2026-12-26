@@ -160,6 +160,22 @@ export default async function MlaBookCitationPage() {
             <p>In-text: (Okafor 23)</p>
           </blockquote>
 
+          <h3>How to cite a novel</h3>
+          <p>
+            A novel is cited like any other book by one author: author, title in italics,
+            publisher, year. Two details come up more often with fiction. If you read an edition
+            published long after the original, add the original year right after the title so the
+            reader knows which text you mean, and if the edition has an editor or translator, name
+            them after the title. The in-text citation is still the author and the page.
+          </p>
+          <blockquote>
+            <p>
+              Hale, Miriam. <em>The Lantern Road</em>. 1931. Edited by Tomas Rhee, Northfield UP,
+              2019.
+            </p>
+            <p>In-text: (Hale 112)</p>
+          </blockquote>
+
           <h3>Two authors</h3>
           <p>Reverse only the first author&apos;s name and join the two with &quot;and&quot;:</p>
           <blockquote>
@@ -242,6 +258,22 @@ export default async function MlaBookCitationPage() {
             ed. The edition is required
             because page numbers differ between editions.
           </p>
+
+          <h3>Textbook in the Works Cited list</h3>
+          <p>
+            A textbook follows the same pattern, and nearly always carries an edition number, which
+            goes after the title as an ordinal with &quot;ed.&quot; If the book has several authors,
+            apply the two-author or &quot;et al.&quot; rules above; if a chapter has its own author
+            in an edited textbook, cite the chapter as in &quot;Chapter in an edited
+            collection&quot;.
+          </p>
+          <blockquote>
+            <p>
+              Brennan, Lucas, and Priya Nair. <em>Foundations of Cognitive Psychology</em>. 4th
+              ed., Brightwater Press, 2023.
+            </p>
+            <p>In-text: (Brennan and Nair 87)</p>
+          </blockquote>
 
           <h3>E-book</h3>
           <p>
