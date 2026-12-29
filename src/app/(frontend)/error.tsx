@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect } from 'react'
-import posthog from 'posthog-js'
+import { captureException } from '@/lib/analytics'
 
 import { Button } from '@/components/ui/button'
 
@@ -13,7 +13,7 @@ export default function FrontendError({
   reset: () => void
 }) {
   useEffect(() => {
-    if (posthog.__loaded) posthog.captureException(error)
+    captureException(error)
   }, [error])
 
   return (

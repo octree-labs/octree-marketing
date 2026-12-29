@@ -52,6 +52,8 @@ const dmMono = DM_Mono({
   weight: ['300', '400', '500'],
   subsets: ['latin'],
   variable: '--font-dm-mono',
+  // Only used below the fold (code samples); don't let its 3 files compete with the hero.
+  preload: false,
 })
 
 const webSiteSchema = {
@@ -105,18 +107,19 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           suppressHydrationWarning
           type="application/ld+json"
         />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,o.onload=function(){window.trackingFunctions.onLoad({appId:"697514dfd884d00011e90a5d"})},document.head.appendChild(o)}initApollo();`,
-          }}
-        />
-        {/* Google tag (gtag.js) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-17915594708"
-          strategy="afterInteractive"
-        />
+        {/* Apollo visitor tracking: deferred until the browser is idle after load. */}
+        <Script id="apollo-tracker" strategy="lazyOnload">
+          {`function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,o.onload=function(){window.trackingFunctions.onLoad({appId:"697514dfd884d00011e90a5d"})},document.head.appendChild(o)}initApollo();`}
+        </Script>
+        {/* Google tag (gtag.js). Still loads right after hydration, but injected here
+            rather than via <Script src>, which makes Next.js emit a high-priority
+            <link rel="preload"> that competes with the page's own CSS, fonts and hero. */}
         <Script id="google-gtag" strategy="afterInteractive">
           {`
+            var gtagScript = document.createElement('script');
+            gtagScript.async = true;
+            gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17915594708';
+            document.head.appendChild(gtagScript);
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());

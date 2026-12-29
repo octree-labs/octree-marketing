@@ -1,4 +1,4 @@
-import posthog, { type CaptureOptions } from 'posthog-js'
+import type { CaptureOptions, PostHog } from 'posthog-js'
 
 /**
  * Product analytics event names for the marketing site.
@@ -21,19 +21,56 @@ export const EVENTS = {
 export type EventName = (typeof EVENTS)[keyof typeof EVENTS]
 export type EventProps = Record<string, string | number | boolean | null | undefined>
 
-/** True once posthog.init() has run in the browser (false on the server or without a key). */
-export function isPostHogLoaded(): boolean {
-  return typeof window !== 'undefined' && Boolean(posthog.__loaded)
+/*
+ * posthog-js (~100 KB compressed) is loaded lazily, after the page is
+ * interactive (see components/providers/posthog.tsx), so it never competes
+ * with first paint or hydration. Only types are imported here: a value import
+ * would pull the library back into every page's initial bundle.
+ *
+ * Calls made before it has loaded are queued and replayed once it has. Without
+ * a key (local dev) it never loads and every call stays a no-op.
+ */
+let client: PostHog | null = null
+const MAX_QUEUED = 50
+const queue: Array<(ph: PostHog) => void> = []
+
+function withClient(fn: (ph: PostHog) => void) {
+  if (typeof window === 'undefined') return
+  if (client) {
+    try {
+      fn(client)
+    } catch {
+      // Analytics must never break the UI.
+    }
+  } else if (queue.length < MAX_QUEUED) {
+    queue.push(fn)
+  }
 }
 
-/** Capture a product event; a silent no-op when PostHog is not loaded. */
+/** Called once by the PostHog provider after posthog.init(); replays queued calls. */
+export function setPostHogClient(ph: PostHog) {
+  client = ph
+  for (const fn of queue.splice(0)) withClient(fn)
+}
+
+/** True once posthog.init() has run in the browser (false on the server or without a key). */
+export function isPostHogLoaded(): boolean {
+  return client !== null
+}
+
+/** Capture a product event; queued until PostHog has loaded. */
 export function track(event: EventName, props?: EventProps, options?: CaptureOptions) {
-  if (!isPostHogLoaded()) return
-  try {
-    posthog.capture(event, props, options)
-  } catch {
-    // Analytics must never break the UI.
-  }
+  withClient((ph) => ph.capture(event, props, options))
+}
+
+/** Capture an App Router pageview (posthog's own capture_pageview is off). */
+export function trackPageview(url: string) {
+  withClient((ph) => ph.capture('$pageview', { $current_url: url }))
+}
+
+/** Report an error caught by an error boundary. */
+export function captureException(error: unknown) {
+  withClient((ph) => ph.captureException(error))
 }
 
 /**

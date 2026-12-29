@@ -49,6 +49,9 @@ const config = {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        // Pure-CSS entrance for above-the-fold content: plays on first paint,
+        // without waiting for JS to download and hydrate.
+        'fade-in-blur': 'fade-in-blur 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -105,6 +108,10 @@ const config = {
         'accordion-up': {
           from: { height: 'var(--radix-accordion-content-height)' },
           to: { height: '0' },
+        },
+        'fade-in-blur': {
+          from: { opacity: '0', filter: 'blur(8px)', transform: 'translateY(12px)' },
+          to: { opacity: '1', filter: 'blur(0)', transform: 'none' },
         },
       },
       typography: () => ({

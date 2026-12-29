@@ -2,45 +2,75 @@
 
 import React, { Suspense, useEffect } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
-import posthog from 'posthog-js'
 
-import { BEFORE_NAVIGATION, EVENTS, track } from '@/lib/analytics'
+import {
+  BEFORE_NAVIGATION,
+  EVENTS,
+  setPostHogClient,
+  track,
+  trackPageview,
+} from '@/lib/analytics'
 import { POSTHOG_RELAY_PATH, resolveIngestHost, uiHostFor } from '@/lib/posthogRelay'
 import { isGoogleAppStackOverflow } from '@/utilities/isGoogleAppStackOverflow'
 
 const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY
 const APP_ORIGIN = 'https://app.useoctree.com'
 
-// Initialise once, synchronously, when this client module is first evaluated in
-// the browser so the very first pageview (captured in an effect below) is not
-// lost. Without a key (local dev) this is a no-op and every `track()` call is too.
-if (typeof window !== 'undefined' && POSTHOG_KEY && !posthog.__loaded) {
-  posthog.init(POSTHOG_KEY, {
-    // First-party relay on this site's own origin (src/lib/posthogRelay.js):
-    // posting to *.posthog.com directly is blocked by common ad blockers.
-    api_host: POSTHOG_RELAY_PATH,
-    ui_host: uiHostFor(resolveIngestHost(process.env.NEXT_PUBLIC_POSTHOG_HOST)),
-    person_profiles: 'identified_only',
-    // App Router navigations do not reload the page; PostHogPageView captures them.
-    capture_pageview: false,
-    capture_pageleave: true,
-    capture_exceptions: true,
-    cross_subdomain_cookie: true,
-    persistence: 'localStorage+cookie',
-    // The contact form collects emails: never record what is typed.
-    session_recording: { maskAllInputs: true },
-    // The Google app on iOS injects a script that overflows its own stack on
-    // some pages; it is not our code, so keep it out of error tracking.
-    before_send: (event) => {
-      if (
-        event?.event === '$exception' &&
-        isGoogleAppStackOverflow(navigator.userAgent, event.properties?.$exception_list)
-      ) {
-        return null
-      }
-      return event
-    },
-  })
+let loadStarted = false
+
+/**
+ * posthog-js is fetched with a dynamic import once the browser is idle after
+ * hydration, so its ~100 KB stays out of the critical path. Events tracked
+ * before then (including the first pageview) are queued by lib/analytics and
+ * replayed once it is ready. Without a key (local dev) this is a no-op.
+ */
+function loadPostHog() {
+  if (loadStarted || !POSTHOG_KEY) return
+  loadStarted = true
+  import('posthog-js')
+    .then(({ default: posthog }) => {
+      posthog.init(POSTHOG_KEY, {
+        // First-party relay on this site's own origin (src/lib/posthogRelay.js):
+        // posting to *.posthog.com directly is blocked by common ad blockers.
+        api_host: POSTHOG_RELAY_PATH,
+        ui_host: uiHostFor(resolveIngestHost(process.env.NEXT_PUBLIC_POSTHOG_HOST)),
+        person_profiles: 'identified_only',
+        // App Router navigations do not reload the page; PostHogPageView captures them.
+        capture_pageview: false,
+        capture_pageleave: true,
+        capture_exceptions: true,
+        cross_subdomain_cookie: true,
+        persistence: 'localStorage+cookie',
+        // The contact form collects emails: never record what is typed.
+        session_recording: { maskAllInputs: true },
+        // The Google app on iOS injects a script that overflows its own stack on
+        // some pages; it is not our code, so keep it out of error tracking.
+        before_send: (event) => {
+          if (
+            event?.event === '$exception' &&
+            isGoogleAppStackOverflow(navigator.userAgent, event.properties?.$exception_list)
+          ) {
+            return null
+          }
+          return event
+        },
+      })
+      setPostHogClient(posthog)
+    })
+    .catch(() => {
+      // Blocked or offline: analytics must never break the page.
+    })
+}
+
+function usePostHogLoader() {
+  useEffect(() => {
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(loadPostHog, { timeout: 2000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = setTimeout(loadPostHog, 1000)
+    return () => clearTimeout(id)
+  }, [])
 }
 
 /** "/learn/tables" -> "learn:tables", "/blog/foo" -> "blog:foo", "/" -> "home". */
@@ -54,11 +84,11 @@ function PostHogPageView() {
   const searchParams = useSearchParams()
 
   useEffect(() => {
-    if (!pathname || !posthog.__loaded) return
+    if (!pathname) return
     let url = window.origin + pathname
     const query = searchParams.toString()
     if (query) url += `?${query}`
-    posthog.capture('$pageview', { $current_url: url })
+    trackPageview(url)
 
     // Content views, derived from the route so pages need no per-file edits.
     const blog = pathname.match(/^\/blog\/(?!page\/)([^/]+)\/?$/)
@@ -97,6 +127,8 @@ function PostHogCtaClicks() {
 }
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
+  usePostHogLoader()
+
   return (
     <>
       {children}

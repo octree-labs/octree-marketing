@@ -44,7 +44,7 @@ export function FAQ() {
         <AccordionTrigger className="text-lg">What can Octree generate?</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4">
           <p>
-            Octree can build <strong>any kind of LaTeX or structured document</strong> — including{' '}
+            Octree can build <strong>any kind of LaTeX or structured document</strong>, including{' '}
             <strong>TikZ diagrams, flowcharts, resumes, research reports, presentations</strong>,
             and more. Just describe what you need, and the AI handles the rest.
           </p>
@@ -54,7 +54,7 @@ export function FAQ() {
         <AccordionTrigger className="text-lg">Is Octree open source?</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4">
           <p>
-            Yes. Octree is open source — explore the codebase and contribute here:{' '}
+            Yes. Octree is open source. Explore the codebase and contribute here:{' '}
             <a
               href="https://github.com/octree-labs/octree"
               target="_blank"
@@ -88,7 +88,7 @@ export function FAQ() {
             >
               basil@useoctree.com
             </a>{' '}
-            — we&apos;ll respond within 24 hours.
+            and we&apos;ll respond within 24 hours.
           </p>
         </AccordionContent>
       </AccordionItem>
