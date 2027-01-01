@@ -183,6 +183,12 @@ export const learnTopics: LearnTopic[] = [
     color: 'from-sky-500/10 to-sky-600/5',
   },
   {
+    slug: 'longtable',
+    title: 'LaTeX longtable: Split a table across pages',
+    description: 'Repeat column headings and add continuation captions without duplicating the List of Tables entry. Test the first, middle and last page with six rows.',
+    color: 'from-sky-500/10 to-indigo-600/5',
+  },
+  {
     slug: 'images',
     title: '\\includegraphics in LaTeX: Insert Images and Figures',
     description: '\\includegraphics in LaTeX: insert PNG, JPG and PDF images, every option, the figure environment, what [htbp] means, captions, \\label and \\ref, placeholder figures and errors.',

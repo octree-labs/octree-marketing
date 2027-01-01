@@ -44,6 +44,7 @@ export const learnModified = {
   'latex-symbols': '2026-12-25',
   'line-breaks-blank-spaces': '2026-11-09',
   lists: '2026-12-07',
+  longtable: '2027-01-01',
   'math-functions': '2026-11-09',
   'mathematical-expressions': '2026-12-25',
   matrices: '2026-12-04',

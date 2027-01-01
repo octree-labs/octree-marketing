@@ -188,6 +188,11 @@ export default async function LearnGuidePage() {
           </ul>
           <ul>
             <li>
+              <Link href="/learn/longtable">
+                Split a table across pages and repeat the header with longtable
+              </Link>
+            </li>
+            <li>
               <Link href="/learn/multiple-columns">Two-column documents versus table spans</Link>
             </li>
             <li>
