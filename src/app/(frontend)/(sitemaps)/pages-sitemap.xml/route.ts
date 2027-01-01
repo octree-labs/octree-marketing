@@ -48,7 +48,7 @@ export async function GET() {
 
   return getServerSideSitemap([
     ...['blog', 'developers', 'privacy', 'terms'].map((path) => ({ loc: `${site}/${path}` })),
-    { loc: `${site}/learn`, lastmod: '2026-12-16' },
+    { loc: `${site}/learn`, lastmod: '2027-01-01' },
     ...Object.entries(learnModified).map(([slug, lastmod]) => ({
       loc: `${site}/learn/${slug}`,
       lastmod,
