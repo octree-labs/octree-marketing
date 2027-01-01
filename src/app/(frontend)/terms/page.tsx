@@ -22,7 +22,7 @@ export default function TermsAndConditions() {
     <article className="pt-24 pb-16 px-4">
       <div className="max-w-3xl mx-auto prose prose-neutral prose-headings:font-heading">
         <h1>Terms &amp; Conditions</h1>
-        <p className="text-lg text-neutral-600">Last updated: January 2025</p>
+        <p className="text-lg text-neutral-600">Last updated: January 2027</p>
 
         <h2>1. Acceptance of Terms</h2>
         <p>
@@ -60,8 +60,26 @@ export default function TermsAndConditions() {
             Subscription fees are billed in advance on a monthly, annual or semester (every four
             months) basis; AI edit credit packs are one-time purchases
           </li>
-          <li>All fees are non-refundable except as required by law</li>
-          <li>We may change pricing with 30 days notice</li>
+          <li>
+            All fees are non-refundable, except for the refund after a price increase described
+            below and as required by law
+          </li>
+          <li>
+            We may change the price of a subscription plan. We will not raise the price of a plan
+            you are subscribed to more than once in any 12-month period
+          </li>
+          <li>
+            Before a new price applies to you, we email you at least 30 days in advance with the new
+            price and the date it takes effect for you
+          </li>
+          <li>
+            Instead of accepting the new price, you may cancel before that date at no cost. If you do
+            nothing, your subscription renews at the new price
+          </li>
+          <li>
+            If you cancel within 14 days of the first charge at an increased price, we refund the
+            unused part of that billing period
+          </li>
           <li>
             You may cancel your subscription at any time; access continues until the end of the
             billing period
